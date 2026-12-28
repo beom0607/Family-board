@@ -164,6 +164,12 @@ const DEMO_KIDS = [
 let KIDS = {};
 function setKids(rows) {
   KIDS = {};
+  if (!(rows && rows.length) && !Store.demo) {
+    // 시트에 kids 탭이 아직 없으면 이번 주 계획에 있는 아이로 임시 목록을 만들어요.
+    const subs = {}, pal = ["#3A86FF", "#FF7A6B", "#8AC926", "#8E7DFF"];
+    (Store.data.weeks[0]?.days || []).forEach(d => Object.entries(d.kids || {}).forEach(([k, v]) => { subs[k] = subs[k] || new Set(); Object.keys(v || {}).forEach(x => subs[k].add(x)); }));
+    rows = Object.keys(subs).map((k, i) => ({id: k, name: k, call: k, subjects: [...subs[k]].join(","), color: pal[i % pal.length], animal: i % 2 ? "cat" : "bunny"}));
+  }
   (rows && rows.length ? rows : DEMO_KIDS).forEach(r => {
     const id = String(r.id || "").trim();
     if (!/^[a-z0-9-]{1,20}$/.test(id)) return;
