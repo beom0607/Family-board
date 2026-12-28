@@ -137,6 +137,89 @@ td input.memo{width:100%;min-width:140px}
 .btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 @media(max-width:600px){table{font-size:13px}.scroll .name{position:sticky;inset-inline-start:0;background:var(--card)}nav .brand{width:100%}}
+/* ---------- v2: 오늘·가게·내 친구 ---------- */
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px}
+.subnav button{font-family:Jua;font-size:20px;min-height:52px;padding:0 20px;border-radius:999px;background:var(--card);border:2px solid var(--line)}
+.subnav button.on{background:var(--k,#22313F);color:#fff;border-color:transparent}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:color-mix(in srgb,var(--k) 14%,var(--card));border-radius:28px;padding:14px 18px;margin-bottom:16px}
+.top h1{font-size:34px;line-height:1.1}
+.top .sub{color:var(--mute);font-size:16px}
+.coins{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.coin{background:var(--card);border-radius:18px;padding:8px 14px;text-align:center;min-width:92px}
+.coin b{display:block;font-family:Jua;font-size:28px;line-height:1.1}
+.coin span{font-size:13px;color:var(--mute)}
+@media(max-width:640px){.top{grid-template-columns:auto minmax(0,1fr)}.coins{grid-column:1/-1;justify-content:flex-start}}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.rc{background:var(--card);border:3px solid var(--line);border-radius:26px;padding:16px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;text-align:start;min-height:190px}
+.rc .ic{font-size:44px;line-height:1}
+.rc h3{font-size:24px}
+.rc .tg{color:var(--mute);font-size:16px}
+.rc .st{margin-top:auto;font-family:Jua;font-size:18px}
+.rc.full{border-color:var(--grass)}.rc.partial{border-color:var(--sun)}.rc.going{border-color:var(--k)}
+.rc.off{opacity:.55}
+.goal{margin-top:16px}
+.gbar{height:18px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}
+.gbar i{display:block;height:100%;background:var(--grass);border-radius:9px}
+/* 타이머 */
+.ov{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;padding:max(16px,env(safe-area-inset-top)) 16px 24px}
+.ov .in{max-width:900px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:720px){.ov .in{grid-template-columns:minmax(0,1fr)}}
+.ov h2{font-size:30px;grid-column:1/-1;display:flex;align-items:center;gap:10px}
+.clockbox{background:var(--card);border-radius:28px;padding:18px;text-align:center}
+.clockbox svg{width:min(100%,320px);height:auto}
+.clockbox .left{font-family:Jua;font-size:40px}
+.clockbox .msg{color:var(--mute)}
+.steps2{display:grid;gap:10px}
+.step{display:flex;align-items:center;gap:12px;min-height:70px;border-radius:20px;border:3px solid var(--line);background:var(--card);padding:10px 16px;font-family:Jua;font-size:24px;text-align:start}
+.step.ok{border-color:var(--grass);background:color-mix(in srgb,var(--grass) 16%,var(--card))}
+.step .bx{width:30px;height:30px;border-radius:9px;border:3px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;color:#fff}
+.step.ok .bx{background:var(--grass);border-color:var(--grass)}
+.done-btn{font-family:Jua;font-size:28px;min-height:80px;border-radius:24px;background:var(--k);color:#fff;width:100%}
+.quiet{font-family:Jua;font-size:18px;min-height:52px;border-radius:16px;border:2px solid var(--line);background:var(--card);padding:0 18px}
+.result{grid-column:1/-1;text-align:center;background:var(--card);border-radius:28px;padding:22px}
+.result h3{font-size:34px;margin:8px 0}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}}
+.hop{animation:hop .8s ease-in-out 2}
+@media (prefers-reduced-motion:reduce){.hop{animation:none}}
+/* 가게 */
+.jars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.jar{background:var(--card);border-radius:24px;padding:16px;border:2px solid var(--line)}
+.jar b{font-family:Jua;font-size:38px}
+.jar .row{margin-top:8px}
+.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-top:10px}
+.item{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}
+.item .ic{font-size:44px}
+.item .nm{font-family:Jua;font-size:19px}
+.item .pr{color:var(--mute)}
+.item button{min-height:46px;border-radius:14px;padding:0 14px;font-family:Jua;font-size:17px;width:100%}
+.item .buy{background:var(--k);color:#fff}
+.item .buy:disabled{background:var(--line);color:var(--mute)}
+.item .gl{border:2px solid var(--line);background:var(--card)}
+.dlg{position:fixed;inset:0;background:rgba(20,20,30,.45);z-index:30;display:flex;align-items:center;justify-content:center;padding:16px}
+.dlg .box{background:var(--card);border-radius:28px;padding:24px;max-width:420px;width:100%;text-align:center}
+.dlg .box .ic{font-size:64px}
+.dlg .box h3{font-size:26px;margin:8px 0 16px}
+.dlg .row{justify-content:center}
+.mine{margin-top:16px}
+.mine li{margin:4px 0}
+/* 내 친구 */
+.buddy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px}
+@media(max-width:720px){.buddy{grid-template-columns:minmax(0,1fr)}}
+.pickrow{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.pickrow button{border:3px solid var(--line);border-radius:20px;background:var(--card);padding:6px;min-width:76px;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px}
+.pickrow button.sel{border-color:var(--k)}
+.pickrow button:disabled{opacity:.45}
+.sw{width:44px;height:44px;border-radius:50%;display:block}
+/* 부모 */
+.pform{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.pform input{width:110px}
+.pform input.wide{width:220px}
+.chip{font-size:14px;min-height:40px;padding:0 12px;border-radius:999px;border:2px solid var(--line);background:var(--card)}
+.ed td input,.ed td select{min-height:40px;padding:4px 6px;font-size:14px;width:100%;min-width:60px}
+.ed td input.ic{width:56px;min-width:56px;text-align:center}
+.ed td input.n{width:64px;min-width:64px}
+.warn{background:color-mix(in srgb,var(--sun) 25%,var(--card));border-radius:16px;padding:12px 16px;margin:8px 0}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -150,57 +233,72 @@ td input.memo{width:100%;min-width:140px}
   <main id="view"></main>
 </div>
 <div class="confetti" id="confetti"></div>
+<div class="ov" id="ov" hidden></div>
+<div class="dlg" id="dlg" hidden></div>
 <div class="hint" id="hint">부모 화면은 길게 눌러 주세요</div>
-<script id="demo-data" type="application/json">{"weeks": [{"start": "2026-12-28", "label": "12/28 ~ 1/1 (1주차, 진단 주간)", "files": "학습지 PDF는 Claude 채널에 있어요.", "days": [{"date": "2026-12-28", "kids": {"a": {"english": {"topic": "Past tense: -ed verbs", "items": 21}, "korean": {"topic": "겪은 일 쓰기와 문장 부호", "items": 14}, "math": {"topic": "세 자리 수", "items": 21}}, "b": {"hangul": {"topic": "우리 가족", "items": 9}, "math": {"topic": "5 모으기와 가르기", "items": 16}}}}, {"date": "2026-12-29", "kids": {"a": {"english": {"topic": "Past tense: irregular verbs", "items": 22}, "korean": {"topic": "소리와 글자가 다른 낱말", "items": 15}, "math": {"topic": "두 자리 수 덧셈 (받아올림)", "items": 20}}, "b": {"hangul": {"topic": "겨울", "items": 9}, "math": {"topic": "6 모으기와 가르기", "items": 17}}}}, {"date": "2026-12-30", "kids": {"a": {"english": {"topic": "Capital letters and end marks (. ? !)", "items": 24}, "korean": {"topic": "꾸며 주는 말", "items": 15}, "math": {"topic": "두 자리 수 뺄셈 (받아내림)", "items": 20}}, "b": {"hangul": {"topic": "동물 친구", "items": 9}, "math": {"topic": "7 모으기와 가르기", "items": 17}}}}, {"date": "2026-12-31", "kids": {"a": {"english": {"topic": "Adjectives: describing people and places", "items": 22}, "korean": {"topic": "인물의 마음 짐작하기", "items": 11}, "math": {"topic": "곱셈의 시작 (묶어 세기)", "items": 18}}, "b": {"hangul": {"topic": "맛있는 음식", "items": 9}, "math": {"topic": "5, 6, 7 섞어서 모으기·가르기", "items": 15}}}}, {"date": "2027-01-01", "kids": {"a": {"english": {"topic": "Time order words and a mini story", "items": 18}, "korean": {"topic": "일이 일어난 차례", "items": 12}, "math": {"topic": "시각 읽기와 종합", "items": 14}}, "b": {"hangul": {"topic": "새해", "items": 9}, "math": {"topic": "모으기·가르기 복습", "items": 18}}}}]}], "progress": [{"kid": "a", "subjects": {"english": [{"name": "Past tense, capitals, end marks (진단)", "status": "current", "week": "2026-12-28"}, {"name": "Nouns: plurals -s/-es, proper nouns", "status": "next", "week": "2027-01-04"}, {"name": "Present simple: he/she + s", "status": "next", "week": "2027-01-11"}, {"name": "Adjectives and comparatives -er/-est", "status": "next", "week": "2027-01-18"}, {"name": "Pronouns: he, she, it, they", "status": "next", "week": "2027-01-25"}, {"name": "Joining words: and, but, because", "status": "next", "week": "2027-02-01"}, {"name": "Question words: who, what, where, when, why", "status": "next", "week": "2027-02-08"}, {"name": "Prepositions of place and time", "status": "next", "week": "2027-02-15"}, {"name": "Contractions and apostrophes", "status": "next", "week": "2027-02-22"}, {"name": "Paragraph: realistic fiction 1", "status": "next", "week": "2027-03-01"}, {"name": "Paragraph: realistic fiction 2", "status": "next", "week": "2027-03-08"}, {"name": "Review and reading fluency", "status": "next", "week": "2027-03-15"}], "korean": [{"name": "진단: 겪은 일·맞춤법·꾸며 주는 말·마음·차례", "status": "current", "week": "2026-12-28"}, {"name": "받침 있는 글자 바르게 쓰기", "status": "next", "week": "2027-01-04"}, {"name": "낱말 뜻 짐작하기, 반대말·비슷한말", "status": "next", "week": "2027-01-11"}, {"name": "문장 부호와 띄어쓰기", "status": "next", "week": "2027-01-18"}, {"name": "소리와 글자가 다른 낱말 (연음·된소리)", "status": "next", "week": "2027-01-25"}, {"name": "흉내 내는 말과 꾸며 주는 말", "status": "next", "week": "2027-02-01"}, {"name": "인물의 마음과 말투", "status": "next", "week": "2027-02-08"}, {"name": "설명하는 글에서 중요한 내용 찾기", "status": "next", "week": "2027-02-15"}, {"name": "일이 일어난 차례대로 쓰기·일기", "status": "next", "week": "2027-02-22"}, {"name": "동시와 말의 재미", "status": "next", "week": "2027-03-01"}, {"name": "책 읽고 생각 쓰기", "status": "next", "week": "2027-03-08"}, {"name": "복습과 실력 확인", "status": "next", "week": "2027-03-15"}], "math": [{"name": "진단: 세 자리 수·덧셈·뺄셈·곱셈·시각", "status": "current", "week": "2026-12-28"}, {"name": "세 자리 수 다지기", "status": "next", "week": "2027-01-04"}, {"name": "받아올림 있는 덧셈", "status": "next", "week": "2027-01-11"}, {"name": "받아내림 있는 뺄셈", "status": "next", "week": "2027-01-18"}, {"name": "덧셈과 뺄셈의 관계, □ 구하기", "status": "next", "week": "2027-01-25"}, {"name": "길이 재기 (cm)", "status": "next", "week": "2027-02-01"}, {"name": "분류하기와 표", "status": "next", "week": "2027-02-08"}, {"name": "곱셈 (몇의 몇 배)", "status": "next", "week": "2027-02-15"}, {"name": "곱셈구구 2단·5단", "status": "next", "week": "2027-02-22"}, {"name": "곱셈구구 3단·4단", "status": "next", "week": "2027-03-01"}, {"name": "시각과 시간", "status": "next", "week": "2027-03-08"}, {"name": "곱셈구구 6~9단 시작", "status": "next", "week": "2027-03-15"}]}}, {"kid": "b", "subjects": {"hangul": [{"name": "받침 없는 낱말·짧은 문장 따라쓰기", "status": "current", "week": "2026-12-28"}, {"name": "받침 없는 문장 혼자 쓰기 늘리기", "status": "next", "week": "2027-01-04"}, {"name": "쉬운 받침 ㄴ·ㅇ 낱말", "status": "next", "week": "2027-01-11"}, {"name": "쉬운 받침 ㄹ·ㅁ 낱말", "status": "next", "week": "2027-01-18"}, {"name": "받침 ㄱ·ㅂ 낱말", "status": "next", "week": "2027-01-25"}, {"name": "받침 섞인 3~4어절 문장", "status": "next", "week": "2027-02-01"}, {"name": "문장 혼자 쓰기 (따라쓰기 줄이기)", "status": "next", "week": "2027-02-08"}, {"name": "그림 보고 한 문장 쓰기", "status": "next", "week": "2027-02-15"}, {"name": "한 줄 그림일기", "status": "next", "week": "2027-02-22"}, {"name": "한 줄 그림일기 2", "status": "next", "week": "2027-03-01"}, {"name": "받아쓰기 맛보기", "status": "next", "week": "2027-03-08"}, {"name": "복습과 실력 확인", "status": "next", "week": "2027-03-15"}], "math": [{"name": "5·6·7 모으기와 가르기", "status": "current", "week": "2026-12-28"}, {"name": "8·9 모으기와 가르기", "status": "next", "week": "2027-01-04"}, {"name": "10 모으기·가르기, 10의 짝꿍", "status": "next", "week": "2027-01-11"}, {"name": "10이 되는 덧셈, 10에서 빼기", "status": "next", "week": "2027-01-18"}, {"name": "세 수의 덧셈", "status": "next", "week": "2027-01-25"}, {"name": "10을 만들어 더하기 (9+4)", "status": "next", "week": "2027-02-01"}, {"name": "10을 만들어 더하기 2", "status": "next", "week": "2027-02-08"}, {"name": "10을 이용한 뺄셈 (13-5)", "status": "next", "week": "2027-02-15"}, {"name": "10을 이용한 뺄셈 2", "status": "next", "week": "2027-02-22"}, {"name": "50까지의 수 세기와 비교", "status": "next", "week": "2027-03-01"}, {"name": "몇 시 읽기, 길이 비교", "status": "next", "week": "2027-03-08"}, {"name": "복습과 실력 확인", "status": "next", "week": "2027-03-15"}]}}], "reviews": []}</script>
+<script id="demo-data" type="application/json">{"weeks": [{"start": "2026-12-28", "label": "12/28 ~ 1/1 (1주차, 진단 주간)", "files": "학습지 PDF는 Claude 채널에 있어요.", "days": [{"date": "2026-12-28", "kids": {"a": {"english": {"topic": "Past tense: -ed verbs", "items": 21}, "korean": {"topic": "겪은 일 쓰기와 문장 부호", "items": 14}, "math": {"topic": "세 자리 수", "items": 21}}, "b": {"hangul": {"topic": "우리 가족", "items": 9}, "math": {"topic": "5 모으기와 가르기", "items": 16}}}}, {"date": "2026-12-29", "kids": {"a": {"english": {"topic": "Past tense: irregular verbs", "items": 22}, "korean": {"topic": "소리와 글자가 다른 낱말", "items": 15}, "math": {"topic": "두 자리 수 덧셈 (받아올림)", "items": 20}}, "b": {"hangul": {"topic": "겨울", "items": 9}, "math": {"topic": "6 모으기와 가르기", "items": 17}}}}, {"date": "2026-12-30", "kids": {"a": {"english": {"topic": "Capital letters and end marks (. ? !)", "items": 24}, "korean": {"topic": "꾸며 주는 말", "items": 15}, "math": {"topic": "두 자리 수 뺄셈 (받아내림)", "items": 20}}, "b": {"hangul": {"topic": "동물 친구", "items": 9}, "math": {"topic": "7 모으기와 가르기", "items": 17}}}}, {"date": "2026-12-31", "kids": {"a": {"english": {"topic": "Adjectives: describing people and places", "items": 22}, "korean": {"topic": "인물의 마음 짐작하기", "items": 11}, "math": {"topic": "곱셈의 시작 (묶어 세기)", "items": 18}}, "b": {"hangul": {"topic": "맛있는 음식", "items": 9}, "math": {"topic": "5, 6, 7 섞어서 모으기·가르기", "items": 15}}}}, {"date": "2027-01-01", "kids": {"a": {"english": {"topic": "Time order words and a mini story", "items": 18}, "korean": {"topic": "일이 일어난 차례", "items": 12}, "math": {"topic": "시각 읽기와 종합", "items": 14}}, "b": {"hangul": {"topic": "새해", "items": 9}, "math": {"topic": "모으기·가르기 복습", "items": 18}}}}]}], "progress": [{"kid": "a", "subjects": {"english": [{"name": "Past tense, capitals, end marks (진단)", "status": "current", "week": "2026-12-28"}, {"name": "Nouns: plurals -s/-es, proper nouns", "status": "next", "week": "2027-01-04"}, {"name": "Present simple: he/she + s", "status": "next", "week": "2027-01-11"}, {"name": "Adjectives and comparatives -er/-est", "status": "next", "week": "2027-01-18"}, {"name": "Pronouns: he, she, it, they", "status": "next", "week": "2027-01-25"}, {"name": "Joining words: and, but, because", "status": "next", "week": "2027-02-01"}, {"name": "Question words: who, what, where, when, why", "status": "next", "week": "2027-02-08"}, {"name": "Prepositions of place and time", "status": "next", "week": "2027-02-15"}, {"name": "Contractions and apostrophes", "status": "next", "week": "2027-02-22"}, {"name": "Paragraph: realistic fiction 1", "status": "next", "week": "2027-03-01"}, {"name": "Paragraph: realistic fiction 2", "status": "next", "week": "2027-03-08"}, {"name": "Review and reading fluency", "status": "next", "week": "2027-03-15"}], "korean": [{"name": "진단: 겪은 일·맞춤법·꾸며 주는 말·마음·차례", "status": "current", "week": "2026-12-28"}, {"name": "받침 있는 글자 바르게 쓰기", "status": "next", "week": "2027-01-04"}, {"name": "낱말 뜻 짐작하기, 반대말·비슷한말", "status": "next", "week": "2027-01-11"}, {"name": "문장 부호와 띄어쓰기", "status": "next", "week": "2027-01-18"}, {"name": "소리와 글자가 다른 낱말 (연음·된소리)", "status": "next", "week": "2027-01-25"}, {"name": "흉내 내는 말과 꾸며 주는 말", "status": "next", "week": "2027-02-01"}, {"name": "인물의 마음과 말투", "status": "next", "week": "2027-02-08"}, {"name": "설명하는 글에서 중요한 내용 찾기", "status": "next", "week": "2027-02-15"}, {"name": "일이 일어난 차례대로 쓰기·일기", "status": "next", "week": "2027-02-22"}, {"name": "동시와 말의 재미", "status": "next", "week": "2027-03-01"}, {"name": "책 읽고 생각 쓰기", "status": "next", "week": "2027-03-08"}, {"name": "복습과 실력 확인", "status": "next", "week": "2027-03-15"}], "math": [{"name": "진단: 세 자리 수·덧셈·뺄셈·곱셈·시각", "status": "current", "week": "2026-12-28"}, {"name": "세 자리 수 다지기", "status": "next", "week": "2027-01-04"}, {"name": "받아올림 있는 덧셈", "status": "next", "week": "2027-01-11"}, {"name": "받아내림 있는 뺄셈", "status": "next", "week": "2027-01-18"}, {"name": "덧셈과 뺄셈의 관계, □ 구하기", "status": "next", "week": "2027-01-25"}, {"name": "길이 재기 (cm)", "status": "next", "week": "2027-02-01"}, {"name": "분류하기와 표", "status": "next", "week": "2027-02-08"}, {"name": "곱셈 (몇의 몇 배)", "status": "next", "week": "2027-02-15"}, {"name": "곱셈구구 2단·5단", "status": "next", "week": "2027-02-22"}, {"name": "곱셈구구 3단·4단", "status": "next", "week": "2027-03-01"}, {"name": "시각과 시간", "status": "next", "week": "2027-03-08"}, {"name": "곱셈구구 6~9단 시작", "status": "next", "week": "2027-03-15"}]}}, {"kid": "b", "subjects": {"hangul": [{"name": "받침 없는 낱말·짧은 문장 따라쓰기", "status": "current", "week": "2026-12-28"}, {"name": "받침 없는 문장 혼자 쓰기 늘리기", "status": "next", "week": "2027-01-04"}, {"name": "쉬운 받침 ㄴ·ㅇ 낱말", "status": "next", "week": "2027-01-11"}, {"name": "쉬운 받침 ㄹ·ㅁ 낱말", "status": "next", "week": "2027-01-18"}, {"name": "받침 ㄱ·ㅂ 낱말", "status": "next", "week": "2027-01-25"}, {"name": "받침 섞인 3~4어절 문장", "status": "next", "week": "2027-02-01"}, {"name": "문장 혼자 쓰기 (따라쓰기 줄이기)", "status": "next", "week": "2027-02-08"}, {"name": "그림 보고 한 문장 쓰기", "status": "next", "week": "2027-02-15"}, {"name": "한 줄 그림일기", "status": "next", "week": "2027-02-22"}, {"name": "한 줄 그림일기 2", "status": "next", "week": "2027-03-01"}, {"name": "받아쓰기 맛보기", "status": "next", "week": "2027-03-08"}, {"name": "복습과 실력 확인", "status": "next", "week": "2027-03-15"}], "math": [{"name": "5·6·7 모으기와 가르기", "status": "current", "week": "2026-12-28"}, {"name": "8·9 모으기와 가르기", "status": "next", "week": "2027-01-04"}, {"name": "10 모으기·가르기, 10의 짝꿍", "status": "next", "week": "2027-01-11"}, {"name": "10이 되는 덧셈, 10에서 빼기", "status": "next", "week": "2027-01-18"}, {"name": "세 수의 덧셈", "status": "next", "week": "2027-01-25"}, {"name": "10을 만들어 더하기 (9+4)", "status": "next", "week": "2027-02-01"}, {"name": "10을 만들어 더하기 2", "status": "next", "week": "2027-02-08"}, {"name": "10을 이용한 뺄셈 (13-5)", "status": "next", "week": "2027-02-15"}, {"name": "10을 이용한 뺄셈 2", "status": "next", "week": "2027-02-22"}, {"name": "50까지의 수 세기와 비교", "status": "next", "week": "2027-03-01"}, {"name": "몇 시 읽기, 길이 비교", "status": "next", "week": "2027-03-08"}, {"name": "복습과 실력 확인", "status": "next", "week": "2027-03-15"}]}}], "reviews": [], "routines": [{"id": "r_morning", "kid": "all", "name": "아침 등원 준비", "icon": "☀️", "mode": "by", "target": "07:45", "full": 8, "partial": 4, "days": "weekday", "steps": "🪥 양치,🧼 세수,👕 옷 입기,🎒 가방 챙기기,👟 신발 신기", "active": "true", "order": 1}, {"id": "r_bed", "kid": "all", "name": "잘 준비", "icon": "🌙", "mode": "within", "target": "20", "full": 6, "partial": 3, "days": "everyday", "steps": "🪥 양치,🛁 씻기,👚 잠옷 입기,🎒 내일 준비,📖 책 한 권", "active": "true", "order": 2}, {"id": "r_out", "kid": "all", "name": "외출 준비", "icon": "👟", "mode": "within", "target": "10", "full": 5, "partial": 2, "days": "free", "steps": "🚽 화장실,👕 옷 입기,🧦 양말·신발,🧢 모자·물병", "active": "true", "order": 3}], "shop": [{"id": "s_sticker", "name": "스티커", "icon": "⭐", "price": 30, "kind": "thing", "active": "true", "order": 1}, {"id": "s_jelly", "name": "젤리나 사탕", "icon": "🍬", "price": 50, "kind": "thing", "active": "true", "order": 2}, {"id": "s_icecream", "name": "아이스크림", "icon": "🍦", "price": 80, "kind": "thing", "active": "true", "order": 3}, {"id": "s_stationery", "name": "작은 문구", "icon": "✏️", "price": 150, "kind": "thing", "active": "true", "order": 4}, {"id": "s_book", "name": "책 한 권", "icon": "📚", "price": 300, "kind": "thing", "active": "true", "order": 5}, {"id": "s_toy", "name": "작은 장난감", "icon": "🧸", "price": 500, "kind": "thing", "active": "true", "order": 6}, {"id": "a_tv", "name": "TV·태블릿 15분", "icon": "📺", "price": 30, "kind": "activity", "active": "true", "order": 7}, {"id": "a_menu", "name": "저녁 메뉴 고르기", "icon": "🍝", "price": 60, "kind": "activity", "active": "true", "order": 8}, {"id": "a_late", "name": "15분 늦게 자기", "icon": "🌛", "price": 80, "kind": "activity", "active": "true", "order": 9}, {"id": "a_park", "name": "주말 공원 나들이", "icon": "🛝", "price": 150, "kind": "activity", "active": "true", "order": 10}, {"id": "a_friend", "name": "친구 초대해서 놀기", "icon": "👫", "price": 200, "kind": "activity", "active": "true", "order": 11}, {"id": "a_date", "name": "부모님과 둘이 데이트", "icon": "💞", "price": 250, "kind": "activity", "active": "true", "order": 12}], "settings": [{"id": "study_day_points", "value": "10", "note": "하루 공부를 다 하면 받는 코인"}, {"id": "study_week_bonus", "value": "20", "note": "한 주에 정한 날 수만큼 다 하면 보너스"}, {"id": "study_week_days", "value": "5", "note": "보너스를 받는 공부 날 수"}, {"id": "interest_rate", "value": "0.02", "note": "일요일마다 모은 코인에 붙는 이자"}, {"id": "interest_cap", "value": "10", "note": "한 번에 붙는 이자 최대 코인"}, {"id": "monthly_target", "value": "500", "note": "한 달 보통 목표"}, {"id": "monthly_max", "value": "1000", "note": "한 달 최대"}]}</script>
 <script>
 {
-// ================= 설정 =================
-const APP_VERSION = "1.0.0";
-// 아이 정보(이름, 과목, 색)는 앱 코드가 아니라 구글 시트의 kids 탭에서 읽어요.
-const DEMO_KIDS = [
-  {id: "a", name: "첫째", call: "첫째야", subjects: "english,korean,math", color: "#3A86FF", animal: "bunny"},
-  {id: "b", name: "둘째", call: "둘째야", subjects: "hangul,math", color: "#FF7A6B", animal: "cat"}
-];
-let KIDS = {};
-function setKids(rows) {
-  KIDS = {};
-  if (!(rows && rows.length) && !Store.demo) {
-    // 시트에 kids 탭이 아직 없으면 이번 주 계획에 있는 아이로 임시 목록을 만들어요.
-    const subs = {}, pal = ["#3A86FF", "#FF7A6B", "#8AC926", "#8E7DFF"];
-    (Store.data.weeks[0]?.days || []).forEach(d => Object.entries(d.kids || {}).forEach(([k, v]) => { subs[k] = subs[k] || new Set(); Object.keys(v || {}).forEach(x => subs[k].add(x)); }));
-    rows = Object.keys(subs).map((k, i) => ({id: k, name: k, call: k, subjects: [...subs[k]].join(","), color: pal[i % pal.length], animal: i % 2 ? "cat" : "bunny"}));
-  }
-  (rows && rows.length ? rows : DEMO_KIDS).forEach(r => {
-    const id = String(r.id || "").trim();
-    if (!/^[a-z0-9-]{1,20}$/.test(id)) return;
-    KIDS[id] = {name: String(r.name || id), call: String(r.call || r.name || id),
-      subs: String(r.subjects || "").split(",").map(x => x.trim()).filter(x => SUBJ[x]),
-      color: /^#[0-9a-fA-F]{6}$/.test(r.color || "") ? r.color : "#3A86FF", animal: r.animal === "cat" ? "cat" : "bunny"};
-  });
-}
+// ================= 기본 설정 =================
+const APP_VERSION = "2.0.0";
 const SUBJ = {english: "English", korean: "국어", math: "수학", hangul: "한글"};
 const SCOL = {english: "#FF9F1C", korean: "#2EC4B6", math: "#8E7DFF", hangul: "#2EC4B6"};
 const FEEL = [["easy", "쉬웠어"], ["ok", "딱 좋아"], ["hard", "어려웠어"]];
 const DOW = ["일", "월", "화", "수", "목", "금", "토"];
-const TABS = ["kids", "weeks", "logs", "progress", "reviews"];
+const TABS = ["kids", "weeks", "logs", "progress", "reviews", "routines", "routine_logs", "ledger", "shop", "kid_prefs", "settings"];
+const ANIMALS = [["bunny", "토끼"], ["cat", "고양이"], ["bear", "곰"], ["puppy", "강아지"], ["panda", "판다"]];
+const COLORS = ["#7FB2FF", "#FF9A8B", "#8ED1A6", "#C3A6F2", "#FFC97A", "#7FD3D8"];
+const HATS = [["none", "없음", 0], ["ribbon", "리본", 0], ["flower", "꽃", 10], ["cap", "모자", 25], ["crown", "왕관", 45], ["star", "별", 70]];
+const DEF_SETTINGS = {study_day_points: 10, study_week_bonus: 20, study_week_days: 5, interest_rate: 0.02, interest_cap: 10};
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const pad = n => String(n).padStart(2, "0");
 const iso = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
 const parse = s => { const [y, m, d] = String(s).split("-").map(Number); return new Date(y, m - 1, d); };
 const todayIso = () => iso(new Date());
+const num = (v, d = 0) => { const n = Number(v); return Number.isFinite(n) ? n : d; };
+const truthy = v => v === true || v === "true" || v === "TRUE" || v === "1" || v === "yes";
+const uid = p => p + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const $ = id => document.getElementById(id);
 const status = t => { $("status").textContent = t || ""; };
 const ls = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
+function weekStart(dateStr) { const d = parse(dateStr); const off = (d.getDay() + 6) % 7; d.setDate(d.getDate() - off); return iso(d); }
+function hm(d) { return pad(d.getHours()) + ":" + pad(d.getMinutes()); }
+
+// ================= 아이 정보 =================
+const DEMO_KIDS = [
+  {id: "a", name: "첫째", call: "첫째야", subjects: "english,korean,math", color: "#7FB2FF", animal: "bunny"},
+  {id: "b", name: "둘째", call: "둘째야", subjects: "hangul,math", color: "#FF9A8B", animal: "cat"}
+];
+let KIDS = {};
+function setKids(rows) {
+  KIDS = {};
+  if (!(rows && rows.length) && !Store.demo) {
+    const subs = {}, pal = ["#7FB2FF", "#FF9A8B", "#8ED1A6", "#C3A6F2"];
+    (Store.data.weeks[0]?.days || []).forEach(d => Object.entries(d.kids || {}).forEach(([k, v]) => { subs[k] = subs[k] || new Set(); Object.keys(v || {}).forEach(x => subs[k].add(x)); }));
+    rows = Object.keys(subs).map((k, i) => ({id: k, name: k, call: k, subjects: [...subs[k]].join(","), color: pal[i % pal.length], animal: i % 2 ? "cat" : "bunny"}));
+  }
+  (rows && rows.length ? rows : DEMO_KIDS).forEach(r => {
+    const id = String(r.id || "").trim();
+    if (!/^[a-z0-9-]{1,20}$/.test(id)) return;
+    const pref = Store.data.prefs[id] || {};
+    const okc = c => /^#[0-9a-fA-F]{6}$/.test(c || "");
+    KIDS[id] = {name: String(r.name || id), call: String(r.call || r.name || id),
+      subs: String(r.subjects || "").split(",").map(x => x.trim()).filter(x => SUBJ[x]),
+      color: okc(pref.color) ? pref.color : okc(r.color) ? r.color : "#7FB2FF",
+      animal: ANIMALS.some(a => a[0] === pref.animal) ? pref.animal : ANIMALS.some(a => a[0] === r.animal) ? r.animal : "bunny",
+      hat: HATS.some(h => h[0] === pref.hat) ? pref.hat : "none", goal: pref.goal || "", picked: !!pref.animal};
+  });
+}
 
 // ================= 데이터 저장소 =================
-// 연결되면 구글 시트(Apps Script 웹앱)에서 읽고 쓰고, 연결 전에는 이 기기에만 저장하는 데모 모드예요.
 const Store = {
   cfg: ls.get("hb-config", null),
-  data: {kids: [], weeks: [], logs: {}, progress: {}, reviews: {}},
+  version: 0,
+  data: {kids: [], weeks: [], logs: {}, progress: {}, reviews: {}, routines: [], rlogs: {}, ledger: {}, shop: [], prefs: {}, settings: {}},
   get demo() { return !(this.cfg && this.cfg.url && this.cfg.key); },
   async request(params, body) {
     const u = new URL(this.cfg.url);
@@ -213,43 +311,68 @@ const Store = {
     return r.json();
   },
   normalize(raw) {
-    const d = {kids: raw.kids || [], weeks: [], logs: {}, progress: {}, reviews: {}};
+    const d = {kids: raw.kids || [], weeks: [], logs: {}, progress: {}, reviews: {}, routines: [], rlogs: {}, ledger: {}, shop: [], prefs: {}, settings: Object.assign({}, DEF_SETTINGS)};
     (raw.weeks || []).forEach(w => { if (w.start) d.weeks.push({start: w.start, label: w.label, files: w.files, days: w.days || []}); });
     d.weeks.sort((a, b) => a.start < b.start ? 1 : -1);
-    (raw.logs || []).forEach(l => {
-      if (!l.id) return;
-      d.logs[l.id] = {kid: l.kid, date: l.date, sub: l.sub, week: l.week, done: l.done === true || l.done === "true" || l.done === "TRUE",
-        feel: l.feel || undefined, fun: l.fun ? Number(l.fun) : undefined,
-        score: l.score === "" || l.score == null ? undefined : Number(l.score), total: l.total ? Number(l.total) : undefined, note: l.note || "", at: l.at};
-    });
+    (raw.logs || []).forEach(l => { if (l.id) d.logs[l.id] = this.normLog(l); });
     (raw.progress || []).forEach(p => { if (p.kid) d.progress[p.kid] = {subjects: p.subjects || {}}; });
     (raw.reviews || []).forEach(r => { if (r.start) d.reviews[r.start] = {text: r.text}; });
+    (raw.routines || []).forEach(r => { if (r.id) d.routines.push(this.normRoutine(r)); });
+    d.routines.sort((a, b) => a.order - b.order);
+    (raw.routine_logs || []).forEach(r => { if (r.id) d.rlogs[r.id] = Object.assign({}, r, {points: num(r.points)}); });
+    (raw.ledger || []).forEach(r => { if (r.id) d.ledger[r.id] = Object.assign({}, r, {amount: num(r.amount)}); });
+    (raw.shop || []).forEach(r => { if (r.id) d.shop.push(this.normShop(r)); });
+    d.shop.sort((a, b) => a.order - b.order);
+    (raw.kid_prefs || []).forEach(r => { if (r.id) d.prefs[r.id] = r; });
+    (raw.settings || []).forEach(r => { if (r.id && r.value !== "" && r.value != null) d.settings[r.id] = num(r.value, d.settings[r.id]); });
     return d;
   },
+  normLog(l) {
+    return {id: l.id, kid: l.kid, date: l.date, sub: l.sub, week: l.week, done: truthy(l.done), feel: l.feel || undefined, fun: l.fun ? num(l.fun) : undefined,
+      score: l.score === "" || l.score == null ? undefined : num(l.score), total: l.total ? num(l.total) : undefined, note: l.note || "", at: l.at};
+  },
+  normRoutine(r) {
+    return {id: r.id, kid: r.kid || "all", name: r.name || "", icon: r.icon || "", mode: ["by", "within"].includes(r.mode) ? r.mode : "within",
+      target: String(r.target || ""), full: num(r.full), partial: num(r.partial), days: r.days || "everyday",
+      steps: String(r.steps || "").split(",").map(s => s.trim()).filter(Boolean), active: r.active === "" || r.active == null ? true : truthy(r.active), order: num(r.order, 99)};
+  },
+  normShop(r) { return {id: r.id, name: r.name || "", icon: r.icon || "", price: num(r.price), kind: r.kind === "activity" ? "activity" : "thing", active: r.active === "" || r.active == null ? true : truthy(r.active), order: num(r.order, 99)}; },
+  applyOutbox(d) {
+    ls.get("hb-outbox", []).forEach(o => this.applyLocal(d, o.tab, o.row));
+  },
+  applyLocal(d, tab, row) {
+    if (tab === "logs") d.logs[row.id] = this.normLog(row);
+    else if (tab === "routine_logs") d.rlogs[row.id] = Object.assign({}, row, {points: num(row.points)});
+    else if (tab === "ledger") d.ledger[row.id] = Object.assign({}, d.ledger[row.id] || {}, row, {amount: num(row.amount)});
+    else if (tab === "kid_prefs") d.prefs[row.id] = Object.assign({}, d.prefs[row.id] || {}, row);
+    else if (tab === "routines") { const i = d.routines.findIndex(x => x.id === row.id); const n = this.normRoutine(Object.assign({}, i >= 0 ? this.rawRoutine(d.routines[i]) : {}, row)); if (i >= 0) d.routines[i] = n; else d.routines.push(n); }
+    else if (tab === "shop") { const i = d.shop.findIndex(x => x.id === row.id); const n = this.normShop(Object.assign({}, i >= 0 ? d.shop[i] : {}, row)); if (i >= 0) d.shop[i] = n; else d.shop.push(n); }
+    else if (tab === "settings") d.settings[row.id] = num(row.value, d.settings[row.id]);
+  },
+  rawRoutine(r) { return Object.assign({}, r, {steps: r.steps.join(","), active: String(r.active)}); },
   async load() {
     if (this.demo) {
       const demo = JSON.parse($("demo-data").textContent || "{}");
-      this.data = this.normalize(demo);
-      this.data.logs = ls.get("hb-demo-logs", {});
+      const d = this.normalize(demo);
+      ls.get("hb-demo-outbox", []).forEach(o => this.applyLocal(d, o.tab, o.row));
+      this.data = d; this.version = 2;
       return;
     }
     const res = await this.request({action: "read", tabs: TABS.join(",")});
     if (!res || !res.ok) throw new Error(res && res.error || "read failed");
+    this.version = res.version || 1;
     const fresh = this.normalize(res.data || {});
-    // 아직 보내지 못한 기록은 화면에서 유지
-    ls.get("hb-outbox", []).forEach(o => { if (o.tab === "logs") fresh.logs[o.row.id] = Object.assign({}, o.row); });
+    this.missing = TABS.filter(t => !(t in (res.data || {})));
+    this.applyOutbox(fresh);
     this.data = fresh;
     ls.set("hb-cache", res.data);
   },
-  loadCache() {
-    const c = ls.get("hb-cache", null);
-    if (c && !this.demo) this.data = this.normalize(c);
-  },
-  saveLog(id, obj) {
-    this.data.logs[id] = obj;
-    if (this.demo) { ls.set("hb-demo-logs", this.data.logs); return; }
-    const box = ls.get("hb-outbox", []).filter(o => !(o.tab === "logs" && o.row.id === id));
-    box.push({tab: "logs", row: Object.assign({id}, obj)});
+  loadCache() { const c = ls.get("hb-cache", null); if (c && !this.demo) { this.data = this.normalize(c); this.applyOutbox(this.data); } },
+  save(tab, row) {
+    this.applyLocal(this.data, tab, row);
+    if (this.demo) { const b = ls.get("hb-demo-outbox", []).filter(o => !(o.tab === tab && o.row.id === row.id)); b.push({tab, row}); ls.set("hb-demo-outbox", b); return; }
+    const box = ls.get("hb-outbox", []).filter(o => !(o.tab === tab && o.row.id === row.id));
+    box.push({tab, row: Object.assign({}, row)});
     ls.set("hb-outbox", box);
     this.flush();
   },
@@ -258,15 +381,21 @@ const Store = {
     if (this.demo || this.flushing) return;
     this.flushing = true;
     try {
-      let box = ls.get("hb-outbox", []);
-      while (box.length) {
-        const o = box[0];
+      const tried = new Set(), key = o => o.tab + "|" + o.row.id + "|" + JSON.stringify(o.row);
+      let blocked = 0;
+      for (;;) {
+        const o = ls.get("hb-outbox", []).find(x => !tried.has(key(x)));
+        if (!o) break;
+        tried.add(key(o));
         const res = await this.request(null, {action: "upsert", tab: o.tab, row: o.row});
-        if (!res || !res.ok) throw new Error(res && res.error || "write failed");
-        box = ls.get("hb-outbox", []).filter(x => !(x.tab === o.tab && x.row.id === o.row.id && x.row.at === o.row.at));
-        ls.set("hb-outbox", box);
+        if (!res || !res.ok) {
+          if (res && res.error === "not writable") { blocked++; continue; }   // 시트 연결 코드가 옛 버전이면 기록을 지우지 않고 기다려요
+          throw new Error(res && res.error || "write failed");
+        }
+        ls.set("hb-outbox", ls.get("hb-outbox", []).filter(x => key(x) !== key(o)));
       }
-      if (status.last === "offline") status("");
+      this.blocked = blocked;
+      if (status.last === "offline") { status(""); status.last = ""; }
     } catch (e) {
       status("인터넷이 연결되면 기록을 자동으로 보낼게요. (아직 보내지 못한 기록 " + ls.get("hb-outbox", []).length + "개)");
       status.last = "offline";
@@ -274,18 +403,33 @@ const Store = {
   }
 };
 
-// ================= 공통 그림 =================
-function avatar(kid, size) {
-  const c = KIDS[kid].color;
-  const ears = KIDS[kid].animal === "bunny"
-    ? `<ellipse cx="34" cy="18" rx="10" ry="24" fill="${c}"/><ellipse cx="66" cy="18" rx="10" ry="24" fill="${c}"/><ellipse cx="34" cy="20" rx="5" ry="16" fill="#FFD6E0"/><ellipse cx="66" cy="20" rx="5" ry="16" fill="#FFD6E0"/>`
-    : `<path d="M18 40 L26 6 L46 28Z" fill="${c}"/><path d="M82 40 L74 6 L54 28Z" fill="${c}"/><path d="M24 34 L28 16 L38 28Z" fill="#FFE5B4"/><path d="M76 34 L72 16 L62 28Z" fill="#FFE5B4"/>`;
+// ================= 그림 =================
+function hatSvg(h) {
+  if (h === "ribbon") return `<path d="M50 14 L36 6 L36 22Z M50 14 L64 6 L64 22Z" fill="#FF7AA8"/><circle cx="50" cy="14" r="5" fill="#FF5C93"/>`;
+  if (h === "flower") return `<g transform="translate(68 18)">${[0, 72, 144, 216, 288].map(a => `<circle cx="${(8 * Math.cos(a * Math.PI / 180)).toFixed(1)}" cy="${(8 * Math.sin(a * Math.PI / 180)).toFixed(1)}" r="6" fill="#FFB3C7"/>`).join("")}<circle r="5" fill="#FFD25E"/></g>`;
+  if (h === "cap") return `<path d="M24 30 Q50 0 76 30Z" fill="#5B8DEF"/><rect x="60" y="26" width="28" height="7" rx="3" fill="#3D6FD1"/>`;
+  if (h === "crown") return `<path d="M30 30 L32 10 L42 22 L50 6 L58 22 L68 10 L70 30Z" fill="#FFC83D" stroke="#E8A300" stroke-width="2"/>`;
+  if (h === "star") return `<path d="M50 2l5 10 11 1.5-8 7.5 2 11-10-5.5-10 5.5 2-11-8-7.5 11-1.5z" fill="#FFD25E" stroke="#E8A300" stroke-width="1.5"/>`;
+  return "";
+}
+function avatar(kid, size, o) {
+  const K = Object.assign({color: "#7FB2FF", animal: "bunny", hat: "none"}, KIDS[kid] || {}, o || {});
+  const c = K.color, a = K.animal;
+  let ears = "", extra = "";
+  if (a === "bunny") ears = `<ellipse cx="34" cy="18" rx="10" ry="24" fill="${c}"/><ellipse cx="66" cy="18" rx="10" ry="24" fill="${c}"/><ellipse cx="34" cy="20" rx="5" ry="16" fill="#FFD6E0"/><ellipse cx="66" cy="20" rx="5" ry="16" fill="#FFD6E0"/>`;
+  else if (a === "cat") ears = `<path d="M18 40 L26 6 L46 28Z" fill="${c}"/><path d="M82 40 L74 6 L54 28Z" fill="${c}"/><path d="M24 34 L28 16 L38 28Z" fill="#FFE5B4"/><path d="M76 34 L72 16 L62 28Z" fill="#FFE5B4"/>`;
+  else if (a === "bear") ears = `<circle cx="24" cy="30" r="13" fill="${c}"/><circle cx="76" cy="30" r="13" fill="${c}"/><circle cx="24" cy="30" r="6" fill="#FFE5B4"/><circle cx="76" cy="30" r="6" fill="#FFE5B4"/>`;
+  else if (a === "puppy") ears = `<ellipse cx="18" cy="52" rx="10" ry="22" fill="${c}" transform="rotate(15 18 52)"/><ellipse cx="82" cy="52" rx="10" ry="22" fill="${c}" transform="rotate(-15 82 52)"/>`;
+  else if (a === "panda") { ears = `<circle cx="24" cy="30" r="12" fill="#2B2B33"/><circle cx="76" cy="30" r="12" fill="#2B2B33"/>`; extra = `<ellipse cx="38" cy="54" rx="8" ry="10" fill="#2B2B33" transform="rotate(-20 38 54)"/><ellipse cx="62" cy="54" rx="8" ry="10" fill="#2B2B33" transform="rotate(20 62 54)"/>`; }
+  const face = a === "panda" ? "#FFFFFF" : "#FFF4E6";
+  const head = a === "panda" ? "#F4F4F6" : c;
   return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true">${ears}
-<circle cx="50" cy="56" r="36" fill="${c}"/><circle cx="50" cy="60" r="28" fill="#FFF4E6"/>
+<circle cx="50" cy="56" r="36" fill="${head}"/><circle cx="50" cy="60" r="28" fill="${face}"/>${extra}
 <circle cx="39" cy="54" r="4.5" fill="#22313F"/><circle cx="61" cy="54" r="4.5" fill="#22313F"/>
 <circle cx="40.5" cy="52.5" r="1.4" fill="#fff"/><circle cx="62.5" cy="52.5" r="1.4" fill="#fff"/>
 <ellipse cx="31" cy="66" rx="6" ry="3.5" fill="#FFB4A8"/><ellipse cx="69" cy="66" rx="6" ry="3.5" fill="#FFB4A8"/>
-<path d="M43 66 Q50 73 57 66" stroke="#22313F" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+${a === "puppy" || a === "bear" ? `<ellipse cx="50" cy="63" rx="5" ry="3.5" fill="#22313F"/>` : ""}
+<path d="M43 68 Q50 74 57 68" stroke="#22313F" stroke-width="3" fill="none" stroke-linecap="round"/>${hatSvg(K.hat)}</svg>`;
 }
 const STAR = (fill = "#FFC83D") => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.9 6.2 6.8.8-5 4.6 1.4 6.7L12 17.1l-6 3.4 1.3-6.7-5-4.6 6.8-.8z" fill="${fill}" stroke="#E8A300" stroke-width="1"/></svg>`;
 function face(k) {
@@ -294,19 +438,130 @@ function face(k) {
   return `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="${col}"/><circle cx="8.5" cy="10" r="1.4" fill="#22313F"/><circle cx="15.5" cy="10" r="1.4" fill="#22313F"/><path d="${mouth}" stroke="#22313F" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`;
 }
 const HEART = n => `<svg viewBox="0 0 ${n * 26} 24" style="width:${n * 22}px;height:22px" aria-hidden="true">${Array.from({length: n}, (_, i) => `<path transform="translate(${i * 26} 0)" d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#FF6B8A"/>`).join("")}</svg>`;
-function burst() {
+function burst(n = 50) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const box = $("confetti"), cols = ["#FFC83D", "#FF7A6B", "#3A86FF", "#8AC926", "#2EC4B6", "#FF6B8A"];
-  for (let i = 0; i < 70; i++) {
+  const box = $("confetti"), cols = ["#FFC83D", "#FF9A8B", "#7FB2FF", "#8ED1A6", "#C3A6F2"];
+  for (let i = 0; i < n; i++) {
     const e = document.createElement("i");
-    e.style.left = Math.random() * 100 + "vw";
-    e.style.background = cols[i % cols.length];
-    e.style.animationDelay = Math.random() * .4 + "s";
-    e.style.animationDuration = 1.2 + Math.random() * 1.2 + "s";
-    box.appendChild(e);
-    setTimeout(() => e.remove(), 3000);
+    e.style.left = Math.random() * 100 + "vw"; e.style.background = cols[i % cols.length];
+    e.style.animationDelay = Math.random() * .4 + "s"; e.style.animationDuration = 1.2 + Math.random() * 1.2 + "s";
+    box.appendChild(e); setTimeout(() => e.remove(), 3000);
   }
 }
+
+// ================= 코인 (1코인 = 1루피) =================
+const Points = {
+  rows(kid) { return Object.values(Store.data.ledger).filter(r => r.kid === kid); },
+  bal(kid) { let spend = 0, save = 0; this.rows(kid).forEach(r => { if (r.jar === "save") save += r.amount; else spend += r.amount; }); return {spend, save}; },
+  monthEarned(kid, ym) { return this.rows(kid).filter(r => String(r.date).startsWith(ym) && r.amount > 0 && !["move"].includes(r.kind)).reduce((s, r) => s + r.amount, 0); },
+  progressCount(kid) {
+    const r = Object.values(Store.data.rlogs).filter(x => x.kid === kid && (x.result === "full" || x.result === "partial")).length;
+    const s = this.rows(kid).filter(x => x.kind === "study" && x.amount > 0).length;
+    return r + s;
+  },
+  add(row) { Store.save("ledger", Object.assign({date: todayIso(), status: "", at: new Date().toISOString(), jar: "spend"}, row)); },
+  syncStudy(kid, date, week) {
+    if (!week) return;
+    const S = Store.data.settings;
+    const allDone = d => { const day = week.days.find(x => x.date === d); if (!day || !day.kids?.[kid]) return false; const subs = Object.keys(day.kids[kid]); return subs.length > 0 && subs.every(s => Learn.getLog(kid, d, s).done); };
+    const id = "study_" + kid + "_" + date;
+    const amt = allDone(date) ? num(S.study_day_points, 10) : 0;
+    const cur = Store.data.ledger[id];
+    if (cur ? cur.amount !== amt : amt > 0) this.add({id, kid, date, kind: "study", jar: "spend", amount: amt, reason: "오늘의 공부 다 했어요"});
+    const days = week.days.filter(d => allDone(d.date)).length;
+    const wid = "studyweek_" + kid + "_" + week.start;
+    const wamt = days >= num(S.study_week_days, 5) ? num(S.study_week_bonus, 20) : 0;
+    const wc = Store.data.ledger[wid];
+    if (!wc ? wamt > 0 : wc.amount !== wamt) this.add({id: wid, kid, date, kind: "weekly", jar: "spend", amount: wamt, reason: "한 주 공부를 꾸준히 했어요"});
+  }
+};
+
+// ================= 모듈: 루틴 (타임어택) =================
+const Routines = {
+  timer: null, open: null,
+  list(kid, date) {
+    const d = parse(date).getDay(), weekend = d === 0 || d === 6;
+    return Store.data.routines.filter(r => r.active && (r.kid === "all" || r.kid === kid) &&
+      (r.days === "everyday" || r.days === "free" || (r.days === "weekday" && !weekend) || (r.days === "weekend" && weekend)));
+  },
+  logId: (kid, date, rid) => kid + "_" + date + "_" + rid,
+  log(kid, date, rid) { return Store.data.rlogs[this.logId(kid, date, rid)]; },
+  targetLabel(r) { return r.mode === "by" ? r.target + "까지" : r.target + "분 안에"; },
+  deadlineFor(r, start) {
+    if (r.mode === "by") { const [h, m] = r.target.split(":").map(Number); const d = new Date(start); d.setHours(h || 0, m || 0, 0, 0); return d; }
+    return new Date(start.getTime() + num(r.target, 15) * 60000);
+  },
+  card(kid, r, date) {
+    const L = this.log(kid, date, r.id);
+    const st = !L ? "" : L.result === "full" ? "full" : L.result === "partial" ? "partial" : L.started ? "going" : "";
+    const txt = st === "full" ? `시간 안에 했어요 +${L.points}` : st === "partial" ? `끝까지 했어요 +${L.points}` : st === "going" ? "하는 중이에요" : `시간 안에 +${r.full} · 늦어도 +${r.partial}`;
+    return `<button class="rc ${st}" data-act="routine" data-id="${esc(r.id)}"><span class="ic">${esc(r.icon)}</span><h3>${esc(r.name)}</h3><span class="tg">${esc(this.targetLabel(r))}</span><span class="st">${esc(txt)}</span></button>`;
+  },
+  start(kid, r) {
+    const date = todayIso(), id = this.logId(kid, date, r.id), old = Store.data.rlogs[id];
+    if (old && (old.result === "full" || old.result === "partial")) { this.open = {kid, rid: r.id, done: true}; return; }
+    if (!old || !old.started) {
+      const now = new Date();
+      Store.save("routine_logs", {id, kid, date, routine: r.id, started: now.toISOString(), deadline: this.deadlineFor(r, now).toISOString(), finished: "", result: "", points: 0, at: now.toISOString()});
+    }
+    this.open = {kid, rid: r.id, checked: ls.get("hb-steps-" + id, [])};
+  },
+  finish(kid, r) {
+    const date = todayIso(), id = this.logId(kid, date, r.id), L = Store.data.rlogs[id];
+    if (!L) return;
+    const now = new Date(), late = now > new Date(L.deadline);
+    const result = late ? "partial" : "full", pts = late ? r.partial : r.full;
+    Store.save("routine_logs", Object.assign({}, L, {finished: now.toISOString(), result, points: pts, at: now.toISOString()}));
+    Points.add({id: "routine_" + id, kid, kind: "routine", jar: "spend", amount: pts, reason: r.name + (late ? " (조금 늦었지만 끝까지)" : " (시간 안에)")});
+    this.open = {kid, rid: r.id, done: true, fresh: true};
+    if (!late) burst(40);
+  },
+  cancel(kid, r) {
+    const id = this.logId(kid, todayIso(), r.id), L = Store.data.rlogs[id];
+    if (L && !L.result) Store.save("routine_logs", Object.assign({}, L, {started: "", deadline: "", at: new Date().toISOString()}));
+    this.close();
+  },
+  close() { this.open = null; if (this.timer) { clearInterval(this.timer); this.timer = null; } $("ov").hidden = true; $("ov").innerHTML = ""; },
+  pie(frac, over) {
+    const f = Math.max(0, Math.min(1, frac)), a = f * 2 * Math.PI, x = 100 + 90 * Math.sin(a), y = 100 - 90 * Math.cos(a);
+    const path = f >= 0.999 ? `<circle cx="100" cy="100" r="90" fill="#FF9A8B"/>` : f <= 0.001 ? "" : `<path d="M100 100 L100 10 A90 90 0 ${f > 0.5 ? 1 : 0} 1 ${x.toFixed(1)} ${y.toFixed(1)} Z" fill="#FF9A8B"/>`;
+    return `<svg viewBox="0 0 200 200" role="img" aria-label="남은 시간"><circle cx="100" cy="100" r="96" fill="#fff" stroke="#EADFCF" stroke-width="6"/>${over ? `<circle cx="100" cy="100" r="90" fill="#FFE8B5"/>` : path}<circle cx="100" cy="100" r="8" fill="#22313F"/></svg>`;
+  },
+  renderOverlay() {
+    const o = this.open, ov = $("ov");
+    if (!o) return this.close();
+    const r = Store.data.routines.find(x => x.id === o.rid), K = KIDS[o.kid];
+    if (!r || !K) return this.close();
+    const id = this.logId(o.kid, todayIso(), r.id), L = Store.data.rlogs[id];
+    ov.hidden = false; ov.style.setProperty("--k", K.color);
+    if (o.done) {
+      const full = L && L.result === "full";
+      ov.innerHTML = `<div class="in"><h2>${esc(r.icon)} ${esc(r.name)}</h2><div class="result"><div class="${o.fresh ? "hop" : ""}" style="display:inline-block">${avatar(o.kid, 150)}</div>
+<h3>${full ? "시간 안에 해냈어!" : "조금 늦었지만 끝까지 했어!"}</h3><p class="jua" style="font-size:26px">+${L ? L.points : 0} 코인</p>
+<button class="done-btn" data-ov="close" style="max-width:360px">좋아요</button></div></div>`;
+      return;
+    }
+    const start = new Date(L.started), dl = new Date(L.deadline), now = new Date();
+    const total = Math.max(60000, dl - start), left = dl - now, over = left <= 0;
+    const mins = Math.ceil(Math.max(0, left) / 60000);
+    const steps = r.steps.map((s, i) => `<button class="step ${o.checked.includes(i) ? "ok" : ""}" data-ov="step" data-i="${i}"><span class="bx">${o.checked.includes(i) ? "✓" : ""}</span>${esc(s)}</button>`).join("");
+    ov.innerHTML = `<div class="in"><h2>${esc(r.icon)} ${esc(r.name)}</h2>
+<div class="clockbox">${this.pie(left / total, over)}<div class="left">${over ? "시간이 지났어" : mins + "분 남았어"}</div>
+<div class="msg">${over ? "괜찮아, 끝까지 하면 +" + r.partial + " 코인이야" : esc(this.targetLabel(r)) + " 하면 +" + r.full + " 코인 · 지금 " + hm(now)}</div></div>
+<div><div class="steps2">${steps}</div><div class="row" style="margin-top:14px"><button class="done-btn" data-ov="finish">다 했어!</button></div>
+<div class="row" style="margin-top:10px"><button class="quiet" data-ov="cancel">나중에 할래</button></div></div></div>`;
+    if (!this.timer) this.timer = setInterval(() => { if (this.open && !this.open.done) this.renderOverlay(); }, 15000);
+  },
+  onOverlayClick(b) {
+    const o = this.open; if (!o) return;
+    const r = Store.data.routines.find(x => x.id === o.rid);
+    const act = b.dataset.ov;
+    if (act === "close") { this.close(); render(); return; }
+    if (act === "cancel") { this.cancel(o.kid, r); render(); return; }
+    if (act === "step") { const i = Number(b.dataset.i); o.checked = o.checked.includes(i) ? o.checked.filter(x => x !== i) : o.checked.concat(i); ls.set("hb-steps-" + this.logId(o.kid, todayIso(), r.id), o.checked); this.renderOverlay(); return; }
+    if (act === "finish") { if (this.timer) { clearInterval(this.timer); this.timer = null; } this.finish(o.kid, r); this.renderOverlay(); render(); }
+  }
+};
 
 // ================= 모듈: 학습 =================
 const Learn = {
@@ -319,6 +574,7 @@ const Learn = {
     if (this.week) { const same = ws.find(w => w.start === this.week.start); if (same) return same; }
     return ws.find(w => w.start <= todayIso()) || ws[ws.length - 1];
   },
+  currentWeek() { const ws = Store.data.weeks; return ws.find(w => w.start <= todayIso()) || ws[ws.length - 1] || null; },
   defaultDay(w) {
     const ds = (w?.days || []).map(d => d.date), t = todayIso();
     if (!ds.length) return null;
@@ -326,7 +582,12 @@ const Learn = {
     return t < ds[0] ? ds[0] : ds[ds.length - 1];
   },
   dlabel(s) { const d = parse(s); return DOW[d.getDay()] + " " + (d.getMonth() + 1) + "/" + d.getDate(); },
-  stars(kid) { return Object.values(Store.data.logs).filter(l => l.kid === kid && l.done).length; },
+  todayCount(kid) {
+    const w = this.currentWeek(), day = w?.days.find(d => d.date === todayIso());
+    if (!day || !day.kids?.[kid]) return null;
+    const subs = Object.keys(day.kids[kid]);
+    return {done: subs.filter(s => this.getLog(kid, day.date, s).done).length, total: subs.length};
+  },
   stats(kid, w) {
     const subs = KIDS[kid].subs, per = {};
     let total = 0, done = 0, sc = 0, sct = 0, hard = 0, fb = 0;
@@ -341,32 +602,11 @@ const Learn = {
     }));
     return {total, done, acc: sct ? Math.round(sc / sct * 100) : null, hard, fb, per};
   },
-  mountain(kid, stars) {
-    const per = 15, lvl = Math.floor(stars / per) + 1, at = stars % per;
-    const pts = Array.from({length: per + 1}, (_, i) => { const t = i / per; return [40 + t * 500 + Math.sin(t * Math.PI * 3) * 18, 222 - t * 175 + Math.cos(t * Math.PI * 4) * 10]; });
-    const path = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(0) + " " + p[1].toFixed(0)).join(" ");
-    const [cx, cy] = pts[at];
-    return `<svg viewBox="0 0 600 250" role="img" aria-label="별 ${stars}개, 레벨 ${lvl}">
-<path d="M0 250 L170 70 L300 170 L430 40 L600 230 L600 250Z" fill="${KIDS[kid].color}" fill-opacity=".28"/>
-<path d="M370 108 L430 40 L490 108 Q460 96 430 110 Q400 96 370 108Z" fill="#fff"/>
-<path d="M0 250 Q150 190 300 225 T600 215 L600 250Z" fill="#B7E07A"/>
-<path d="${path}" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
-${pts.map((p, i) => `<circle cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="${i === per ? 0 : 7}" fill="${i < at ? "#FFC83D" : "#fff"}" stroke="${i < at ? "#E8A300" : "#D7CFC2"}" stroke-width="2"/>`).join("")}
-<g transform="translate(${pts[per][0] - 4} ${pts[per][1] - 46})"><rect width="4" height="48" fill="#22313F"/><path d="M4 2 L40 12 L4 22Z" fill="#FF7A6B"/></g>
-<g transform="translate(${cx - 26} ${cy - 50})">${avatar(kid, 52)}</g></svg>`;
-  },
-  homeCard() {
-    const tile = kid => { const K = KIDS[kid]; const w = this.week; const d = this.defaultDay(w);
-      const left = w ? K.subs.filter(s => w.days.find(x => x.date === d)?.kids?.[kid]?.[s] && !this.getLog(kid, d, s).done).length : 0;
-      return `<a href="#k-${esc(kid)}" style="--k:${K.color}">${avatar(kid, 120)}${esc(K.name)}<small>${K.subs.map(s => SUBJ[s]).join(" · ")}</small><span class="mini">${w ? (left ? "오늘 남은 과목 " + left + "개" : "오늘 다 했어요") : "학습지 준비 중"}</span></a>`; };
-    return `<section class="mod"><h2><i></i>오늘의 학습</h2><div class="pick">${Object.keys(KIDS).map(tile).join("")}</div></section>`;
-  },
   kidView(kid) {
     const K = KIDS[kid], w = this.week;
     if (!w) return `<div class="panel">이번 주 학습지가 아직 없어요. 월요일에 새 학습지가 나오면 여기에 보여요.</div>`;
     const day = this.day[kid] && w.days.find(d => d.date === this.day[kid]) ? this.day[kid] : this.defaultDay(w);
     this.day[kid] = day;
-    const stars = this.stars(kid), need = 15 - (stars % 15), lvl = Math.floor(stars / 15) + 1;
     const dayObj = w.days.find(d => d.date === day) || w.days[0];
     const chips = w.days.map(d => `<button class="day ${d.date === day ? "on" : ""}" data-day="${esc(d.date)}" aria-pressed="${d.date === day}">${esc(this.dlabel(d.date))}<span class="dots">${K.subs.filter(s => d.kids?.[kid]?.[s]).map(s => `<i class="${this.getLog(kid, d.date, s).done ? "f" : ""}"></i>`).join("")}</span></button>`).join("");
     const cards = K.subs.map(s => {
@@ -383,12 +623,10 @@ ${pts.map((p, i) => `<circle cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="
     const grid = `<div class="grid" style="grid-template-columns:70px repeat(${w.days.length},minmax(0,1fr))"><span></span>${w.days.map(d => `<span class="h">${esc(DOW[parse(d.date).getDay()])}</span>`).join("")}
 ${K.subs.map(s => `<span class="h" style="align-self:center">${SUBJ[s]}</span>${w.days.map(d => { const L = this.getLog(kid, d.date, s); const has = d.kids?.[kid]?.[s]; return `<span class="stk ${L.done ? "f" : ""} ${this.justDone === this.logId(kid, d.date, s) ? "new" : ""}" aria-label="${has ? (L.done ? "완료" : "아직") : "없음"}">${L.done ? STAR() : ""}</span>`; }).join("")}`).join("")}</div>`;
     this.justDone = null;
-    return `<div class="kidv" style="--k:${K.color}"><div class="hero">
-<div class="panel hello">${avatar(kid, 120)}<h1>${esc(K.call)}, 안녕!</h1><div class="stars"><span style="width:34px;height:34px;display:inline-block">${STAR()}</span>별 ${stars}개</div></div>
-<div class="panel mount"><div class="lvl">레벨 ${lvl} 산 오르기<small>꼭대기까지 별 ${need}개 남았어</small></div>${this.mountain(kid, stars)}</div></div>
-<div class="days" role="group" aria-label="요일 고르기">${chips}</div>
-<div class="cards">${cards}</div>
-<div class="board panel"><h2>이번 주 스티커 판</h2>${grid}</div></div>`;
+    const S = Store.data.settings;
+    return `<div class="note" style="border-style:solid">오늘 과목을 모두 끝내면 +${num(S.study_day_points, 10)} 코인, 한 주에 ${num(S.study_week_days, 5)}일 다 하면 +${num(S.study_week_bonus, 20)} 코인을 더 받아요.</div>
+<div class="days" role="group" aria-label="요일 고르기">${chips}</div><div class="cards">${cards}</div>
+<div class="board panel"><h2>이번 주 스티커 판</h2>${grid}</div>`;
   },
   parentView() {
     const w = this.week;
@@ -406,8 +644,8 @@ ${K.subs.map(s => `<span class="h" style="align-self:center">${SUBJ[s]}</span>${
       const rows = w.days.flatMap(d => K.subs.filter(s => d.kids?.[kid]?.[s]).map(s => {
         const L = this.getLog(kid, d.date, s), p = d.kids[kid][s], id = this.logId(kid, d.date, s);
         return `<tr><td class="name">${esc(this.dlabel(d.date))} ${SUBJ[s]}</td><td>${esc(p.topic)}</td><td class="${L.done ? "ok" : "no"}">${L.done ? "완료" : "–"}</td><td>${L.feel ? feelTxt[L.feel] || "" : "–"}</td><td>${L.fun ? "♥".repeat(L.fun) : "–"}</td>
-<td><input class="sc1" inputmode="numeric" data-id="${esc(id)}" data-f="score" aria-label="맞은 개수" value="${typeof L.score === "number" && !isNaN(L.score) ? L.score : ""}"> / ${esc(p.items ?? "")}</td>
-<td><input class="memo" data-id="${esc(id)}" data-f="note" aria-label="메모" value="${esc(L.note || "")}" placeholder="메모"></td></tr>`;
+<td><input class="sc1" inputmode="numeric" data-log="${esc(id)}" data-f="score" aria-label="맞은 개수" value="${typeof L.score === "number" && !isNaN(L.score) ? L.score : ""}"> / ${esc(p.items ?? "")}</td>
+<td><input class="memo" data-log="${esc(id)}" data-f="note" aria-label="메모" value="${esc(L.note || "")}" placeholder="메모"></td></tr>`;
       })).join("");
       return `<section class="pp"><h2>${esc(K.name)} · 날짜별 기록</h2><div class="scroll"><table><thead><tr><th class="name">날짜</th><th>주제</th><th>완료</th><th>느낌</th><th>재미</th><th>맞은 개수</th><th>메모</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
     }).join("");
@@ -416,7 +654,7 @@ ${K.subs.map(s => `<span class="h" style="align-self:center">${SUBJ[s]}</span>${
       return units.length ? `<div class="mapc"><h3>${esc(KIDS[kid].name)} · ${SUBJ[s]}</h3><div class="steps">${units.map((u, i) => `<span class="${esc(u.status)}">${i + 1}. ${esc(u.name)}</span>`).join("")}</div></div>` : "";
     })).join("");
     const rev = Store.data.reviews[w.start];
-    return `<div class="ph"><h1>학습 · 부모 화면</h1><select id="wk" aria-label="주 고르기">${opts}</select></div>
+    return `<div class="ph"><h2 style="font-size:26px;margin-inline-end:auto">학습</h2><select id="wk" aria-label="주 고르기">${opts}</select></div>
 <div class="kpis">${kp}</div>
 <section class="pp"><h2>일요일 점검과 다음 주 조정</h2><div class="rev">${rev ? esc(rev.text) : "일요일 저녁에 이번 주 기록을 보고 다음 주 진도와 난이도를 어떻게 바꿨는지 여기에 적혀요. 맞은 개수를 적어 두면 더 정확해져요."}</div></section>
 ${tables}
@@ -426,42 +664,202 @@ ${tables}
   onClick(b, kid) {
     if (b.dataset.day) { this.day[kid] = b.dataset.day; return true; }
     const s = b.dataset.sub, date = this.day[kid];
-    if (!s || !date) return false;
+    if (!s || !date || !["done", "feel", "fun"].includes(b.dataset.act)) return false;
     const id = this.logId(kid, date, s);
-    const L = Object.assign({}, this.getLog(kid, date, s), {kid, date, sub: s, week: this.week.start, at: new Date().toISOString()});
+    const L = Object.assign({}, this.getLog(kid, date, s), {id, kid, date, sub: s, week: this.week.start, at: new Date().toISOString()});
     if (b.dataset.act === "done") { L.done = !L.done; if (L.done) { this.justDone = id; burst(); } }
     else if (b.dataset.act === "feel") L.feel = b.dataset.v;
-    else if (b.dataset.act === "fun") L.fun = Number(b.dataset.v);
-    Store.saveLog(id, L);
+    else L.fun = Number(b.dataset.v);
+    Store.save("logs", L);
+    if (b.dataset.act === "done") Points.syncStudy(kid, date, this.week);
     return true;
   },
   onChange(t) {
     if (t.id === "wk") { this.week = Store.data.weeks.find(x => x.start === t.value) || this.week; return true; }
-    if (!t.dataset.id) return false;
-    const id = t.dataset.id, [kid, date, sub] = id.split("_");
+    if (!t.dataset.log) return false;
+    const id = t.dataset.log, [kid, date, sub] = id.split("_");
     const plan = this.week.days.find(d => d.date === date)?.kids?.[kid]?.[sub];
-    const L = Object.assign({}, this.getLog(kid, date, sub), {kid, date, sub, week: this.week.start, at: new Date().toISOString()});
-    if (t.dataset.f === "score") { const n = parseInt(t.value, 10); if (Number.isFinite(n)) { L.score = Math.max(0, n); L.total = plan?.items || L.total; } else delete L.score; }
+    const L = Object.assign({}, this.getLog(kid, date, sub), {id, kid, date, sub, week: this.week.start, at: new Date().toISOString()});
+    if (t.dataset.f === "score") { const n = parseInt(t.value, 10); if (Number.isFinite(n)) { L.score = Math.max(0, n); L.total = plan?.items || L.total; } else L.score = ""; }
     else L.note = t.value.slice(0, 300);
-    Store.saveLog(id, L);
+    Store.save("logs", L);
     return false;
   }
 };
 
-// 나중에 생활 대시보드 모듈(일정, 집안일 스티커, 용돈 등)을 여기에 같은 모양으로 추가해요.
-const MODULES = [Learn];
+// ================= 아이 화면 =================
+const Kid = {
+  tab: {},
+  header(kid) {
+    const K = KIDS[kid], b = Points.bal(kid);
+    return `<div class="top"><div class="${Kid.hop === kid ? "hop" : ""}">${avatar(kid, 92)}</div><div><h1>${esc(K.call)}, 안녕!</h1><div class="sub">${esc(Learn.dlabel(todayIso()))}</div></div>
+<div class="coins"><div class="coin"><b>${b.spend}</b><span>쓸 코인</span></div><div class="coin"><b>${b.save}</b><span>모은 코인</span></div></div></div>`;
+  },
+  view(kid) {
+    const K = KIDS[kid], tab = this.tab[kid] || "today";
+    const tabs = [["today", "오늘"], ["study", "공부"], ["shop", "가게"], ["buddy", "내 친구"]];
+    const nav = `<div class="subnav" style="--k:${K.color}">${tabs.map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? "on" : ""}">${l}</button>`).join("")}</div>`;
+    let body = "";
+    if (tab === "study") body = Learn.kidView(kid);
+    else if (tab === "shop") body = this.shopView(kid);
+    else if (tab === "buddy") body = this.buddyView(kid);
+    else body = this.todayView(kid);
+    this.hop = null;
+    return `<div class="kidv" style="--k:${K.color}">${this.header(kid)}${nav}${body}</div>`;
+  },
+  todayView(kid) {
+    const date = todayIso(), rs = Routines.list(kid, date), K = KIDS[kid];
+    const sc = Learn.todayCount(kid);
+    const study = sc ? `<button class="rc ${sc.done === sc.total ? "full" : ""}" data-tab="study"><span class="ic">📚</span><h3>오늘의 공부</h3><span class="tg">${sc.done}/${sc.total} 과목</span><span class="st">${sc.done === sc.total ? "다 했어요 +" + num(Store.data.settings.study_day_points, 10) : "다 하면 +" + num(Store.data.settings.study_day_points, 10)}</span></button>` : "";
+    let goal = "";
+    const g = Store.data.shop.find(x => x.id === K.goal);
+    if (g) { const s = Points.bal(kid).save, p = Math.min(100, Math.round(s / Math.max(1, g.price) * 100)); goal = `<div class="panel goal"><b class="jua" style="font-size:20px">목표: ${esc(g.icon)} ${esc(g.name)}</b> <span style="color:var(--mute)">모은 코인 ${s} / ${g.price}</span><div class="gbar"><i style="width:${p}%"></i></div></div>`; }
+    const warn = Store.data.routines.length ? "" : `<div class="note">루틴 목록이 아직 없어요. 부모님 화면에서 시트 연결 코드를 새 버전으로 바꾸면 보여요.</div>`;
+    return `${warn}<div class="rgrid">${rs.map(r => Routines.card(kid, r, date)).join("")}${study}</div>${goal}`;
+  },
+  shopView(kid) {
+    const K = KIDS[kid], b = Points.bal(kid);
+    const items = Store.data.shop.filter(x => x.active);
+    const sec = (kind, title) => { const xs = items.filter(x => x.kind === kind); return xs.length ? `<h2 class="jua" style="font-size:24px;margin-top:18px">${title}</h2><div class="shop">${xs.map(x => `<div class="item"><span class="ic">${esc(x.icon)}</span><span class="nm">${esc(x.name)}</span><span class="pr">${x.price} 코인</span>
+<button class="buy" data-act="buy" data-id="${esc(x.id)}" ${b.spend < x.price ? "disabled" : ""}>${b.spend < x.price ? (x.price - b.spend) + " 더 모으면" : "살래요"}</button>
+<button class="gl" data-act="goal" data-id="${esc(x.id)}">${K.goal === x.id ? "내 목표예요" : "목표로 정하기"}</button></div>`).join("")}</div>` : ""; };
+    const mine = Points.rows(kid).filter(r => r.kind === "buy").sort((a, c) => (a.at < c.at ? 1 : -1)).slice(0, 6);
+    return `<div class="jars"><div class="jar"><div>쓸 코인</div><b>${b.spend}</b><div class="row"><button class="quiet" data-act="move" data-v="10" ${b.spend < 10 ? "disabled" : ""}>10 모으기로 옮기기 →</button></div></div>
+<div class="jar"><div>모은 코인 (일요일마다 조금씩 늘어요)</div><b>${b.save}</b><div class="row"><button class="quiet" data-act="move" data-v="-10" ${b.save < 10 ? "disabled" : ""}>← 10 꺼내 쓰기</button></div></div></div>
+${sec("thing", "살 수 있는 것")}${sec("activity", "하고 싶은 것")}
+${mine.length ? `<div class="panel mine"><b class="jua" style="font-size:20px">내가 산 것</b><ul>${mine.map(r => `<li>${esc(r.reason)} · ${-r.amount} 코인 · ${r.status === "done" ? "받았어요" : "부모님이 곧 줄 거예요"}</li>`).join("")}</ul></div>` : ""}`;
+  },
+  buddyView(kid) {
+    const K = KIDS[kid], cnt = Points.progressCount(kid);
+    const animals = ANIMALS.map(([a, l]) => `<button class="${K.animal === a ? "sel" : ""}" data-act="pref" data-f="animal" data-v="${a}">${avatar(kid, 56, {animal: a, hat: "none"})}<span style="font-size:15px">${l}</span></button>`).join("");
+    const colors = COLORS.map(c => `<button class="${K.color === c ? "sel" : ""}" data-act="pref" data-f="color" data-v="${c}" aria-label="색"><span class="sw" style="background:${c}"></span></button>`).join("");
+    const hats = HATS.map(([h, l, need]) => `<button class="${K.hat === h ? "sel" : ""}" data-act="pref" data-f="hat" data-v="${h}" ${cnt < need ? "disabled" : ""}><span style="font-size:15px">${l}</span>${cnt < need ? `<span style="font-size:12px">${need - cnt}번 더</span>` : ""}</button>`).join("");
+    return `<div class="buddy"><div class="panel" style="text-align:center">${avatar(kid, 220)}<p>지금까지 해낸 일 <b>${cnt}</b>번</p></div>
+<div class="panel"><h2 class="jua" style="font-size:22px">동물 친구</h2><div class="pickrow">${animals}</div>
+<h2 class="jua" style="font-size:22px">색깔</h2><div class="pickrow">${colors}</div>
+<h2 class="jua" style="font-size:22px">꾸미기 (해낸 일이 쌓이면 열려요)</h2><div class="pickrow">${hats}</div></div></div>`;
+  },
+  onClick(b, kid) {
+    if (b.dataset.tab) { this.tab[kid] = b.dataset.tab; return true; }
+    const act = b.dataset.act;
+    if (act === "routine") { const r = Store.data.routines.find(x => x.id === b.dataset.id); if (r) { Routines.start(kid, r); Routines.renderOverlay(); } return true; }
+    if (act === "pref") {
+      const cur = Store.data.prefs[kid] || {};
+      const K = KIDS[kid];
+      Store.save("kid_prefs", Object.assign({id: kid, animal: K.animal, color: K.color, hat: K.hat, goal: K.goal || ""}, cur, {[b.dataset.f]: b.dataset.v, updated: new Date().toISOString()}));
+      this.hop = kid; return true;
+    }
+    if (act === "goal") {
+      const cur = Store.data.prefs[kid] || {}, K = KIDS[kid];
+      Store.save("kid_prefs", Object.assign({id: kid, animal: K.animal, color: K.color, hat: K.hat}, cur, {goal: K.goal === b.dataset.id ? "" : b.dataset.id, updated: new Date().toISOString()}));
+      return true;
+    }
+    if (act === "move") {
+      const n = Number(b.dataset.v), bal = Points.bal(kid), t = uid("move");
+      if ((n > 0 && bal.spend < n) || (n < 0 && bal.save < -n)) return true;
+      Points.add({id: t + "-a", kid, kind: "move", jar: "spend", amount: -n, reason: n > 0 ? "모으기로 옮김" : "모은 코인 꺼냄"});
+      Points.add({id: t + "-b", kid, kind: "move", jar: "save", amount: n, reason: n > 0 ? "모으기로 옮김" : "모은 코인 꺼냄"});
+      return true;
+    }
+    if (act === "buy") { const x = Store.data.shop.find(s => s.id === b.dataset.id); if (x) Dialog.ask(`<span class="ic">${esc(x.icon)}</span><h3>${esc(x.name)}을(를) ${x.price} 코인으로 살까?</h3>`, "살래요", () => { if (Points.bal(kid).spend >= x.price) { Points.add({id: uid("buy"), kid, kind: "buy", jar: "spend", amount: -x.price, reason: x.icon + " " + x.name, status: "pending"}); burst(20); } render(); }); return true; }
+    return false;
+  }
+};
+
+const Dialog = {
+  ask(html, yes, onYes) {
+    const d = $("dlg");
+    d.innerHTML = `<div class="box">${html}<div class="row"><button class="done-btn" style="width:auto;padding:0 28px;min-height:60px" id="dlg-yes">${esc(yes)}</button><button class="quiet" id="dlg-no">아니요</button></div></div>`;
+    d.hidden = false;
+    $("dlg-yes").onclick = () => { d.hidden = true; d.innerHTML = ""; onYes(); };
+    $("dlg-no").onclick = () => { d.hidden = true; d.innerHTML = ""; };
+  }
+};
+
+// ================= 부모 화면 =================
+const Parent = {
+  tab: "points",
+  view() {
+    const tabs = [["points", "코인"], ["learn", "학습"], ["edit", "루틴·가게 설정"], ["settings", "연결 설정"]];
+    const nav = `<div class="subnav" style="--k:#22313F">${tabs.map(([k, l]) => `<button data-ptab="${k}" class="${this.tab === k ? "on" : ""}">${l}</button>`).join("")}</div>`;
+    const warn = !Store.demo && (Store.version < 2 || Store.blocked) ? `<div class="warn">시트 연결 코드를 새 버전으로 바꿔야 루틴·코인·가게 기록이 시트에 저장돼요. 설치 안내서의 '버전 2로 바꾸기'를 따라 해 주세요.</div>` : "";
+    let body = this.tab === "learn" ? Learn.parentView() : this.tab === "edit" ? this.editView() : this.tab === "settings" ? settingsView() : this.pointsView();
+    return `<div class="ph"><h1>부모 화면</h1></div>${warn}${nav}${body}`;
+  },
+  pointsView() {
+    const ym = todayIso().slice(0, 7);
+    const cards = Object.keys(KIDS).map(kid => {
+      const K = KIDS[kid], b = Points.bal(kid), m = Points.monthEarned(kid, ym);
+      return `<div class="kp" style="--k:${K.color}"><h2>${esc(K.name)}</h2><div class="nums"><div><div class="n">${b.spend}</div><div class="l">쓸 코인</div></div><div><div class="n">${b.save}</div><div class="l">모은 코인</div></div><div><div class="n">${m}</div><div class="l">이번 달 받은 코인</div></div></div>
+<div class="bars"><div class="bar"><span>월 목표</span><b><i style="width:${Math.min(100, Math.round(m / 500 * 100))}%"></i></b><span>${m}/500</span></div></div></div>`;
+    }).join("");
+    const kidOpts = Object.keys(KIDS).map(k => `<option value="${esc(k)}">${esc(KIDS[k].name)}</option>`).join("");
+    const pend = Object.values(Store.data.ledger).filter(r => r.kind === "buy" && r.status === "pending").sort((a, c) => a.at < c.at ? -1 : 1);
+    const recent = Object.values(Store.data.ledger).filter(r => r.kind !== "move" && r.amount !== 0).sort((a, c) => a.at < c.at ? 1 : -1).slice(0, 25);
+    return `<div class="kpis">${cards}</div>
+<section class="pp"><h2>특별 보상과 벌점</h2><div class="panel">
+<div class="pform"><select id="bp-kid" aria-label="아이">${kidOpts}</select><input id="bp-amt" inputmode="numeric" placeholder="코인" aria-label="코인"><input id="bp-why" class="wide" placeholder="이유" aria-label="이유"></div>
+<div class="pform"><button class="btn" data-pact="bonus">특별 보상 주기</button><button class="btn ghost" data-pact="penalty">벌점 (코인 빼기)</button></div>
+<div class="pform"><span style="color:var(--mute)">자주 쓰는 이유:</span>${["동생을 도와줬어요", "스스로 정리했어요", "약속을 안 지켰어요", "친구·형제와 다퉜어요", "거짓말을 했어요"].map(t => `<button class="chip" data-pact="why" data-v="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+<p id="bp-msg" style="color:var(--mute);margin:0"></p></div></section>
+<section class="pp"><h2>줄 보상 (아이들이 산 것)</h2>${pend.length ? `<div class="scroll"><table><tbody>${pend.map(r => `<tr><td class="name">${esc(KIDS[r.kid]?.name || r.kid)}</td><td>${esc(r.reason)}</td><td>${-r.amount} 코인</td><td>${esc(String(r.date))}</td><td><button class="chip" data-pact="given" data-id="${esc(r.id)}">줬어요</button></td></tr>`).join("")}</tbody></table></div>` : `<div class="note">아직 없어요.</div>`}</section>
+<section class="pp"><h2>최근 코인 기록</h2><div class="scroll"><table><thead><tr><th class="name">아이</th><th>날짜</th><th>내용</th><th>코인</th></tr></thead><tbody>${recent.map(r => `<tr><td class="name">${esc(KIDS[r.kid]?.name || r.kid)}</td><td>${esc(String(r.date))}</td><td>${esc(r.reason)}</td><td>${r.amount > 0 ? "+" : ""}${r.amount}</td></tr>`).join("") || `<tr><td colspan="4">아직 기록이 없어요.</td></tr>`}</tbody></table></div></section>`;
+  },
+  editView() {
+    const kidOpt = v => `<option value="all" ${v === "all" ? "selected" : ""}>모두</option>` + Object.keys(KIDS).map(k => `<option value="${esc(k)}" ${v === k ? "selected" : ""}>${esc(KIDS[k].name)}</option>`).join("");
+    const dayOpt = v => [["everyday", "매일"], ["weekday", "평일"], ["weekend", "주말"], ["free", "필요할 때"]].map(([k, l]) => `<option value="${k}" ${v === k ? "selected" : ""}>${l}</option>`).join("");
+    const modeOpt = v => [["by", "시각까지"], ["within", "분 안에"]].map(([k, l]) => `<option value="${k}" ${v === k ? "selected" : ""}>${l}</option>`).join("");
+    const rrows = Store.data.routines.map(r => `<tr data-tab="routines" data-id="${esc(r.id)}"><td><input class="ic" data-f="icon" value="${esc(r.icon)}" aria-label="그림"></td><td><input data-f="name" value="${esc(r.name)}" aria-label="이름"></td><td><select data-f="kid">${kidOpt(r.kid)}</select></td>
+<td><select data-f="mode">${modeOpt(r.mode)}</select></td><td><input class="n" data-f="target" value="${esc(r.target)}" aria-label="목표" placeholder="${r.mode === "by" ? "07:45" : "20"}"></td><td><input class="n" data-f="full" inputmode="numeric" value="${r.full}" aria-label="시간 안에 코인"></td><td><input class="n" data-f="partial" inputmode="numeric" value="${r.partial}" aria-label="늦어도 코인"></td>
+<td><select data-f="days">${dayOpt(r.days)}</select></td><td><input data-f="steps" value="${esc(r.steps.join(","))}" aria-label="할 일" style="min-width:220px"></td><td><input type="checkbox" data-f="active" ${r.active ? "checked" : ""} aria-label="사용"></td></tr>`).join("");
+    const srows = Store.data.shop.map(x => `<tr data-tab="shop" data-id="${esc(x.id)}"><td><input class="ic" data-f="icon" value="${esc(x.icon)}" aria-label="그림"></td><td><input data-f="name" value="${esc(x.name)}" aria-label="이름"></td><td><input class="n" data-f="price" inputmode="numeric" value="${x.price}" aria-label="가격"></td>
+<td><select data-f="kind"><option value="thing" ${x.kind === "thing" ? "selected" : ""}>물건</option><option value="activity" ${x.kind === "activity" ? "selected" : ""}>하고 싶은 것</option></select></td><td><input type="checkbox" data-f="active" ${x.active ? "checked" : ""} aria-label="사용"></td></tr>`).join("");
+    const S = Store.data.settings;
+    const set = [["study_day_points", "하루 공부를 다 하면 코인"], ["study_week_bonus", "한 주 꾸준히 하면 보너스 코인"], ["study_week_days", "보너스를 받는 공부 날 수"], ["interest_rate", "모은 코인 일요일 이자 (0.02 = 2%)"], ["interest_cap", "이자 최대 코인"]];
+    return `<p style="color:var(--mute)">칸을 고치면 바로 저장돼요. 코인은 1코인 = 1루피예요. 시간 안에 하면 '시간 안에' 코인, 늦었지만 끝까지 하면 '늦어도' 코인을 받아요.</p>
+<section class="pp"><h2>루틴</h2><div class="scroll"><table class="ed"><thead><tr><th>그림</th><th>이름</th><th>누구</th><th>방식</th><th>목표</th><th>시간 안에</th><th>늦어도</th><th>요일</th><th>할 일 (쉼표로)</th><th>사용</th></tr></thead><tbody>${rrows}</tbody></table></div><button class="btn ghost" data-pact="addroutine" style="margin-top:8px">루틴 더하기</button></section>
+<section class="pp"><h2>가게</h2><div class="scroll"><table class="ed"><thead><tr><th>그림</th><th>이름</th><th>코인</th><th>종류</th><th>사용</th></tr></thead><tbody>${srows}</tbody></table></div><button class="btn ghost" data-pact="additem" style="margin-top:8px">물건·활동 더하기</button></section>
+<section class="pp"><h2>코인 규칙</h2><div class="scroll"><table class="ed"><tbody>${set.map(([k, l]) => `<tr data-tab="settings" data-id="${k}"><td>${l}</td><td><input class="n" data-f="value" value="${esc(S[k])}" aria-label="${esc(l)}"></td></tr>`).join("")}</tbody></table></div></section>`;
+  },
+  onClick(b) {
+    if (b.dataset.ptab) { this.tab = b.dataset.ptab; return true; }
+    const act = b.dataset.pact;
+    if (act === "why") { $("bp-why").value = b.dataset.v; return false; }
+    if (act === "bonus" || act === "penalty") {
+      const kid = $("bp-kid").value, n = Math.abs(parseInt($("bp-amt").value, 10)), why = $("bp-why").value.trim();
+      if (!KIDS[kid] || !Number.isFinite(n) || n <= 0 || n > 1000) { $("bp-msg").textContent = "코인 수를 1~1000 사이로 적어 주세요."; return false; }
+      Points.add({id: uid(act), kid, kind: act, jar: "spend", amount: act === "bonus" ? n : -n, reason: (act === "bonus" ? "특별 보상: " : "벌점: ") + (why || "")});
+      return true;
+    }
+    if (act === "given") { const r = Store.data.ledger[b.dataset.id]; if (r) Store.save("ledger", Object.assign({}, r, {status: "done", at: new Date().toISOString()})); return true; }
+    if (act === "addroutine") { Store.save("routines", {id: uid("r"), kid: "all", name: "새 루틴", icon: "⭐", mode: "within", target: "15", full: 5, partial: 2, days: "everyday", steps: "할 일 1,할 일 2", active: "true", order: 50}); return true; }
+    if (act === "additem") { Store.save("shop", {id: uid("s"), name: "새 보상", icon: "🎁", price: 100, kind: "thing", active: "true", order: 50}); return true; }
+    return false;
+  },
+  onChange(t) {
+    const tr = t.closest("tr[data-tab]");
+    if (!tr || !t.dataset.f) return false;
+    const tab = tr.dataset.tab, id = tr.dataset.id, f = t.dataset.f;
+    let v = t.type === "checkbox" ? String(t.checked) : t.value.trim();
+    if (["full", "partial", "price"].includes(f)) v = String(Math.max(0, parseInt(v, 10) || 0));
+    if (f === "target") { const r = Store.data.routines.find(x => x.id === id); if (r && r.mode === "by" && !/^\d{1,2}:\d{2}$/.test(v)) return false; }
+    const row = {id, [f]: v};
+    if (tab === "settings") row.note = "";
+    Store.save(tab, row);
+    return false;
+  }
+};
 
 // ================= 설정 화면 =================
 function settingsView() {
   const c = Store.cfg || {};
-  return `<div class="ph"><h1>설정</h1></div>
-<div class="panel form">
-<p>구글 시트와 연결하면 아이들 기록이 시트에 저장되고, 부모님 휴대폰과 다른 기기에서도 같은 기록을 볼 수 있어요. 연결 전에는 이 기기에만 저장돼요.</p>
+  return `<div class="panel form">
+<p>구글 시트와 연결하면 아이들 기록이 시트에 저장되고, 다른 기기에서도 같은 기록을 볼 수 있어요. 연결 전에는 이 기기에만 저장돼요.</p>
 <label>연결 주소 (Apps Script 웹 앱 URL)<input id="cfg-url" value="${esc(c.url || "")}" placeholder="https://script.google.com/macros/s/.../exec" inputmode="url"></label>
 <label>비밀 열쇠<input id="cfg-key" value="${esc(c.key || "")}" placeholder="설치 안내서에 나온 열쇠"></label>
 <div class="row"><button class="btn" id="cfg-save">연결하기</button><button class="btn ghost" id="cfg-clear">연결 끊고 데모로</button></div>
 <p class="note" id="cfg-msg"></p>
-<p style="color:var(--mute);font-size:14px">앱 버전 ${APP_VERSION}</p></div>`;
+<p style="color:var(--mute);font-size:14px">앱 버전 ${APP_VERSION} · 시트 연결 코드 버전 ${Store.demo ? "-" : Store.version}</p></div>`;
 }
 async function saveSettings() {
   const url = $("cfg-url").value.trim(), key = $("cfg-key").value.trim();
@@ -469,7 +867,7 @@ async function saveSettings() {
   const prev = Store.cfg;
   Store.cfg = {url, key};
   $("cfg-msg").textContent = "연결을 확인하는 중이에요…";
-  try { await Store.load(); ls.set("hb-config", Store.cfg); $("cfg-msg").textContent = "연결됐어요!"; Learn.week = null; status(""); setTimeout(() => { location.hash = ""; }, 700); }
+  try { await Store.load(); ls.set("hb-config", Store.cfg); $("cfg-msg").textContent = "연결됐어요!"; Learn.week = null; status(""); setTimeout(render, 700); }
   catch (e) { Store.cfg = prev; $("cfg-msg").textContent = "연결하지 못했어요. 주소와 열쇠를 다시 확인해 주세요."; }
 }
 
@@ -477,6 +875,11 @@ async function saveSettings() {
 function route() { return (location.hash || "").replace("#", ""); }
 function routeKid() { const r = route(); return r.startsWith("k-") && KIDS[r.slice(2)] ? r.slice(2) : null; }
 let parentOk = false;
+function homeView() {
+  const tile = kid => { const K = KIDS[kid]; const sc = Learn.todayCount(kid); const rs = Routines.list(kid, todayIso()); const left = rs.filter(r => { const L = Routines.log(kid, todayIso(), r.id); return !(L && (L.result === "full" || L.result === "partial")); }).length + (sc ? sc.total - sc.done : 0);
+    return `<a href="#k-${esc(kid)}" style="--k:${K.color}">${avatar(kid, 120)}${esc(K.name)}<small>쓸 코인 ${Points.bal(kid).spend}</small><span class="mini">${left ? "오늘 할 일 " + left + "개" : "오늘 다 했어요"}</span></a>`; };
+  return `<h1 class="home-h">우리집 보드</h1><div class="mods"><section class="mod"><h2><i></i>누구예요?</h2><div class="pick">${Object.keys(KIDS).map(tile).join("")}</div></section></div>`;
+}
 function render() {
   setKids(Store.data.kids);
   Learn.week = Learn.pickWeek();
@@ -485,46 +888,45 @@ function render() {
   if (r === "parent" && !parentOk) { location.hash = ""; return; }
   $("n-parent").classList.toggle("on", r === "parent");
   const v = $("view"), a = document.activeElement;
-  if ((r === "parent" || r === "settings") && a && a.matches && a.matches("input,select") && v.contains(a)) return;
-  v.innerHTML = rk ? Learn.kidView(rk)
-    : r === "parent" ? Learn.parentView() + `<section class="pp"><button class="btn ghost" id="go-settings">설정 (연결)</button></section>`
-    : r === "settings" ? settingsView()
-    : `<h1 class="home-h">우리집 보드</h1><div class="mods">${MODULES.map(m => m.homeCard()).join("")}</div>`;
+  if (r === "parent" && a && a.matches && a.matches("input,select") && v.contains(a)) return;
+  v.innerHTML = rk ? Kid.view(rk) : r === "parent" ? Parent.view() : homeView();
+  if (Routines.open) Routines.renderOverlay();
 }
 
 $("view").addEventListener("click", e => {
   const b = e.target.closest("button");
   if (!b) return;
-  if (b.id === "go-settings") { location.hash = "settings"; return; }
   if (b.id === "cfg-save") { saveSettings(); return; }
-  if (b.id === "cfg-clear") { Store.cfg = null; ls.set("hb-config", null); Store.load().then(render); $("cfg-msg").textContent = "데모 모드로 바꿨어요."; return; }
+  if (b.id === "cfg-clear") { Store.cfg = null; ls.set("hb-config", null); Store.load().then(render); return; }
+  if (route() === "parent") { if (Parent.onClick(b)) render(); return; }
   const kid = routeKid();
   if (!kid) return;
-  if (Learn.onClick(b, kid)) {
-    const act = b.dataset.act, s = b.dataset.sub;
+  const act = b.dataset.act, s = b.dataset.sub;
+  if (Kid.onClick(b, kid) || Learn.onClick(b, kid)) {
     render();
     if (act === "done") setTimeout(() => $("card-" + s)?.querySelector(".ask")?.scrollIntoView({behavior: "smooth", block: "nearest"}), 50);
   }
 });
-$("view").addEventListener("change", e => { if (Learn.onChange(e.target)) render(); });
+$("view").addEventListener("change", e => { const t = e.target; if (Learn.onChange(t) || Parent.onChange(t)) render(); });
+$("ov").addEventListener("click", e => { const b = e.target.closest("button"); if (b) Routines.onOverlayClick(b); });
 
 // 부모 화면: 1.2초 길게 누르기
 {
   const btn = $("n-parent"); let t = null;
   const go = () => { parentOk = true; btn.classList.remove("hold"); location.hash = "parent"; };
-  btn.addEventListener("pointerdown", e => { btn.classList.add("hold"); t = setTimeout(go, 1200); });
-  const stop = () => { if (t) { clearTimeout(t); t = null; } if (!parentOk || route() !== "parent") { btn.classList.remove("hold"); } };
+  btn.addEventListener("pointerdown", () => { btn.classList.add("hold"); t = setTimeout(go, 1200); });
+  const stop = () => { if (t) { clearTimeout(t); t = null; } btn.classList.remove("hold"); };
   ["pointerup", "pointerleave", "pointercancel"].forEach(ev => btn.addEventListener(ev, stop));
   btn.addEventListener("click", () => { if (route() === "parent") return; const h = $("hint"); h.classList.add("on"); setTimeout(() => h.classList.remove("on"), 1600); });
   btn.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
   btn.addEventListener("contextmenu", e => e.preventDefault());
 }
-addEventListener("hashchange", () => { if (route() !== "parent") parentOk = route() === "settings" ? parentOk : false; render(); });
+addEventListener("hashchange", () => { if (route() !== "parent") parentOk = false; Routines.close(); render(); });
 
 async function refresh() {
-  try { await Store.load(); status(Store.demo ? "데모 모드예요. 기록은 이 기기에만 저장돼요. 부모 화면의 설정에서 구글 시트와 연결할 수 있어요." : (status.last === "offline" ? $("status").textContent : "")); }
+  try { await Store.load(); if (status.last !== "offline") status(Store.demo ? "데모 모드예요. 기록은 이 기기에만 저장돼요. 부모 버튼을 길게 눌러 '연결 설정'에서 구글 시트와 연결할 수 있어요." : ""); }
   catch (e) { Store.loadCache(); status("지금은 기록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요."); }
-  render();
+  if (!Routines.open) render();
   Store.flush();
 }
 Store.loadCache();
