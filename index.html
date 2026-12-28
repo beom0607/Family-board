@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리집 보드</title>
+<meta name="claude:search" content="가족용 태블릿 대시보드 앱입니다. 첫 번째 모듈인 학습 화면에서 아이가 오늘 학습지를 '다 했어요'로 표시하고 어려움과 재미를 고르며, 별을 모아 산을 오르는 캐릭터와 스티커 판을 봅니다. 부모 화면은 길게 눌러 들어가 완료율, 정답률, 진도 지도를 봅니다. 홈 화면 앱, 스티커 차트, 가족 생활 대시보드와 비슷합니다.">
+<meta name="theme-color" content="#FF7A6B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="우리집 보드">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FFF8EE,#1C1A24);--ink:light-dark(#22313F,#F3EEE6);--mute:light-dark(#6B7785,#A9A3B5);
+--card:light-dark(#FFFFFF,#272434);--line:light-dark(#EADFCF,#3A3648);
+--yu:#3A86FF;--yu2:light-dark(#E3EEFF,#22314F);--ny:#FF7A6B;--ny2:light-dark(#FFE5E0,#4A2B2A);
+--sun:#FFC83D;--mint:#2EC4B6;--grass:#8AC926}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+h1,h2,h3,.jua{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:12px 16px 28px}
+nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;max-width:1100px;margin:0 auto}
+nav .brand{font-family:Jua;font-size:26px;margin-inline-end:auto;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px}
+nav .brand img{width:34px;height:34px;border-radius:9px}
+nav a.tab,nav button.tab{font-family:Jua;font-size:19px;text-decoration:none;color:var(--ink);padding:10px 18px;border-radius:999px;background:var(--card);border:2px solid var(--line);min-height:48px;display:inline-flex;align-items:center}
+nav .tab.on{color:#fff;border-color:transparent}
+nav .tab.kid.on{background:var(--k)}nav .tab.pa.on{background:#22313F}
+nav .tab.pa{position:relative;overflow:hidden}
+nav .tab.pa .fill{position:absolute;inset:0;background:var(--sun);transform:scaleX(0);transform-origin:left;transition:transform 1.2s linear;opacity:.55}
+nav .tab.pa.hold .fill{transform:scaleX(1)}
+nav .tab.pa span{position:relative}
+.note{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:12px 16px;color:var(--mute);margin:8px 0}
+.note:empty{display:none}
+.hint{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#22313F;color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;z-index:10;opacity:0;transition:opacity .2s;pointer-events:none}
+.hint.on{opacity:1}
+/* home */
+.home-h{font-size:40px;line-height:1.1;margin:10px 0 4px}
+.mods{display:grid;gap:18px;margin-top:14px}
+.mod{background:var(--card);border:2px solid var(--line);border-radius:32px;padding:18px}
+.mod h2{font-size:26px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.mod h2 i{width:14px;height:14px;border-radius:5px;background:var(--sun);display:block}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.pick a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px;border-radius:28px;color:#fff;text-decoration:none;font-family:Jua;font-size:34px;min-height:240px;justify-content:center}
+.pick a{background:var(--k)}
+.pick small{font-size:18px;opacity:.92}
+.pick .mini{font-family:"Gowun Dodum";font-size:16px;background:rgba(255,255,255,.22);padding:4px 12px;border-radius:999px}
+/* kid */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;align-items:stretch}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border-radius:28px;padding:18px;border:2px solid var(--line)}
+.kidv{--k2:color-mix(in srgb,var(--k) 16%,var(--card))}
+.hello{background:var(--k);color:#fff;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.hello h1{font-size:40px;line-height:1.05}
+.stars{font-family:Jua;font-size:26px;display:flex;align-items:center;gap:8px}
+.mount svg{width:100%;height:auto;display:block}
+.lvl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-family:Jua;font-size:22px}
+.lvl small{font-family:"Gowun Dodum";font-size:16px;color:var(--mute)}
+.days{display:flex;gap:10px;margin:18px 0 12px;overflow-x:auto;padding:4px 2px}
+.day{flex:1 0 82px;min-height:84px;border-radius:22px;background:var(--card);border:3px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:Jua;font-size:20px}
+.day.on{border-color:var(--k);background:var(--k2)}
+.day .dots{display:flex;gap:4px}
+.day .dots i{width:12px;height:12px;border-radius:50%;background:var(--line);display:block}
+.day .dots i.f{background:var(--sun)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.sc{background:var(--card);border-radius:28px;border:3px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.sc.done{border-color:var(--grass)}
+.sc .sub{font-family:Jua;font-size:30px;display:flex;align-items:center;gap:10px}
+.sc .sub i{width:18px;height:18px;border-radius:6px;display:block}
+.sc .topic{color:var(--mute);font-size:17px;min-height:2.6em}
+.big{font-family:Jua;font-size:26px;min-height:72px;border-radius:22px;background:var(--k);color:#fff;width:100%}
+.sc.done .big{background:var(--grass)}
+.q{font-family:Jua;font-size:20px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opt{min-height:78px;border-radius:18px;border:3px solid var(--line);background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:15px}
+.opt.sel{border-color:var(--k);background:var(--k2)}
+.opt svg{width:36px;height:36px}
+.ask{display:none;flex-direction:column;gap:8px}
+.sc.done .ask{display:flex}
+.board{margin-top:18px}
+.board h2{font-size:26px;margin-bottom:10px}
+.grid{display:grid;gap:8px}
+.grid .h{font-family:Jua;text-align:center;color:var(--mute)}
+.stk{aspect-ratio:1;border-radius:50%;border:3px dashed var(--line);display:flex;align-items:center;justify-content:center;background:var(--bg)}
+.stk.f{border:0;background:transparent}
+.stk svg{width:86%;height:86%}
+@keyframes pop{0%{transform:scale(.2) rotate(-30deg)}70%{transform:scale(1.2) rotate(8deg)}100%{transform:scale(1)}}
+.stk.new svg{animation:pop .6s ease-out}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.confetti i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.8}}
+@media (prefers-reduced-motion:reduce){.stk.new svg,.confetti i{animation:none}.confetti{display:none}nav .tab.pa .fill{transition:none}}
+/* parent */
+.ph{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+.ph h1{font-size:32px;margin-inline-end:auto}
+select,input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.kp{border-radius:24px;padding:18px;color:#fff}
+.kp{background:var(--k)}
+.kp h2{font-size:28px}
+.kp .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.kp .n{font-family:Jua;font-size:40px;line-height:1}
+.kp .l{font-size:14px;opacity:.92}
+.bars{margin-top:12px;display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:76px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:14px}
+.bar b{display:block;height:12px;border-radius:6px;background:rgba(255,255,255,.3);overflow:hidden}
+.bar b i{display:block;height:100%;background:#fff;border-radius:6px}
+section.pp{margin-top:22px}
+section.pp h2{font-size:24px;margin-bottom:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:16px;overflow:hidden;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+th{font-family:Jua;font-weight:400;color:var(--mute);background:var(--bg)}
+td input.sc1{width:58px;text-align:center;padding:6px}
+td input.memo{width:100%;min-width:140px}
+.ok{color:var(--grass);font-weight:700}.no{color:var(--mute)}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.mapc{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px}
+.mapc h3{font-size:19px;margin-bottom:8px}
+.steps{display:flex;flex-wrap:wrap;gap:6px}
+.steps span{font-size:13px;padding:4px 9px;border-radius:999px;border:1.5px solid var(--line);color:var(--mute)}
+.steps span.done{background:var(--grass);border-color:var(--grass);color:#fff}
+.steps span.current{background:var(--sun);border-color:var(--sun);color:#22313F;font-weight:700}
+.rev{background:var(--card);border-left:8px solid var(--sun);border-radius:16px;padding:14px 18px;white-space:pre-wrap}
+.form{display:grid;gap:12px;max-width:640px}
+.form label{display:grid;gap:4px;font-family:Jua;font-size:18px}
+.btn{font-family:Jua;font-size:19px;min-height:52px;padding:0 22px;border-radius:16px;background:#22313F;color:#fff}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media(max-width:600px){table{font-size:13px}.scroll .name{position:sticky;inset-inline-start:0;background:var(--card)}nav .brand{width:100%}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="#"><img src="icon-192.png" alt="">우리집 보드</a>
+  <span id="kidtabs" style="display:contents"></span>
+  <button class="tab pa" id="n-parent" aria-label="부모 화면 (길게 누르기)"><b class="fill"></b><span>부모</span></button>
+</nav>
+<div class="wrap">
+  <div class="note" id="status"></div>
+  <main id="view"></main>
+</div>
+<div class="confetti" id="confetti"></div>
+<div class="hint" id="hint">부모 화면은 길게 눌러 주세요</div>
+<script id="demo-data" type="application/json">{"weeks": [{"start": "2026-12-28", "label": "12/28 ~ 1/1 (1주차, 진단 주간)", "files": "학습지 PDF는 Claude 채널에 있어요.", "days": [{"date": "2026-12-28", "kids": {"a": {"english": {"topic": "Past tense: -ed verbs", "items": 21}, "korean": {"topic": "겪은 일 쓰기와 문장 부호", "items": 14}, "math": {"topic": "세 자리 수", "items": 21}}, "b": {"hangul": {"topic": "우리 가족", "items": 9}, "math": {"topic": "5 모으기와 가르기", "items": 16}}}}, {"date": "2026-12-29", "kids": {"a": {"english": {"topic": "Past tense: irregular verbs", "items": 22}, "korean": {"topic": "소리와 글자가 다른 낱말", "items": 15}, "math": {"topic": "두 자리 수 덧셈 (받아올림)", "items": 20}}, "b": {"hangul": {"topic": "겨울", "items": 9}, "math": {"topic": "6 모으기와 가르기", "items": 17}}}}, {"date": "2026-12-30", "kids": {"a": {"english": {"topic": "Capital letters and end marks (. ? !)", "items": 24}, "korean": {"topic": "꾸며 주는 말", "items": 15}, "math": {"topic": "두 자리 수 뺄셈 (받아내림)", "items": 20}}, "b": {"hangul": {"topic": "동물 친구", "items": 9}, "math": {"topic": "7 모으기와 가르기", "items": 17}}}}, {"date": "2026-12-31", "kids": {"a": {"english": {"topic": "Adjectives: describing people and places", "items": 22}, "korean": {"topic": "인물의 마음 짐작하기", "items": 11}, "math": {"topic": "곱셈의 시작 (묶어 세기)", "items": 18}}, "b": {"hangul": {"topic": "맛있는 음식", "items": 9}, "math": {"topic": "5, 6, 7 섞어서 모으기·가르기", "items": 15}}}}, {"date": "2027-01-01", "kids": {"a": {"english": {"topic": "Time order words and a mini story", "items": 18}, "korean": {"topic": "일이 일어난 차례", "items": 12}, "math": {"topic": "시각 읽기와 종합", "items": 14}}, "b": {"hangul": {"topic": "새해", "items": 9}, "math": {"topic": "모으기·가르기 복습", "items": 18}}}}]}], "progress": [{"kid": "a", "subjects": {"english": [{"name": "Past tense, capitals, end marks (진단)", "status": "current", "week": "2026-12-28"}, {"name": "Nouns: plurals -s/-es, proper nouns", "status": "next", "week": "2027-01-04"}, {"name": "Present simple: he/she + s", "status": "next", "week": "2027-01-11"}, {"name": "Adjectives and comparatives -er/-est", "status": "next", "week": "2027-01-18"}, {"name": "Pronouns: he, she, it, they", "status": "next", "week": "2027-01-25"}, {"name": "Joining words: and, but, because", "status": "next", "week": "2027-02-01"}, {"name": "Question words: who, what, where, when, why", "status": "next", "week": "2027-02-08"}, {"name": "Prepositions of place and time", "status": "next", "week": "2027-02-15"}, {"name": "Contractions and apostrophes", "status": "next", "week": "2027-02-22"}, {"name": "Paragraph: realistic fiction 1", "status": "next", "week": "2027-03-01"}, {"name": "Paragraph: realistic fiction 2", "status": "next", "week": "2027-03-08"}, {"name": "Review and reading fluency", "status": "next", "week": "2027-03-15"}], "korean": [{"name": "진단: 겪은 일·맞춤법·꾸며 주는 말·마음·차례", "status": "current", "week": "2026-12-28"}, {"name": "받침 있는 글자 바르게 쓰기", "status": "next", "week": "2027-01-04"}, {"name": "낱말 뜻 짐작하기, 반대말·비슷한말", "status": "next", "week": "2027-01-11"}, {"name": "문장 부호와 띄어쓰기", "status": "next", "week": "2027-01-18"}, {"name": "소리와 글자가 다른 낱말 (연음·된소리)", "status": "next", "week": "2027-01-25"}, {"name": "흉내 내는 말과 꾸며 주는 말", "status": "next", "week": "2027-02-01"}, {"name": "인물의 마음과 말투", "status": "next", "week": "2027-02-08"}, {"name": "설명하는 글에서 중요한 내용 찾기", "status": "next", "week": "2027-02-15"}, {"name": "일이 일어난 차례대로 쓰기·일기", "status": "next", "week": "2027-02-22"}, {"name": "동시와 말의 재미", "status": "next", "week": "2027-03-01"}, {"name": "책 읽고 생각 쓰기", "status": "next", "week": "2027-03-08"}, {"name": "복습과 실력 확인", "status": "next", "week": "2027-03-15"}], "math": [{"name": "진단: 세 자리 수·덧셈·뺄셈·곱셈·시각", "status": "current", "week": "2026-12-28"}, {"name": "세 자리 수 다지기", "status": "next", "week": "2027-01-04"}, {"name": "받아올림 있는 덧셈", "status": "next", "week": "2027-01-11"}, {"name": "받아내림 있는 뺄셈", "status": "next", "week": "2027-01-18"}, {"name": "덧셈과 뺄셈의 관계, □ 구하기", "status": "next", "week": "2027-01-25"}, {"name": "길이 재기 (cm)", "status": "next", "week": "2027-02-01"}, {"name": "분류하기와 표", "status": "next", "week": "2027-02-08"}, {"name": "곱셈 (몇의 몇 배)", "status": "next", "week": "2027-02-15"}, {"name": "곱셈구구 2단·5단", "status": "next", "week": "2027-02-22"}, {"name": "곱셈구구 3단·4단", "status": "next", "week": "2027-03-01"}, {"name": "시각과 시간", "status": "next", "week": "2027-03-08"}, {"name": "곱셈구구 6~9단 시작", "status": "next", "week": "2027-03-15"}]}}, {"kid": "b", "subjects": {"hangul": [{"name": "받침 없는 낱말·짧은 문장 따라쓰기", "status": "current", "week": "2026-12-28"}, {"name": "받침 없는 문장 혼자 쓰기 늘리기", "status": "next", "week": "2027-01-04"}, {"name": "쉬운 받침 ㄴ·ㅇ 낱말", "status": "next", "week": "2027-01-11"}, {"name": "쉬운 받침 ㄹ·ㅁ 낱말", "status": "next", "week": "2027-01-18"}, {"name": "받침 ㄱ·ㅂ 낱말", "status": "next", "week": "2027-01-25"}, {"name": "받침 섞인 3~4어절 문장", "status": "next", "week": "2027-02-01"}, {"name": "문장 혼자 쓰기 (따라쓰기 줄이기)", "status": "next", "week": "2027-02-08"}, {"name": "그림 보고 한 문장 쓰기", "status": "next", "week": "2027-02-15"}, {"name": "한 줄 그림일기", "status": "next", "week": "2027-02-22"}, {"name": "한 줄 그림일기 2", "status": "next", "week": "2027-03-01"}, {"name": "받아쓰기 맛보기", "status": "next", "week": "2027-03-08"}, {"name": "복습과 실력 확인", "status": "next", "week": "2027-03-15"}], "math": [{"name": "5·6·7 모으기와 가르기", "status": "current", "week": "2026-12-28"}, {"name": "8·9 모으기와 가르기", "status": "next", "week": "2027-01-04"}, {"name": "10 모으기·가르기, 10의 짝꿍", "status": "next", "week": "2027-01-11"}, {"name": "10이 되는 덧셈, 10에서 빼기", "status": "next", "week": "2027-01-18"}, {"name": "세 수의 덧셈", "status": "next", "week": "2027-01-25"}, {"name": "10을 만들어 더하기 (9+4)", "status": "next", "week": "2027-02-01"}, {"name": "10을 만들어 더하기 2", "status": "next", "week": "2027-02-08"}, {"name": "10을 이용한 뺄셈 (13-5)", "status": "next", "week": "2027-02-15"}, {"name": "10을 이용한 뺄셈 2", "status": "next", "week": "2027-02-22"}, {"name": "50까지의 수 세기와 비교", "status": "next", "week": "2027-03-01"}, {"name": "몇 시 읽기, 길이 비교", "status": "next", "week": "2027-03-08"}, {"name": "복습과 실력 확인", "status": "next", "week": "2027-03-15"}]}}], "reviews": []}</script>
+<script>
+{
+// ================= 설정 =================
+const APP_VERSION = "1.0.0";
+// 아이 정보(이름, 과목, 색)는 앱 코드가 아니라 구글 시트의 kids 탭에서 읽어요.
+const DEMO_KIDS = [
+  {id: "a", name: "첫째", call: "첫째야", subjects: "english,korean,math", color: "#3A86FF", animal: "bunny"},
+  {id: "b", name: "둘째", call: "둘째야", subjects: "hangul,math", color: "#FF7A6B", animal: "cat"}
+];
+let KIDS = {};
+function setKids(rows) {
+  KIDS = {};
+  (rows && rows.length ? rows : DEMO_KIDS).forEach(r => {
+    const id = String(r.id || "").trim();
+    if (!/^[a-z0-9-]{1,20}$/.test(id)) return;
+    KIDS[id] = {name: String(r.name || id), call: String(r.call || r.name || id),
+      subs: String(r.subjects || "").split(",").map(x => x.trim()).filter(x => SUBJ[x]),
+      color: /^#[0-9a-fA-F]{6}$/.test(r.color || "") ? r.color : "#3A86FF", animal: r.animal === "cat" ? "cat" : "bunny"};
+  });
+}
+const SUBJ = {english: "English", korean: "국어", math: "수학", hangul: "한글"};
+const SCOL = {english: "#FF9F1C", korean: "#2EC4B6", math: "#8E7DFF", hangul: "#2EC4B6"};
+const FEEL = [["easy", "쉬웠어"], ["ok", "딱 좋아"], ["hard", "어려웠어"]];
+const DOW = ["일", "월", "화", "수", "목", "금", "토"];
+const TABS = ["kids", "weeks", "logs", "progress", "reviews"];
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const pad = n => String(n).padStart(2, "0");
+const iso = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const parse = s => { const [y, m, d] = String(s).split("-").map(Number); return new Date(y, m - 1, d); };
+const todayIso = () => iso(new Date());
+const $ = id => document.getElementById(id);
+const status = t => { $("status").textContent = t || ""; };
+const ls = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+// ================= 데이터 저장소 =================
+// 연결되면 구글 시트(Apps Script 웹앱)에서 읽고 쓰고, 연결 전에는 이 기기에만 저장하는 데모 모드예요.
+const Store = {
+  cfg: ls.get("hb-config", null),
+  data: {kids: [], weeks: [], logs: {}, progress: {}, reviews: {}},
+  get demo() { return !(this.cfg && this.cfg.url && this.cfg.key); },
+  async request(params, body) {
+    const u = new URL(this.cfg.url);
+    if (!body) {
+      Object.entries(Object.assign({key: this.cfg.key}, params)).forEach(([k, v]) => u.searchParams.set(k, v));
+      const r = await fetch(u.toString(), {redirect: "follow"});
+      return r.json();
+    }
+    const r = await fetch(u.toString(), {method: "POST", redirect: "follow", body: JSON.stringify(Object.assign({key: this.cfg.key}, body))});
+    return r.json();
+  },
+  normalize(raw) {
+    const d = {kids: raw.kids || [], weeks: [], logs: {}, progress: {}, reviews: {}};
+    (raw.weeks || []).forEach(w => { if (w.start) d.weeks.push({start: w.start, label: w.label, files: w.files, days: w.days || []}); });
+    d.weeks.sort((a, b) => a.start < b.start ? 1 : -1);
+    (raw.logs || []).forEach(l => {
+      if (!l.id) return;
+      d.logs[l.id] = {kid: l.kid, date: l.date, sub: l.sub, week: l.week, done: l.done === true || l.done === "true" || l.done === "TRUE",
+        feel: l.feel || undefined, fun: l.fun ? Number(l.fun) : undefined,
+        score: l.score === "" || l.score == null ? undefined : Number(l.score), total: l.total ? Number(l.total) : undefined, note: l.note || "", at: l.at};
+    });
+    (raw.progress || []).forEach(p => { if (p.kid) d.progress[p.kid] = {subjects: p.subjects || {}}; });
+    (raw.reviews || []).forEach(r => { if (r.start) d.reviews[r.start] = {text: r.text}; });
+    return d;
+  },
+  async load() {
+    if (this.demo) {
+      const demo = JSON.parse($("demo-data").textContent || "{}");
+      this.data = this.normalize(demo);
+      this.data.logs = ls.get("hb-demo-logs", {});
+      return;
+    }
+    const res = await this.request({action: "read", tabs: TABS.join(",")});
+    if (!res || !res.ok) throw new Error(res && res.error || "read failed");
+    const fresh = this.normalize(res.data || {});
+    // 아직 보내지 못한 기록은 화면에서 유지
+    ls.get("hb-outbox", []).forEach(o => { if (o.tab === "logs") fresh.logs[o.row.id] = Object.assign({}, o.row); });
+    this.data = fresh;
+    ls.set("hb-cache", res.data);
+  },
+  loadCache() {
+    const c = ls.get("hb-cache", null);
+    if (c && !this.demo) this.data = this.normalize(c);
+  },
+  saveLog(id, obj) {
+    this.data.logs[id] = obj;
+    if (this.demo) { ls.set("hb-demo-logs", this.data.logs); return; }
+    const box = ls.get("hb-outbox", []).filter(o => !(o.tab === "logs" && o.row.id === id));
+    box.push({tab: "logs", row: Object.assign({id}, obj)});
+    ls.set("hb-outbox", box);
+    this.flush();
+  },
+  flushing: false,
+  async flush() {
+    if (this.demo || this.flushing) return;
+    this.flushing = true;
+    try {
+      let box = ls.get("hb-outbox", []);
+      while (box.length) {
+        const o = box[0];
+        const res = await this.request(null, {action: "upsert", tab: o.tab, row: o.row});
+        if (!res || !res.ok) throw new Error(res && res.error || "write failed");
+        box = ls.get("hb-outbox", []).filter(x => !(x.tab === o.tab && x.row.id === o.row.id && x.row.at === o.row.at));
+        ls.set("hb-outbox", box);
+      }
+      if (status.last === "offline") status("");
+    } catch (e) {
+      status("인터넷이 연결되면 기록을 자동으로 보낼게요. (아직 보내지 못한 기록 " + ls.get("hb-outbox", []).length + "개)");
+      status.last = "offline";
+    } finally { this.flushing = false; }
+  }
+};
+
+// ================= 공통 그림 =================
+function avatar(kid, size) {
+  const c = KIDS[kid].color;
+  const ears = KIDS[kid].animal === "bunny"
+    ? `<ellipse cx="34" cy="18" rx="10" ry="24" fill="${c}"/><ellipse cx="66" cy="18" rx="10" ry="24" fill="${c}"/><ellipse cx="34" cy="20" rx="5" ry="16" fill="#FFD6E0"/><ellipse cx="66" cy="20" rx="5" ry="16" fill="#FFD6E0"/>`
+    : `<path d="M18 40 L26 6 L46 28Z" fill="${c}"/><path d="M82 40 L74 6 L54 28Z" fill="${c}"/><path d="M24 34 L28 16 L38 28Z" fill="#FFE5B4"/><path d="M76 34 L72 16 L62 28Z" fill="#FFE5B4"/>`;
+  return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true">${ears}
+<circle cx="50" cy="56" r="36" fill="${c}"/><circle cx="50" cy="60" r="28" fill="#FFF4E6"/>
+<circle cx="39" cy="54" r="4.5" fill="#22313F"/><circle cx="61" cy="54" r="4.5" fill="#22313F"/>
+<circle cx="40.5" cy="52.5" r="1.4" fill="#fff"/><circle cx="62.5" cy="52.5" r="1.4" fill="#fff"/>
+<ellipse cx="31" cy="66" rx="6" ry="3.5" fill="#FFB4A8"/><ellipse cx="69" cy="66" rx="6" ry="3.5" fill="#FFB4A8"/>
+<path d="M43 66 Q50 73 57 66" stroke="#22313F" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+}
+const STAR = (fill = "#FFC83D") => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.9 6.2 6.8.8-5 4.6 1.4 6.7L12 17.1l-6 3.4 1.3-6.7-5-4.6 6.8-.8z" fill="${fill}" stroke="#E8A300" stroke-width="1"/></svg>`;
+function face(k) {
+  const mouth = k === "easy" ? "M8 15 Q12 19 16 15" : k === "ok" ? "M8 16 L16 16" : "M8 17.5 Q12 13.5 16 17.5";
+  const col = k === "easy" ? "#8AC926" : k === "ok" ? "#FFC83D" : "#FF7A6B";
+  return `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="${col}"/><circle cx="8.5" cy="10" r="1.4" fill="#22313F"/><circle cx="15.5" cy="10" r="1.4" fill="#22313F"/><path d="${mouth}" stroke="#22313F" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`;
+}
+const HEART = n => `<svg viewBox="0 0 ${n * 26} 24" style="width:${n * 22}px;height:22px" aria-hidden="true">${Array.from({length: n}, (_, i) => `<path transform="translate(${i * 26} 0)" d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#FF6B8A"/>`).join("")}</svg>`;
+function burst() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const box = $("confetti"), cols = ["#FFC83D", "#FF7A6B", "#3A86FF", "#8AC926", "#2EC4B6", "#FF6B8A"];
+  for (let i = 0; i < 70; i++) {
+    const e = document.createElement("i");
+    e.style.left = Math.random() * 100 + "vw";
+    e.style.background = cols[i % cols.length];
+    e.style.animationDelay = Math.random() * .4 + "s";
+    e.style.animationDuration = 1.2 + Math.random() * 1.2 + "s";
+    box.appendChild(e);
+    setTimeout(() => e.remove(), 3000);
+  }
+}
+
+// ================= 모듈: 학습 =================
+const Learn = {
+  day: {}, week: null, justDone: null,
+  logId: (kid, date, sub) => kid + "_" + date + "_" + sub,
+  getLog(kid, date, sub) { return Store.data.logs[this.logId(kid, date, sub)] || {kid, date, sub, week: this.week?.start || "", done: false}; },
+  pickWeek() {
+    const ws = Store.data.weeks;
+    if (!ws.length) return null;
+    if (this.week) { const same = ws.find(w => w.start === this.week.start); if (same) return same; }
+    return ws.find(w => w.start <= todayIso()) || ws[ws.length - 1];
+  },
+  defaultDay(w) {
+    const ds = (w?.days || []).map(d => d.date), t = todayIso();
+    if (!ds.length) return null;
+    if (ds.includes(t)) return t;
+    return t < ds[0] ? ds[0] : ds[ds.length - 1];
+  },
+  dlabel(s) { const d = parse(s); return DOW[d.getDay()] + " " + (d.getMonth() + 1) + "/" + d.getDate(); },
+  stars(kid) { return Object.values(Store.data.logs).filter(l => l.kid === kid && l.done).length; },
+  stats(kid, w) {
+    const subs = KIDS[kid].subs, per = {};
+    let total = 0, done = 0, sc = 0, sct = 0, hard = 0, fb = 0;
+    subs.forEach(s => per[s] = {total: 0, done: 0});
+    (w?.days || []).forEach(d => subs.forEach(s => {
+      if (!d.kids?.[kid]?.[s]) return;
+      total++; per[s].total++;
+      const L = this.getLog(kid, d.date, s);
+      if (L.done) { done++; per[s].done++; }
+      if (typeof L.score === "number" && !isNaN(L.score) && L.total) { sc += L.score; sct += L.total; }
+      if (L.feel) { fb++; if (L.feel === "hard") hard++; }
+    }));
+    return {total, done, acc: sct ? Math.round(sc / sct * 100) : null, hard, fb, per};
+  },
+  mountain(kid, stars) {
+    const per = 15, lvl = Math.floor(stars / per) + 1, at = stars % per;
+    const pts = Array.from({length: per + 1}, (_, i) => { const t = i / per; return [40 + t * 500 + Math.sin(t * Math.PI * 3) * 18, 222 - t * 175 + Math.cos(t * Math.PI * 4) * 10]; });
+    const path = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(0) + " " + p[1].toFixed(0)).join(" ");
+    const [cx, cy] = pts[at];
+    return `<svg viewBox="0 0 600 250" role="img" aria-label="별 ${stars}개, 레벨 ${lvl}">
+<path d="M0 250 L170 70 L300 170 L430 40 L600 230 L600 250Z" fill="${KIDS[kid].color}" fill-opacity=".28"/>
+<path d="M370 108 L430 40 L490 108 Q460 96 430 110 Q400 96 370 108Z" fill="#fff"/>
+<path d="M0 250 Q150 190 300 225 T600 215 L600 250Z" fill="#B7E07A"/>
+<path d="${path}" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+${pts.map((p, i) => `<circle cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="${i === per ? 0 : 7}" fill="${i < at ? "#FFC83D" : "#fff"}" stroke="${i < at ? "#E8A300" : "#D7CFC2"}" stroke-width="2"/>`).join("")}
+<g transform="translate(${pts[per][0] - 4} ${pts[per][1] - 46})"><rect width="4" height="48" fill="#22313F"/><path d="M4 2 L40 12 L4 22Z" fill="#FF7A6B"/></g>
+<g transform="translate(${cx - 26} ${cy - 50})">${avatar(kid, 52)}</g></svg>`;
+  },
+  homeCard() {
+    const tile = kid => { const K = KIDS[kid]; const w = this.week; const d = this.defaultDay(w);
+      const left = w ? K.subs.filter(s => w.days.find(x => x.date === d)?.kids?.[kid]?.[s] && !this.getLog(kid, d, s).done).length : 0;
+      return `<a href="#k-${esc(kid)}" style="--k:${K.color}">${avatar(kid, 120)}${esc(K.name)}<small>${K.subs.map(s => SUBJ[s]).join(" · ")}</small><span class="mini">${w ? (left ? "오늘 남은 과목 " + left + "개" : "오늘 다 했어요") : "학습지 준비 중"}</span></a>`; };
+    return `<section class="mod"><h2><i></i>오늘의 학습</h2><div class="pick">${Object.keys(KIDS).map(tile).join("")}</div></section>`;
+  },
+  kidView(kid) {
+    const K = KIDS[kid], w = this.week;
+    if (!w) return `<div class="panel">이번 주 학습지가 아직 없어요. 월요일에 새 학습지가 나오면 여기에 보여요.</div>`;
+    const day = this.day[kid] && w.days.find(d => d.date === this.day[kid]) ? this.day[kid] : this.defaultDay(w);
+    this.day[kid] = day;
+    const stars = this.stars(kid), need = 15 - (stars % 15), lvl = Math.floor(stars / 15) + 1;
+    const dayObj = w.days.find(d => d.date === day) || w.days[0];
+    const chips = w.days.map(d => `<button class="day ${d.date === day ? "on" : ""}" data-day="${esc(d.date)}" aria-pressed="${d.date === day}">${esc(this.dlabel(d.date))}<span class="dots">${K.subs.filter(s => d.kids?.[kid]?.[s]).map(s => `<i class="${this.getLog(kid, d.date, s).done ? "f" : ""}"></i>`).join("")}</span></button>`).join("");
+    const cards = K.subs.map(s => {
+      const plan = dayObj.kids?.[kid]?.[s];
+      if (!plan) return "";
+      const L = this.getLog(kid, dayObj.date, s);
+      const feel = FEEL.map(([k, lab]) => `<button class="opt ${L.feel === k ? "sel" : ""}" data-act="feel" data-v="${k}" data-sub="${s}" aria-pressed="${L.feel === k}">${face(k)}${lab}</button>`).join("");
+      const fun = [1, 2, 3].map(n => `<button class="opt ${L.fun === n ? "sel" : ""}" data-act="fun" data-v="${n}" data-sub="${s}" aria-pressed="${L.fun === n}">${HEART(n)}${["조금", "재밌어", "최고야"][n - 1]}</button>`).join("");
+      return `<div class="sc ${L.done ? "done" : ""}" id="card-${s}"><div class="sub"><i style="background:${SCOL[s]}"></i>${SUBJ[s]}</div>
+<div class="topic">${esc(plan.topic)}</div>
+<button class="big" data-act="done" data-sub="${s}" aria-pressed="${!!L.done}">${L.done ? "다 했어요! ✓" : "다 했어요"}</button>
+<div class="ask"><div class="q">어땠어?</div><div class="opts">${feel}</div><div class="q">재미있었어?</div><div class="opts">${fun}</div></div></div>`;
+    }).join("");
+    const grid = `<div class="grid" style="grid-template-columns:70px repeat(${w.days.length},minmax(0,1fr))"><span></span>${w.days.map(d => `<span class="h">${esc(DOW[parse(d.date).getDay()])}</span>`).join("")}
+${K.subs.map(s => `<span class="h" style="align-self:center">${SUBJ[s]}</span>${w.days.map(d => { const L = this.getLog(kid, d.date, s); const has = d.kids?.[kid]?.[s]; return `<span class="stk ${L.done ? "f" : ""} ${this.justDone === this.logId(kid, d.date, s) ? "new" : ""}" aria-label="${has ? (L.done ? "완료" : "아직") : "없음"}">${L.done ? STAR() : ""}</span>`; }).join("")}`).join("")}</div>`;
+    this.justDone = null;
+    return `<div class="kidv" style="--k:${K.color}"><div class="hero">
+<div class="panel hello">${avatar(kid, 120)}<h1>${esc(K.call)}, 안녕!</h1><div class="stars"><span style="width:34px;height:34px;display:inline-block">${STAR()}</span>별 ${stars}개</div></div>
+<div class="panel mount"><div class="lvl">레벨 ${lvl} 산 오르기<small>꼭대기까지 별 ${need}개 남았어</small></div>${this.mountain(kid, stars)}</div></div>
+<div class="days" role="group" aria-label="요일 고르기">${chips}</div>
+<div class="cards">${cards}</div>
+<div class="board panel"><h2>이번 주 스티커 판</h2>${grid}</div></div>`;
+  },
+  parentView() {
+    const w = this.week;
+    if (!w) return `<div class="panel">이번 주 학습지가 아직 없어요.</div>`;
+    const opts = Store.data.weeks.map(x => `<option value="${esc(x.start)}" ${x.start === w.start ? "selected" : ""}>${esc(x.label)}</option>`).join("");
+    const kp = Object.keys(KIDS).map(kid => {
+      const st = this.stats(kid, w), K = KIDS[kid], pct = st.total ? Math.round(st.done / st.total * 100) : 0;
+      const bars = K.subs.map(s => { const p = st.per[s]; const v = p.total ? Math.round(p.done / p.total * 100) : 0; return `<div class="bar"><span>${SUBJ[s]}</span><b><i style="width:${v}%"></i></b><span>${p.done}/${p.total}</span></div>`; }).join("");
+      return `<div class="kp" style="--k:${K.color}"><h2>${esc(K.name)}</h2><div class="nums"><div><div class="n">${pct}%</div><div class="l">완료 (${st.done}/${st.total})</div></div>
+<div><div class="n">${st.acc === null ? "–" : st.acc + "%"}</div><div class="l">정답률</div></div><div><div class="n">${st.fb ? st.hard + "번" : "–"}</div><div class="l">'어려웠어'</div></div></div><div class="bars">${bars}</div></div>`;
+    }).join("");
+    const feelTxt = {easy: "쉬움", ok: "딱 좋음", hard: "어려움"};
+    const tables = Object.keys(KIDS).map(kid => {
+      const K = KIDS[kid];
+      const rows = w.days.flatMap(d => K.subs.filter(s => d.kids?.[kid]?.[s]).map(s => {
+        const L = this.getLog(kid, d.date, s), p = d.kids[kid][s], id = this.logId(kid, d.date, s);
+        return `<tr><td class="name">${esc(this.dlabel(d.date))} ${SUBJ[s]}</td><td>${esc(p.topic)}</td><td class="${L.done ? "ok" : "no"}">${L.done ? "완료" : "–"}</td><td>${L.feel ? feelTxt[L.feel] || "" : "–"}</td><td>${L.fun ? "♥".repeat(L.fun) : "–"}</td>
+<td><input class="sc1" inputmode="numeric" data-id="${esc(id)}" data-f="score" aria-label="맞은 개수" value="${typeof L.score === "number" && !isNaN(L.score) ? L.score : ""}"> / ${esc(p.items ?? "")}</td>
+<td><input class="memo" data-id="${esc(id)}" data-f="note" aria-label="메모" value="${esc(L.note || "")}" placeholder="메모"></td></tr>`;
+      })).join("");
+      return `<section class="pp"><h2>${esc(K.name)} · 날짜별 기록</h2><div class="scroll"><table><thead><tr><th class="name">날짜</th><th>주제</th><th>완료</th><th>느낌</th><th>재미</th><th>맞은 개수</th><th>메모</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+    }).join("");
+    const maps = Object.keys(KIDS).flatMap(kid => KIDS[kid].subs.map(s => {
+      const units = Store.data.progress[kid]?.subjects?.[s] || [];
+      return units.length ? `<div class="mapc"><h3>${esc(KIDS[kid].name)} · ${SUBJ[s]}</h3><div class="steps">${units.map((u, i) => `<span class="${esc(u.status)}">${i + 1}. ${esc(u.name)}</span>`).join("")}</div></div>` : "";
+    })).join("");
+    const rev = Store.data.reviews[w.start];
+    return `<div class="ph"><h1>학습 · 부모 화면</h1><select id="wk" aria-label="주 고르기">${opts}</select></div>
+<div class="kpis">${kp}</div>
+<section class="pp"><h2>일요일 점검과 다음 주 조정</h2><div class="rev">${rev ? esc(rev.text) : "일요일 저녁에 이번 주 기록을 보고 다음 주 진도와 난이도를 어떻게 바꿨는지 여기에 적혀요. 맞은 개수를 적어 두면 더 정확해져요."}</div></section>
+${tables}
+<section class="pp"><h2>진도 지도 (12주)</h2><div class="map">${maps || '<div class="note">진도 지도가 아직 없어요.</div>'}</div></section>
+<section class="pp"><h2>학습지 파일</h2><div class="note" style="border-style:solid">${esc(w.files || "")}</div></section>`;
+  },
+  onClick(b, kid) {
+    if (b.dataset.day) { this.day[kid] = b.dataset.day; return true; }
+    const s = b.dataset.sub, date = this.day[kid];
+    if (!s || !date) return false;
+    const id = this.logId(kid, date, s);
+    const L = Object.assign({}, this.getLog(kid, date, s), {kid, date, sub: s, week: this.week.start, at: new Date().toISOString()});
+    if (b.dataset.act === "done") { L.done = !L.done; if (L.done) { this.justDone = id; burst(); } }
+    else if (b.dataset.act === "feel") L.feel = b.dataset.v;
+    else if (b.dataset.act === "fun") L.fun = Number(b.dataset.v);
+    Store.saveLog(id, L);
+    return true;
+  },
+  onChange(t) {
+    if (t.id === "wk") { this.week = Store.data.weeks.find(x => x.start === t.value) || this.week; return true; }
+    if (!t.dataset.id) return false;
+    const id = t.dataset.id, [kid, date, sub] = id.split("_");
+    const plan = this.week.days.find(d => d.date === date)?.kids?.[kid]?.[sub];
+    const L = Object.assign({}, this.getLog(kid, date, sub), {kid, date, sub, week: this.week.start, at: new Date().toISOString()});
+    if (t.dataset.f === "score") { const n = parseInt(t.value, 10); if (Number.isFinite(n)) { L.score = Math.max(0, n); L.total = plan?.items || L.total; } else delete L.score; }
+    else L.note = t.value.slice(0, 300);
+    Store.saveLog(id, L);
+    return false;
+  }
+};
+
+// 나중에 생활 대시보드 모듈(일정, 집안일 스티커, 용돈 등)을 여기에 같은 모양으로 추가해요.
+const MODULES = [Learn];
+
+// ================= 설정 화면 =================
+function settingsView() {
+  const c = Store.cfg || {};
+  return `<div class="ph"><h1>설정</h1></div>
+<div class="panel form">
+<p>구글 시트와 연결하면 아이들 기록이 시트에 저장되고, 부모님 휴대폰과 다른 기기에서도 같은 기록을 볼 수 있어요. 연결 전에는 이 기기에만 저장돼요.</p>
+<label>연결 주소 (Apps Script 웹 앱 URL)<input id="cfg-url" value="${esc(c.url || "")}" placeholder="https://script.google.com/macros/s/.../exec" inputmode="url"></label>
+<label>비밀 열쇠<input id="cfg-key" value="${esc(c.key || "")}" placeholder="설치 안내서에 나온 열쇠"></label>
+<div class="row"><button class="btn" id="cfg-save">연결하기</button><button class="btn ghost" id="cfg-clear">연결 끊고 데모로</button></div>
+<p class="note" id="cfg-msg"></p>
+<p style="color:var(--mute);font-size:14px">앱 버전 ${APP_VERSION}</p></div>`;
+}
+async function saveSettings() {
+  const url = $("cfg-url").value.trim(), key = $("cfg-key").value.trim();
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) { $("cfg-msg").textContent = "주소는 https://script.google.com/macros/s/…/exec 모양이어야 해요."; return; }
+  const prev = Store.cfg;
+  Store.cfg = {url, key};
+  $("cfg-msg").textContent = "연결을 확인하는 중이에요…";
+  try { await Store.load(); ls.set("hb-config", Store.cfg); $("cfg-msg").textContent = "연결됐어요!"; Learn.week = null; status(""); setTimeout(() => { location.hash = ""; }, 700); }
+  catch (e) { Store.cfg = prev; $("cfg-msg").textContent = "연결하지 못했어요. 주소와 열쇠를 다시 확인해 주세요."; }
+}
+
+// ================= 화면 전환 =================
+function route() { return (location.hash || "").replace("#", ""); }
+function routeKid() { const r = route(); return r.startsWith("k-") && KIDS[r.slice(2)] ? r.slice(2) : null; }
+let parentOk = false;
+function render() {
+  setKids(Store.data.kids);
+  Learn.week = Learn.pickWeek();
+  const r = route(), rk = routeKid();
+  $("kidtabs").innerHTML = Object.keys(KIDS).map(id => `<a href="#k-${esc(id)}" class="tab kid ${rk === id ? "on" : ""}" style="--k:${KIDS[id].color}">${esc(KIDS[id].name)}</a>`).join("");
+  if (r === "parent" && !parentOk) { location.hash = ""; return; }
+  $("n-parent").classList.toggle("on", r === "parent");
+  const v = $("view"), a = document.activeElement;
+  if ((r === "parent" || r === "settings") && a && a.matches && a.matches("input,select") && v.contains(a)) return;
+  v.innerHTML = rk ? Learn.kidView(rk)
+    : r === "parent" ? Learn.parentView() + `<section class="pp"><button class="btn ghost" id="go-settings">설정 (연결)</button></section>`
+    : r === "settings" ? settingsView()
+    : `<h1 class="home-h">우리집 보드</h1><div class="mods">${MODULES.map(m => m.homeCard()).join("")}</div>`;
+}
+
+$("view").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "go-settings") { location.hash = "settings"; return; }
+  if (b.id === "cfg-save") { saveSettings(); return; }
+  if (b.id === "cfg-clear") { Store.cfg = null; ls.set("hb-config", null); Store.load().then(render); $("cfg-msg").textContent = "데모 모드로 바꿨어요."; return; }
+  const kid = routeKid();
+  if (!kid) return;
+  if (Learn.onClick(b, kid)) {
+    const act = b.dataset.act, s = b.dataset.sub;
+    render();
+    if (act === "done") setTimeout(() => $("card-" + s)?.querySelector(".ask")?.scrollIntoView({behavior: "smooth", block: "nearest"}), 50);
+  }
+});
+$("view").addEventListener("change", e => { if (Learn.onChange(e.target)) render(); });
+
+// 부모 화면: 1.2초 길게 누르기
+{
+  const btn = $("n-parent"); let t = null;
+  const go = () => { parentOk = true; btn.classList.remove("hold"); location.hash = "parent"; };
+  btn.addEventListener("pointerdown", e => { btn.classList.add("hold"); t = setTimeout(go, 1200); });
+  const stop = () => { if (t) { clearTimeout(t); t = null; } if (!parentOk || route() !== "parent") { btn.classList.remove("hold"); } };
+  ["pointerup", "pointerleave", "pointercancel"].forEach(ev => btn.addEventListener(ev, stop));
+  btn.addEventListener("click", () => { if (route() === "parent") return; const h = $("hint"); h.classList.add("on"); setTimeout(() => h.classList.remove("on"), 1600); });
+  btn.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  btn.addEventListener("contextmenu", e => e.preventDefault());
+}
+addEventListener("hashchange", () => { if (route() !== "parent") parentOk = route() === "settings" ? parentOk : false; render(); });
+
+async function refresh() {
+  try { await Store.load(); status(Store.demo ? "데모 모드예요. 기록은 이 기기에만 저장돼요. 부모 화면의 설정에서 구글 시트와 연결할 수 있어요." : (status.last === "offline" ? $("status").textContent : "")); }
+  catch (e) { Store.loadCache(); status("지금은 기록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요."); }
+  render();
+  Store.flush();
+}
+Store.loadCache();
+render();
+refresh();
+setInterval(() => { if (document.visibilityState === "visible" && !Store.demo) refresh(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && !Store.demo) refresh(); });
+addEventListener("online", () => Store.flush());
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>
