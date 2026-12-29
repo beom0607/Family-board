@@ -219,6 +219,27 @@ td input.memo{width:100%;min-width:140px}
 .ed td input.ic{width:56px;min-width:56px;text-align:center}
 .ed td input.n{width:64px;min-width:64px}
 .warn{background:color-mix(in srgb,var(--sun) 25%,var(--card));border-radius:16px;padding:12px 16px;margin:8px 0}
+/* 함께 미션 */
+.rc.mc .who{display:flex;gap:6px;justify-content:center;margin-top:4px}
+.rc.mc .mk{position:relative;display:inline-block}
+.rc.mc .mk b{position:absolute;right:-4px;bottom:-2px;background:var(--card);border-radius:50%;min-width:20px;font-size:14px;color:#2E9D5B}
+.ov .in.one{grid-template-columns:minmax(0,1fr)}
+.picks{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:8px 0 16px}
+.who-pick{border:4px solid var(--line);border-radius:28px;background:var(--card);padding:12px 18px;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:Jua;font-size:24px;min-width:150px;opacity:.55}
+.who-pick.sel{border-color:#8ED1A6;opacity:1}
+.who-pick small{font-family:"Gowun Dodum";font-size:15px;color:var(--mute)}
+.clockbox.small{display:flex;align-items:center;justify-content:center;gap:18px}
+.clockbox.small svg{width:130px;height:130px}
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.lane{background:var(--card);border:3px solid var(--k);border-radius:28px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.lane .track{position:relative;height:78px;border-radius:40px;background:color-mix(in srgb,var(--k) 14%,var(--card))}
+.lane .runner{position:absolute;top:7px;transition:left .6s ease}
+.lane .goalic{position:absolute;right:12px;top:16px;font-size:40px}
+.lane .lname{font-family:Jua;font-size:24px;text-align:center}
+.lane .res{font-family:Jua;font-size:24px;text-align:center;padding:14px;border-radius:20px;background:color-mix(in srgb,var(--k) 18%,var(--card))}
+.team{font-family:Jua;font-size:26px;text-align:center;padding:14px;border-radius:22px;background:var(--card)}
+.team.yay{background:#FFF1C9}
+@media (prefers-reduced-motion:reduce){.lane .runner{transition:none}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -236,7 +257,7 @@ td input.memo{width:100%;min-width:140px}
 <div class="ov" id="ov" hidden></div>
 <div class="dlg" id="dlg" hidden></div>
 <div class="hint" id="hint">부모 화면은 길게 눌러 주세요</div>
-<script id="demo-data" type="application/json">{"weeks": [{"start": "2026-12-28", "label": "12/28 ~ 1/1 (1주차, 진단 주간)", "files": "학습지 PDF는 Claude 채널에 있어요.", "days": [{"date": "2026-12-28", "kids": {"a": {"english": {"topic": "Past tense: -ed verbs", "items": 21}, "korean": {"topic": "겪은 일 쓰기와 문장 부호", "items": 14}, "math": {"topic": "세 자리 수", "items": 21}}, "b": {"hangul": {"topic": "우리 가족", "items": 9}, "math": {"topic": "5 모으기와 가르기", "items": 16}}}}, {"date": "2026-12-29", "kids": {"a": {"english": {"topic": "Past tense: irregular verbs", "items": 22}, "korean": {"topic": "소리와 글자가 다른 낱말", "items": 15}, "math": {"topic": "두 자리 수 덧셈 (받아올림)", "items": 20}}, "b": {"hangul": {"topic": "겨울", "items": 9}, "math": {"topic": "6 모으기와 가르기", "items": 17}}}}, {"date": "2026-12-30", "kids": {"a": {"english": {"topic": "Capital letters and end marks (. ? !)", "items": 24}, "korean": {"topic": "꾸며 주는 말", "items": 15}, "math": {"topic": "두 자리 수 뺄셈 (받아내림)", "items": 20}}, "b": {"hangul": {"topic": "동물 친구", "items": 9}, "math": {"topic": "7 모으기와 가르기", "items": 17}}}}, {"date": "2026-12-31", "kids": {"a": {"english": {"topic": "Adjectives: describing people and places", "items": 22}, "korean": {"topic": "인물의 마음 짐작하기", "items": 11}, "math": {"topic": "곱셈의 시작 (묶어 세기)", "items": 18}}, "b": {"hangul": {"topic": "맛있는 음식", "items": 9}, "math": {"topic": "5, 6, 7 섞어서 모으기·가르기", "items": 15}}}}, {"date": "2027-01-01", "kids": {"a": {"english": {"topic": "Time order words and a mini story", "items": 18}, "korean": {"topic": "일이 일어난 차례", "items": 12}, "math": {"topic": "시각 읽기와 종합", "items": 14}}, "b": {"hangul": {"topic": "새해", "items": 9}, "math": {"topic": "모으기·가르기 복습", "items": 18}}}}]}], "progress": [{"kid": "a", "subjects": {"english": [{"name": "Past tense, capitals, end marks (진단)", "status": "current", "week": "2026-12-28"}, {"name": "Nouns: plurals -s/-es, proper nouns", "status": "next", "week": "2027-01-04"}, {"name": "Present simple: he/she + s", "status": "next", "week": "2027-01-11"}, {"name": "Adjectives and comparatives -er/-est", "status": "next", "week": "2027-01-18"}, {"name": "Pronouns: he, she, it, they", "status": "next", "week": "2027-01-25"}, {"name": "Joining words: and, but, because", "status": "next", "week": "2027-02-01"}, {"name": "Question words: who, what, where, when, why", "status": "next", "week": "2027-02-08"}, {"name": "Prepositions of place and time", "status": "next", "week": "2027-02-15"}, {"name": "Contractions and apostrophes", "status": "next", "week": "2027-02-22"}, {"name": "Paragraph: realistic fiction 1", "status": "next", "week": "2027-03-01"}, {"name": "Paragraph: realistic fiction 2", "status": "next", "week": "2027-03-08"}, {"name": "Review and reading fluency", "status": "next", "week": "2027-03-15"}], "korean": [{"name": "진단: 겪은 일·맞춤법·꾸며 주는 말·마음·차례", "status": "current", "week": "2026-12-28"}, {"name": "받침 있는 글자 바르게 쓰기", "status": "next", "week": "2027-01-04"}, {"name": "낱말 뜻 짐작하기, 반대말·비슷한말", "status": "next", "week": "2027-01-11"}, {"name": "문장 부호와 띄어쓰기", "status": "next", "week": "2027-01-18"}, {"name": "소리와 글자가 다른 낱말 (연음·된소리)", "status": "next", "week": "2027-01-25"}, {"name": "흉내 내는 말과 꾸며 주는 말", "status": "next", "week": "2027-02-01"}, {"name": "인물의 마음과 말투", "status": "next", "week": "2027-02-08"}, {"name": "설명하는 글에서 중요한 내용 찾기", "status": "next", "week": "2027-02-15"}, {"name": "일이 일어난 차례대로 쓰기·일기", "status": "next", "week": "2027-02-22"}, {"name": "동시와 말의 재미", "status": "next", "week": "2027-03-01"}, {"name": "책 읽고 생각 쓰기", "status": "next", "week": "2027-03-08"}, {"name": "복습과 실력 확인", "status": "next", "week": "2027-03-15"}], "math": [{"name": "진단: 세 자리 수·덧셈·뺄셈·곱셈·시각", "status": "current", "week": "2026-12-28"}, {"name": "세 자리 수 다지기", "status": "next", "week": "2027-01-04"}, {"name": "받아올림 있는 덧셈", "status": "next", "week": "2027-01-11"}, {"name": "받아내림 있는 뺄셈", "status": "next", "week": "2027-01-18"}, {"name": "덧셈과 뺄셈의 관계, □ 구하기", "status": "next", "week": "2027-01-25"}, {"name": "길이 재기 (cm)", "status": "next", "week": "2027-02-01"}, {"name": "분류하기와 표", "status": "next", "week": "2027-02-08"}, {"name": "곱셈 (몇의 몇 배)", "status": "next", "week": "2027-02-15"}, {"name": "곱셈구구 2단·5단", "status": "next", "week": "2027-02-22"}, {"name": "곱셈구구 3단·4단", "status": "next", "week": "2027-03-01"}, {"name": "시각과 시간", "status": "next", "week": "2027-03-08"}, {"name": "곱셈구구 6~9단 시작", "status": "next", "week": "2027-03-15"}]}}, {"kid": "b", "subjects": {"hangul": [{"name": "받침 없는 낱말·짧은 문장 따라쓰기", "status": "current", "week": "2026-12-28"}, {"name": "받침 없는 문장 혼자 쓰기 늘리기", "status": "next", "week": "2027-01-04"}, {"name": "쉬운 받침 ㄴ·ㅇ 낱말", "status": "next", "week": "2027-01-11"}, {"name": "쉬운 받침 ㄹ·ㅁ 낱말", "status": "next", "week": "2027-01-18"}, {"name": "받침 ㄱ·ㅂ 낱말", "status": "next", "week": "2027-01-25"}, {"name": "받침 섞인 3~4어절 문장", "status": "next", "week": "2027-02-01"}, {"name": "문장 혼자 쓰기 (따라쓰기 줄이기)", "status": "next", "week": "2027-02-08"}, {"name": "그림 보고 한 문장 쓰기", "status": "next", "week": "2027-02-15"}, {"name": "한 줄 그림일기", "status": "next", "week": "2027-02-22"}, {"name": "한 줄 그림일기 2", "status": "next", "week": "2027-03-01"}, {"name": "받아쓰기 맛보기", "status": "next", "week": "2027-03-08"}, {"name": "복습과 실력 확인", "status": "next", "week": "2027-03-15"}], "math": [{"name": "5·6·7 모으기와 가르기", "status": "current", "week": "2026-12-28"}, {"name": "8·9 모으기와 가르기", "status": "next", "week": "2027-01-04"}, {"name": "10 모으기·가르기, 10의 짝꿍", "status": "next", "week": "2027-01-11"}, {"name": "10이 되는 덧셈, 10에서 빼기", "status": "next", "week": "2027-01-18"}, {"name": "세 수의 덧셈", "status": "next", "week": "2027-01-25"}, {"name": "10을 만들어 더하기 (9+4)", "status": "next", "week": "2027-02-01"}, {"name": "10을 만들어 더하기 2", "status": "next", "week": "2027-02-08"}, {"name": "10을 이용한 뺄셈 (13-5)", "status": "next", "week": "2027-02-15"}, {"name": "10을 이용한 뺄셈 2", "status": "next", "week": "2027-02-22"}, {"name": "50까지의 수 세기와 비교", "status": "next", "week": "2027-03-01"}, {"name": "몇 시 읽기, 길이 비교", "status": "next", "week": "2027-03-08"}, {"name": "복습과 실력 확인", "status": "next", "week": "2027-03-15"}]}}], "reviews": [], "routines": [{"id": "r_morning", "kid": "all", "name": "아침 등원 준비", "icon": "☀️", "mode": "by", "target": "07:45", "full": 8, "partial": 4, "days": "weekday", "steps": "🪥 양치,🧼 세수,👕 옷 입기,🎒 가방 챙기기,👟 신발 신기", "active": "true", "order": 1}, {"id": "r_bed", "kid": "all", "name": "잘 준비", "icon": "🌙", "mode": "within", "target": "20", "full": 6, "partial": 3, "days": "everyday", "steps": "🪥 양치,🛁 씻기,👚 잠옷 입기,🎒 내일 준비,📖 책 한 권", "active": "true", "order": 2}, {"id": "r_out", "kid": "all", "name": "외출 준비", "icon": "👟", "mode": "within", "target": "10", "full": 5, "partial": 2, "days": "free", "steps": "🚽 화장실,👕 옷 입기,🧦 양말·신발,🧢 모자·물병", "active": "true", "order": 3}], "shop": [{"id": "s_sticker", "name": "스티커", "icon": "⭐", "price": 30, "kind": "thing", "active": "true", "order": 1}, {"id": "s_jelly", "name": "젤리나 사탕", "icon": "🍬", "price": 50, "kind": "thing", "active": "true", "order": 2}, {"id": "s_icecream", "name": "아이스크림", "icon": "🍦", "price": 80, "kind": "thing", "active": "true", "order": 3}, {"id": "s_stationery", "name": "작은 문구", "icon": "✏️", "price": 150, "kind": "thing", "active": "true", "order": 4}, {"id": "s_book", "name": "책 한 권", "icon": "📚", "price": 300, "kind": "thing", "active": "true", "order": 5}, {"id": "s_toy", "name": "작은 장난감", "icon": "🧸", "price": 500, "kind": "thing", "active": "true", "order": 6}, {"id": "a_tv", "name": "TV·태블릿 15분", "icon": "📺", "price": 30, "kind": "activity", "active": "true", "order": 7}, {"id": "a_menu", "name": "저녁 메뉴 고르기", "icon": "🍝", "price": 60, "kind": "activity", "active": "true", "order": 8}, {"id": "a_late", "name": "15분 늦게 자기", "icon": "🌛", "price": 80, "kind": "activity", "active": "true", "order": 9}, {"id": "a_park", "name": "주말 공원 나들이", "icon": "🛝", "price": 150, "kind": "activity", "active": "true", "order": 10}, {"id": "a_friend", "name": "친구 초대해서 놀기", "icon": "👫", "price": 200, "kind": "activity", "active": "true", "order": 11}, {"id": "a_date", "name": "부모님과 둘이 데이트", "icon": "💞", "price": 250, "kind": "activity", "active": "true", "order": 12}], "settings": [{"id": "study_day_points", "value": "10", "note": "하루 공부를 다 하면 받는 코인"}, {"id": "study_week_bonus", "value": "20", "note": "한 주에 정한 날 수만큼 다 하면 보너스"}, {"id": "study_week_days", "value": "5", "note": "보너스를 받는 공부 날 수"}, {"id": "interest_rate", "value": "0.02", "note": "일요일마다 모은 코인에 붙는 이자"}, {"id": "interest_cap", "value": "10", "note": "한 번에 붙는 이자 최대 코인"}, {"id": "monthly_target", "value": "500", "note": "한 달 보통 목표"}, {"id": "monthly_max", "value": "1000", "note": "한 달 최대"}]}</script>
+<script id="demo-data" type="application/json">{"weeks": [{"start": "2026-12-28", "label": "12/28 ~ 1/1 (1주차, 진단 주간)", "files": "학습지 PDF는 Claude 채널에 있어요.", "days": [{"date": "2026-12-28", "kids": {"a": {"english": {"topic": "Past tense: -ed verbs", "items": 21}, "korean": {"topic": "겪은 일 쓰기와 문장 부호", "items": 14}, "math": {"topic": "세 자리 수", "items": 21}}, "b": {"hangul": {"topic": "우리 가족", "items": 9}, "math": {"topic": "5 모으기와 가르기", "items": 16}}}}, {"date": "2026-12-29", "kids": {"a": {"english": {"topic": "Past tense: irregular verbs", "items": 22}, "korean": {"topic": "소리와 글자가 다른 낱말", "items": 15}, "math": {"topic": "두 자리 수 덧셈 (받아올림)", "items": 20}}, "b": {"hangul": {"topic": "겨울", "items": 9}, "math": {"topic": "6 모으기와 가르기", "items": 17}}}}, {"date": "2026-12-30", "kids": {"a": {"english": {"topic": "Capital letters and end marks (. ? !)", "items": 24}, "korean": {"topic": "꾸며 주는 말", "items": 15}, "math": {"topic": "두 자리 수 뺄셈 (받아내림)", "items": 20}}, "b": {"hangul": {"topic": "동물 친구", "items": 9}, "math": {"topic": "7 모으기와 가르기", "items": 17}}}}, {"date": "2026-12-31", "kids": {"a": {"english": {"topic": "Adjectives: describing people and places", "items": 22}, "korean": {"topic": "인물의 마음 짐작하기", "items": 11}, "math": {"topic": "곱셈의 시작 (묶어 세기)", "items": 18}}, "b": {"hangul": {"topic": "맛있는 음식", "items": 9}, "math": {"topic": "5, 6, 7 섞어서 모으기·가르기", "items": 15}}}}, {"date": "2027-01-01", "kids": {"a": {"english": {"topic": "Time order words and a mini story", "items": 18}, "korean": {"topic": "일이 일어난 차례", "items": 12}, "math": {"topic": "시각 읽기와 종합", "items": 14}}, "b": {"hangul": {"topic": "새해", "items": 9}, "math": {"topic": "모으기·가르기 복습", "items": 18}}}}]}], "progress": [{"kid": "a", "subjects": {"english": [{"name": "Past tense, capitals, end marks (진단)", "status": "current", "week": "2026-12-28"}, {"name": "Nouns: plurals -s/-es, proper nouns", "status": "next", "week": "2027-01-04"}, {"name": "Present simple: he/she + s", "status": "next", "week": "2027-01-11"}, {"name": "Adjectives and comparatives -er/-est", "status": "next", "week": "2027-01-18"}, {"name": "Pronouns: he, she, it, they", "status": "next", "week": "2027-01-25"}, {"name": "Joining words: and, but, because", "status": "next", "week": "2027-02-01"}, {"name": "Question words: who, what, where, when, why", "status": "next", "week": "2027-02-08"}, {"name": "Prepositions of place and time", "status": "next", "week": "2027-02-15"}, {"name": "Contractions and apostrophes", "status": "next", "week": "2027-02-22"}, {"name": "Paragraph: realistic fiction 1", "status": "next", "week": "2027-03-01"}, {"name": "Paragraph: realistic fiction 2", "status": "next", "week": "2027-03-08"}, {"name": "Review and reading fluency", "status": "next", "week": "2027-03-15"}], "korean": [{"name": "진단: 겪은 일·맞춤법·꾸며 주는 말·마음·차례", "status": "current", "week": "2026-12-28"}, {"name": "받침 있는 글자 바르게 쓰기", "status": "next", "week": "2027-01-04"}, {"name": "낱말 뜻 짐작하기, 반대말·비슷한말", "status": "next", "week": "2027-01-11"}, {"name": "문장 부호와 띄어쓰기", "status": "next", "week": "2027-01-18"}, {"name": "소리와 글자가 다른 낱말 (연음·된소리)", "status": "next", "week": "2027-01-25"}, {"name": "흉내 내는 말과 꾸며 주는 말", "status": "next", "week": "2027-02-01"}, {"name": "인물의 마음과 말투", "status": "next", "week": "2027-02-08"}, {"name": "설명하는 글에서 중요한 내용 찾기", "status": "next", "week": "2027-02-15"}, {"name": "일이 일어난 차례대로 쓰기·일기", "status": "next", "week": "2027-02-22"}, {"name": "동시와 말의 재미", "status": "next", "week": "2027-03-01"}, {"name": "책 읽고 생각 쓰기", "status": "next", "week": "2027-03-08"}, {"name": "복습과 실력 확인", "status": "next", "week": "2027-03-15"}], "math": [{"name": "진단: 세 자리 수·덧셈·뺄셈·곱셈·시각", "status": "current", "week": "2026-12-28"}, {"name": "세 자리 수 다지기", "status": "next", "week": "2027-01-04"}, {"name": "받아올림 있는 덧셈", "status": "next", "week": "2027-01-11"}, {"name": "받아내림 있는 뺄셈", "status": "next", "week": "2027-01-18"}, {"name": "덧셈과 뺄셈의 관계, □ 구하기", "status": "next", "week": "2027-01-25"}, {"name": "길이 재기 (cm)", "status": "next", "week": "2027-02-01"}, {"name": "분류하기와 표", "status": "next", "week": "2027-02-08"}, {"name": "곱셈 (몇의 몇 배)", "status": "next", "week": "2027-02-15"}, {"name": "곱셈구구 2단·5단", "status": "next", "week": "2027-02-22"}, {"name": "곱셈구구 3단·4단", "status": "next", "week": "2027-03-01"}, {"name": "시각과 시간", "status": "next", "week": "2027-03-08"}, {"name": "곱셈구구 6~9단 시작", "status": "next", "week": "2027-03-15"}]}}, {"kid": "b", "subjects": {"hangul": [{"name": "받침 없는 낱말·짧은 문장 따라쓰기", "status": "current", "week": "2026-12-28"}, {"name": "받침 없는 문장 혼자 쓰기 늘리기", "status": "next", "week": "2027-01-04"}, {"name": "쉬운 받침 ㄴ·ㅇ 낱말", "status": "next", "week": "2027-01-11"}, {"name": "쉬운 받침 ㄹ·ㅁ 낱말", "status": "next", "week": "2027-01-18"}, {"name": "받침 ㄱ·ㅂ 낱말", "status": "next", "week": "2027-01-25"}, {"name": "받침 섞인 3~4어절 문장", "status": "next", "week": "2027-02-01"}, {"name": "문장 혼자 쓰기 (따라쓰기 줄이기)", "status": "next", "week": "2027-02-08"}, {"name": "그림 보고 한 문장 쓰기", "status": "next", "week": "2027-02-15"}, {"name": "한 줄 그림일기", "status": "next", "week": "2027-02-22"}, {"name": "한 줄 그림일기 2", "status": "next", "week": "2027-03-01"}, {"name": "받아쓰기 맛보기", "status": "next", "week": "2027-03-08"}, {"name": "복습과 실력 확인", "status": "next", "week": "2027-03-15"}], "math": [{"name": "5·6·7 모으기와 가르기", "status": "current", "week": "2026-12-28"}, {"name": "8·9 모으기와 가르기", "status": "next", "week": "2027-01-04"}, {"name": "10 모으기·가르기, 10의 짝꿍", "status": "next", "week": "2027-01-11"}, {"name": "10이 되는 덧셈, 10에서 빼기", "status": "next", "week": "2027-01-18"}, {"name": "세 수의 덧셈", "status": "next", "week": "2027-01-25"}, {"name": "10을 만들어 더하기 (9+4)", "status": "next", "week": "2027-02-01"}, {"name": "10을 만들어 더하기 2", "status": "next", "week": "2027-02-08"}, {"name": "10을 이용한 뺄셈 (13-5)", "status": "next", "week": "2027-02-15"}, {"name": "10을 이용한 뺄셈 2", "status": "next", "week": "2027-02-22"}, {"name": "50까지의 수 세기와 비교", "status": "next", "week": "2027-03-01"}, {"name": "몇 시 읽기, 길이 비교", "status": "next", "week": "2027-03-08"}, {"name": "복습과 실력 확인", "status": "next", "week": "2027-03-15"}]}}], "reviews": [], "routines": [{"id": "r_morning", "kid": "all", "name": "아침 등원 준비", "icon": "☀️", "mode": "by", "target": "07:45", "full": 8, "partial": 4, "days": "weekday", "steps": "🪥 양치,🧼 세수,👕 옷 입기,🎒 가방 챙기기,🍚 밥 먹기", "active": "true", "order": 1}, {"id": "r_bed", "kid": "all", "name": "잘 준비", "icon": "🌙", "mode": "within", "target": "20", "full": 6, "partial": 3, "days": "everyday", "steps": "🪥 양치,🛁 씻기,👚 잠옷 입기,🎒 내일 준비,📚 책 준비!", "active": "true", "order": 2}, {"id": "r_out", "kid": "all", "name": "외출 준비", "icon": "👟", "mode": "within", "target": "10", "full": 5, "partial": 2, "days": "free", "steps": "🚽 화장실,👕 옷 입기,🧦 양말·신발,🧢 모자·물병", "active": "true", "order": 3}], "shop": [{"id": "s_sticker", "name": "스티커", "icon": "⭐", "price": 30, "kind": "thing", "active": "true", "order": 1}, {"id": "s_jelly", "name": "젤리나 사탕", "icon": "🍬", "price": 50, "kind": "thing", "active": "true", "order": 2}, {"id": "s_icecream", "name": "아이스크림", "icon": "🍦", "price": 80, "kind": "thing", "active": "true", "order": 3}, {"id": "s_stationery", "name": "작은 문구", "icon": "✏️", "price": 150, "kind": "thing", "active": "true", "order": 4}, {"id": "s_book", "name": "책 한 권", "icon": "📚", "price": 300, "kind": "thing", "active": "true", "order": 5}, {"id": "s_toy", "name": "작은 장난감", "icon": "🧸", "price": 500, "kind": "thing", "active": "true", "order": 6}, {"id": "a_tv", "name": "TV·태블릿 15분", "icon": "📺", "price": 30, "kind": "activity", "active": "true", "order": 7}, {"id": "a_menu", "name": "저녁 메뉴 고르기", "icon": "🍝", "price": 60, "kind": "activity", "active": "true", "order": 8}, {"id": "a_late", "name": "15분 늦게 자기", "icon": "🌛", "price": 80, "kind": "activity", "active": "true", "order": 9}, {"id": "a_park", "name": "주말 공원 나들이", "icon": "🛝", "price": 150, "kind": "activity", "active": "true", "order": 10}, {"id": "a_friend", "name": "친구 초대해서 놀기", "icon": "👫", "price": 200, "kind": "activity", "active": "true", "order": 11}, {"id": "a_date", "name": "부모님과 둘이 데이트", "icon": "💞", "price": 250, "kind": "activity", "active": "true", "order": 12}], "settings": [{"id": "team_bonus", "value": "2", "note": "함께 미션을 모두 시간 안에 하면 한 명씩 보너스"}, {"id": "study_day_points", "value": "10", "note": "하루 공부를 다 하면 받는 코인"}, {"id": "study_week_bonus", "value": "20", "note": "한 주에 정한 날 수만큼 다 하면 보너스"}, {"id": "study_week_days", "value": "5", "note": "보너스를 받는 공부 날 수"}, {"id": "interest_rate", "value": "0.02", "note": "일요일마다 모은 코인에 붙는 이자"}, {"id": "interest_cap", "value": "10", "note": "한 번에 붙는 이자 최대 코인"}, {"id": "monthly_target", "value": "500", "note": "한 달 보통 목표"}, {"id": "monthly_max", "value": "1000", "note": "한 달 최대"}]}</script>
 <script>
 {
 // ================= 기본 설정 =================
@@ -249,7 +270,7 @@ const TABS = ["kids", "weeks", "logs", "progress", "reviews", "routines", "routi
 const ANIMALS = [["bunny", "토끼"], ["cat", "고양이"], ["bear", "곰"], ["puppy", "강아지"], ["panda", "판다"]];
 const COLORS = ["#7FB2FF", "#FF9A8B", "#8ED1A6", "#C3A6F2", "#FFC97A", "#7FD3D8"];
 const HATS = [["none", "없음", 0], ["ribbon", "리본", 0], ["flower", "꽃", 10], ["cap", "모자", 25], ["crown", "왕관", 45], ["star", "별", 70]];
-const DEF_SETTINGS = {study_day_points: 10, study_week_bonus: 20, study_week_days: 5, interest_rate: 0.02, interest_cap: 10};
+const DEF_SETTINGS = {team_bonus: 2, study_day_points: 10, study_week_bonus: 20, study_week_days: 5, interest_rate: 0.02, interest_cap: 10};
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const pad = n => String(n).padStart(2, "0");
@@ -334,7 +355,7 @@ const Store = {
   normRoutine(r) {
     return {id: r.id, kid: r.kid || "all", name: r.name || "", icon: r.icon || "", mode: ["by", "within"].includes(r.mode) ? r.mode : "within",
       target: String(r.target || ""), full: num(r.full), partial: num(r.partial), days: r.days || "everyday",
-      steps: String(r.steps || "").split(",").map(s => s.trim()).filter(Boolean), active: r.active === "" || r.active == null ? true : truthy(r.active), order: num(r.order, 99)};
+      steps: String(r.steps || "").split(",").map(s => s.trim()).filter(Boolean), kid_steps: r.kid_steps && typeof r.kid_steps === "object" ? r.kid_steps : {}, active: r.active === "" || r.active == null ? true : truthy(r.active), order: num(r.order, 99)};
   },
   normShop(r) { return {id: r.id, name: r.name || "", icon: r.icon || "", price: num(r.price), kind: r.kind === "activity" ? "activity" : "thing", active: r.active === "" || r.active == null ? true : truthy(r.active), order: num(r.order, 99)}; },
   applyOutbox(d) {
@@ -491,6 +512,17 @@ const Routines = {
     if (r.mode === "by") { const [h, m] = r.target.split(":").map(Number); const d = new Date(start); d.setHours(h || 0, m || 0, 0, 0); return d; }
     return new Date(start.getTime() + num(r.target, 15) * 60000);
   },
+  stepsFor(r, kid) { const v = String(r.kid_steps?.[kid] || "").split(",").map(s => s.trim()).filter(Boolean); return v.length ? v : r.steps; },
+  goalIcon(r) { return {r_morning: "🚌", r_bed: "🛏️", r_out: "🚗"}[r.id] || "🏁"; },
+  complete(kid, r) {
+    const date = todayIso(), id = this.logId(kid, date, r.id), L = Store.data.rlogs[id];
+    if (!L || L.result) return null;
+    const now = new Date(), late = now > new Date(L.deadline);
+    const result = late ? "partial" : "full", pts = late ? r.partial : r.full;
+    Store.save("routine_logs", Object.assign({}, L, {finished: now.toISOString(), result, points: pts, at: now.toISOString()}));
+    Points.add({id: "routine_" + id, kid, kind: "routine", jar: "spend", amount: pts, reason: r.name + (late ? " (조금 늦었지만 끝까지)" : " (시간 안에)")});
+    return {late, pts};
+  },
   card(kid, r, date) {
     const L = this.log(kid, date, r.id);
     const st = !L ? "" : L.result === "full" ? "full" : L.result === "partial" ? "partial" : L.started ? "going" : "";
@@ -507,21 +539,17 @@ const Routines = {
     this.open = {kid, rid: r.id, checked: ls.get("hb-steps-" + id, [])};
   },
   finish(kid, r) {
-    const date = todayIso(), id = this.logId(kid, date, r.id), L = Store.data.rlogs[id];
-    if (!L) return;
-    const now = new Date(), late = now > new Date(L.deadline);
-    const result = late ? "partial" : "full", pts = late ? r.partial : r.full;
-    Store.save("routine_logs", Object.assign({}, L, {finished: now.toISOString(), result, points: pts, at: now.toISOString()}));
-    Points.add({id: "routine_" + id, kid, kind: "routine", jar: "spend", amount: pts, reason: r.name + (late ? " (조금 늦었지만 끝까지)" : " (시간 안에)")});
+    const res = this.complete(kid, r);
+    if (!res) return;
     this.open = {kid, rid: r.id, done: true, fresh: true};
-    if (!late) burst(40);
+    if (!res.late) burst(40);
   },
   cancel(kid, r) {
     const id = this.logId(kid, todayIso(), r.id), L = Store.data.rlogs[id];
     if (L && !L.result) Store.save("routine_logs", Object.assign({}, L, {started: "", deadline: "", at: new Date().toISOString()}));
     this.close();
   },
-  close() { this.open = null; if (this.timer) { clearInterval(this.timer); this.timer = null; } $("ov").hidden = true; $("ov").innerHTML = ""; },
+  close() { this.open = null; Mission.open = null; if (this.timer) { clearInterval(this.timer); this.timer = null; } $("ov").hidden = true; $("ov").innerHTML = ""; },
   pie(frac, over) {
     const f = Math.max(0, Math.min(1, frac)), a = f * 2 * Math.PI, x = 100 + 90 * Math.sin(a), y = 100 - 90 * Math.cos(a);
     const path = f >= 0.999 ? `<circle cx="100" cy="100" r="90" fill="#FF9A8B"/>` : f <= 0.001 ? "" : `<path d="M100 100 L100 10 A90 90 0 ${f > 0.5 ? 1 : 0} 1 ${x.toFixed(1)} ${y.toFixed(1)} Z" fill="#FF9A8B"/>`;
@@ -544,7 +572,7 @@ const Routines = {
     const start = new Date(L.started), dl = new Date(L.deadline), now = new Date();
     const total = Math.max(60000, dl - start), left = dl - now, over = left <= 0;
     const mins = Math.ceil(Math.max(0, left) / 60000);
-    const steps = r.steps.map((s, i) => `<button class="step ${o.checked.includes(i) ? "ok" : ""}" data-ov="step" data-i="${i}"><span class="bx">${o.checked.includes(i) ? "✓" : ""}</span>${esc(s)}</button>`).join("");
+    const steps = this.stepsFor(r, o.kid).map((s, i) => `<button class="step ${o.checked.includes(i) ? "ok" : ""}" data-ov="step" data-i="${i}"><span class="bx">${o.checked.includes(i) ? "✓" : ""}</span>${esc(s)}</button>`).join("");
     ov.innerHTML = `<div class="in"><h2>${esc(r.icon)} ${esc(r.name)}</h2>
 <div class="clockbox">${this.pie(left / total, over)}<div class="left">${over ? "시간이 지났어" : mins + "분 남았어"}</div>
 <div class="msg">${over ? "괜찮아, 끝까지 하면 +" + r.partial + " 코인이야" : esc(this.targetLabel(r)) + " 하면 +" + r.full + " 코인 · 지금 " + hm(now)}</div></div>
@@ -560,6 +588,103 @@ const Routines = {
     if (act === "cancel") { this.cancel(o.kid, r); render(); return; }
     if (act === "step") { const i = Number(b.dataset.i); o.checked = o.checked.includes(i) ? o.checked.filter(x => x !== i) : o.checked.concat(i); ls.set("hb-steps-" + this.logId(o.kid, todayIso(), r.id), o.checked); this.renderOverlay(); return; }
     if (act === "finish") { if (this.timer) { clearInterval(this.timer); this.timer = null; } this.finish(o.kid, r); this.renderOverlay(); render(); }
+  }
+};
+
+// ================= 모듈: 함께 미션 (공통 루틴을 한 화면에서) =================
+const Mission = {
+  open: null,   // {rid, pick:Set} 시작 전 / {rid} 진행 중
+  routines(date) { return Store.data.routines.filter(r => r.kid === "all" && Object.keys(KIDS).some(k => Routines.list(k, date).includes(r))); },
+  kidsFor(r, date) { return Object.keys(KIDS).filter(k => Routines.list(k, date).includes(r)); },
+  inRun(r, date) { return this.kidsFor(r, date).filter(k => { const L = Routines.log(k, date, r.id); return L && (L.started || L.result); }); },
+  homeSection() {
+    const date = todayIso(), rs = this.routines(date);
+    if (!rs.length) return "";
+    const cards = rs.map(r => {
+      const kids = this.kidsFor(r, date);
+      const marks = kids.map(k => { const L = Routines.log(k, date, r.id); const st = L?.result ? "✓" : L?.started ? "…" : ""; return `<span class="mk">${avatar(k, 40)}<b>${st}</b></span>`; }).join("");
+      return `<button class="rc mc" data-act="mission" data-id="${esc(r.id)}"><span class="ic">${esc(r.icon)}</span><h3>${esc(r.name)}</h3><span class="tg">${esc(Routines.targetLabel(r))}</span><span class="who">${marks}</span></button>`;
+    }).join("");
+    return `<section class="mod"><h2><i></i>함께 미션</h2><div class="rgrid">${cards}</div></section>`;
+  },
+  openFor(rid) {
+    const r = Store.data.routines.find(x => x.id === rid); if (!r) return;
+    const date = todayIso(), kids = this.kidsFor(r, date);
+    const going = kids.filter(k => { const L = Routines.log(k, date, r.id); return L && L.started && !L.result; });
+    const allDone = kids.every(k => Routines.log(k, date, r.id)?.result);
+    this.open = going.length || allDone ? {rid} : {rid, pick: new Set(kids.filter(k => !Routines.log(k, date, r.id)?.result))};
+    Routines.open = {mission: true};
+    this.render();
+  },
+  start() {
+    const o = this.open, r = Store.data.routines.find(x => x.id === o.rid), date = todayIso(), now = new Date();
+    const dl = Routines.deadlineFor(r, now).toISOString();
+    [...o.pick].forEach(k => {
+      const id = Routines.logId(k, date, r.id), old = Store.data.rlogs[id];
+      if (old && (old.result || old.started)) return;
+      Store.save("routine_logs", {id, kid: k, date, routine: r.id, started: now.toISOString(), deadline: dl, finished: "", result: "", points: 0, at: now.toISOString()});
+    });
+    this.open = {rid: r.id};
+  },
+  teamCheck(r, date) {
+    const run = this.inRun(r, date), bonus = num(Store.data.settings.team_bonus, 2);
+    if (run.length < 2 || bonus <= 0) return false;
+    const logs = run.map(k => Routines.log(k, date, r.id));
+    if (!logs.every(L => L.result === "full")) return false;
+    run.forEach(k => { const id = "team_" + k + "_" + date + "_" + r.id; if (!Store.data.ledger[id]) Points.add({id, kid: k, kind: "team", jar: "spend", amount: bonus, reason: r.name + " 같이 해냈어요 (팀 보너스)"}); });
+    return true;
+  },
+  render() {
+    const o = this.open, ov = $("ov");
+    const r = o && Store.data.routines.find(x => x.id === o.rid);
+    if (!r) return Routines.close();
+    const date = todayIso();
+    ov.hidden = false; ov.style.setProperty("--k", "#8ED1A6");
+    if (o.pick) {
+      const chips = this.kidsFor(r, date).map(k => { const L = Routines.log(k, date, r.id), done = !!L?.result;
+        return `<button class="who-pick ${o.pick.has(k) || done ? "sel" : ""}" data-ov="pick" data-kid="${esc(k)}" ${done ? "disabled" : ""}>${avatar(k, 90)}<span>${esc(KIDS[k].name)}</span><small>${done ? "벌써 했어요" : o.pick.has(k) ? "같이 해요" : "오늘은 쉬어요"}</small></button>`; }).join("");
+      ov.innerHTML = `<div class="in one"><h2>${esc(r.icon)} ${esc(r.name)} 미션</h2>
+<p class="msg" style="text-align:center;font-size:20px">${esc(Routines.targetLabel(r))} ${esc(this.goalIcon(r))} 에 도착하기!<br>시간 안에 +${r.full} 코인 · 늦어도 끝까지 하면 +${r.partial} 코인${this.kidsFor(r, date).length > 1 ? `<br>모두 시간 안에 하면 한 명씩 +${num(Store.data.settings.team_bonus, 2)} 더` : ""}</p>
+<div class="picks">${chips}</div>
+<div class="row" style="justify-content:center"><button class="done-btn" data-ov="mstart" style="max-width:360px" ${[...o.pick].length ? "" : "disabled"}>시작!</button></div>
+<div class="row" style="justify-content:center;margin-top:10px"><button class="quiet" data-ov="close">닫기</button></div></div>`;
+      return;
+    }
+    const run = this.inRun(r, date), logs = run.map(k => Routines.log(k, date, r.id));
+    const going = logs.filter(L => L.started && !L.result);
+    const ref = going[0] || logs[0], start = new Date(ref.started || ref.finished), dl = new Date(ref.deadline), now = new Date();
+    const total = Math.max(60000, dl - start), left = dl - now, over = left <= 0, mins = Math.ceil(Math.max(0, left) / 60000);
+    const allDone = logs.every(L => L.result), team = allDone && run.length > 1 && logs.every(L => L.result === "full");
+    const lanes = run.map(k => {
+      const L = Routines.log(k, date, r.id), steps = Routines.stepsFor(r, k), lid = Routines.logId(k, date, r.id);
+      const checked = ls.get("hb-steps-" + lid, []), done = !!L.result;
+      const frac = done ? 1 : steps.length ? checked.length / (steps.length + 1) : 0;
+      const chips = done ? `<div class="res ${L.result}">${L.result === "full" ? "시간 안에 해냈어! " : "끝까지 했어! "}+${L.points}</div>`
+        : `<div class="steps2">${steps.map((s, i) => `<button class="step ${checked.includes(i) ? "ok" : ""}" data-ov="mstep" data-kid="${esc(k)}" data-i="${i}"><span class="bx">${checked.includes(i) ? "✓" : ""}</span>${esc(s)}</button>`).join("")}</div>
+<button class="done-btn" data-ov="mdone" data-kid="${esc(k)}">${esc(KIDS[k].name)} 다 했어!</button>`;
+      return `<div class="lane" style="--k:${KIDS[k].color}"><div class="track"><span class="runner ${o.hop === k ? "hop" : ""}" style="left:calc(${(frac * 100).toFixed(1)}% * .82)">${avatar(k, 64)}</span><span class="goalic">${esc(this.goalIcon(r))}</span></div>
+<div class="lname">${esc(KIDS[k].name)}</div>${chips}</div>`;
+    }).join("");
+    o.hop = null;
+    const head = allDone
+      ? `<div class="team ${team ? "yay" : ""}">${team ? `같이 해냈어! 한 명씩 +${num(Store.data.settings.team_bonus, 2)} 더` : "모두 끝까지 했어! 다음엔 같이 시간 안에 해 보자"}</div>`
+      : `<div class="clockbox small">${Routines.pie(left / total, over)}<div><div class="left">${over ? "시간이 지났어" : mins + "분 남았어"}</div>
+<div class="msg">${over ? "괜찮아, 끝까지 하면 +" + r.partial + " 코인이야" : esc(Routines.targetLabel(r)) + " " + esc(this.goalIcon(r)) + " · 지금 " + hm(now)}</div></div></div>`;
+    ov.innerHTML = `<div class="in one"><h2>${esc(r.icon)} ${esc(r.name)} 미션</h2>${head}<div class="lanes">${lanes}</div>
+<div class="row" style="justify-content:center;margin-top:12px">${allDone ? `<button class="done-btn" data-ov="close" style="max-width:360px">좋아요</button>` : `<button class="quiet" data-ov="mcancel">그만하기</button><button class="quiet" data-ov="close">잠깐 닫기</button>`}</div></div>`;
+    if (!allDone && !Routines.timer) Routines.timer = setInterval(() => { if (this.open && !this.open.pick) this.render(); }, 15000);
+    if (allDone && Routines.timer) { clearInterval(Routines.timer); Routines.timer = null; }
+  },
+  goalIcon(r) { return Routines.goalIcon(r); },
+  onClick(b) {
+    const o = this.open, act = b.dataset.ov; if (!o) return;
+    const r = Store.data.routines.find(x => x.id === o.rid), date = todayIso(), k = b.dataset.kid;
+    if (act === "close") { Routines.close(); render(); return; }
+    if (act === "pick") { o.pick.has(k) ? o.pick.delete(k) : o.pick.add(k); this.render(); return; }
+    if (act === "mstart") { if (o.pick.size) { this.start(); this.render(); render(); } return; }
+    if (act === "mstep") { const lid = Routines.logId(k, date, r.id), i = Number(b.dataset.i); let c = ls.get("hb-steps-" + lid, []); c = c.includes(i) ? c.filter(x => x !== i) : c.concat(i); ls.set("hb-steps-" + lid, c); if (c.includes(i)) o.hop = k; this.render(); return; }
+    if (act === "mdone") { const res = Routines.complete(k, r); if (res && !res.late) burst(25); if (this.teamCheck(r, date)) burst(60); this.render(); render(); return; }
+    if (act === "mcancel") { this.inRun(r, date).forEach(x => { const L = Routines.log(x, date, r.id); if (L && !L.result) Store.save("routine_logs", Object.assign({}, L, {started: "", deadline: "", at: new Date().toISOString()})); }); Routines.close(); render(); }
   }
 };
 
@@ -742,7 +867,10 @@ ${mine.length ? `<div class="panel mine"><b class="jua" style="font-size:20px">�
   onClick(b, kid) {
     if (b.dataset.tab) { this.tab[kid] = b.dataset.tab; return true; }
     const act = b.dataset.act;
-    if (act === "routine") { const r = Store.data.routines.find(x => x.id === b.dataset.id); if (r) { Routines.start(kid, r); Routines.renderOverlay(); } return true; }
+    if (act === "routine") { const r = Store.data.routines.find(x => x.id === b.dataset.id); if (!r) return true;
+      const L = Routines.log(kid, todayIso(), r.id);
+      if (r.kid === "all" && Mission.inRun(r, todayIso()).length > 1 && !(L && L.result)) { Mission.openFor(r.id); return true; }
+      Routines.start(kid, r); Routines.renderOverlay(); return true; }
     if (act === "pref") {
       const cur = Store.data.prefs[kid] || {};
       const K = KIDS[kid];
@@ -811,13 +939,13 @@ const Parent = {
     const modeOpt = v => [["by", "시각까지"], ["within", "분 안에"]].map(([k, l]) => `<option value="${k}" ${v === k ? "selected" : ""}>${l}</option>`).join("");
     const rrows = Store.data.routines.map(r => `<tr data-tab="routines" data-id="${esc(r.id)}"><td><input class="ic" data-f="icon" value="${esc(r.icon)}" aria-label="그림"></td><td><input data-f="name" value="${esc(r.name)}" aria-label="이름"></td><td><select data-f="kid">${kidOpt(r.kid)}</select></td>
 <td><select data-f="mode">${modeOpt(r.mode)}</select></td><td><input class="n" data-f="target" value="${esc(r.target)}" aria-label="목표" placeholder="${r.mode === "by" ? "07:45" : "20"}"></td><td><input class="n" data-f="full" inputmode="numeric" value="${r.full}" aria-label="시간 안에 코인"></td><td><input class="n" data-f="partial" inputmode="numeric" value="${r.partial}" aria-label="늦어도 코인"></td>
-<td><select data-f="days">${dayOpt(r.days)}</select></td><td><input data-f="steps" value="${esc(r.steps.join(","))}" aria-label="할 일" style="min-width:220px"></td><td><input type="checkbox" data-f="active" ${r.active ? "checked" : ""} aria-label="사용"></td></tr>`).join("");
+<td><select data-f="days">${dayOpt(r.days)}</select></td><td><input data-f="steps" value="${esc(r.steps.join(","))}" aria-label="할 일" style="min-width:220px"></td>${Object.keys(KIDS).map(k => `<td><input data-f="kid_steps" data-kid="${esc(k)}" value="${esc(r.kid_steps?.[k] || "")}" placeholder="비우면 공통" aria-label="${esc(KIDS[k].name)} 할 일" style="min-width:160px"></td>`).join("")}<td><input type="checkbox" data-f="active" ${r.active ? "checked" : ""} aria-label="사용"></td></tr>`).join("");
     const srows = Store.data.shop.map(x => `<tr data-tab="shop" data-id="${esc(x.id)}"><td><input class="ic" data-f="icon" value="${esc(x.icon)}" aria-label="그림"></td><td><input data-f="name" value="${esc(x.name)}" aria-label="이름"></td><td><input class="n" data-f="price" inputmode="numeric" value="${x.price}" aria-label="가격"></td>
 <td><select data-f="kind"><option value="thing" ${x.kind === "thing" ? "selected" : ""}>물건</option><option value="activity" ${x.kind === "activity" ? "selected" : ""}>하고 싶은 것</option></select></td><td><input type="checkbox" data-f="active" ${x.active ? "checked" : ""} aria-label="사용"></td></tr>`).join("");
     const S = Store.data.settings;
-    const set = [["study_day_points", "하루 공부를 다 하면 코인"], ["study_week_bonus", "한 주 꾸준히 하면 보너스 코인"], ["study_week_days", "보너스를 받는 공부 날 수"], ["interest_rate", "모은 코인 일요일 이자 (0.02 = 2%)"], ["interest_cap", "이자 최대 코인"]];
+    const set = [["team_bonus", "함께 미션을 모두 시간 안에 하면 한 명씩 보너스 코인"], ["study_day_points", "하루 공부를 다 하면 코인"], ["study_week_bonus", "한 주 꾸준히 하면 보너스 코인"], ["study_week_days", "보너스를 받는 공부 날 수"], ["interest_rate", "모은 코인 일요일 이자 (0.02 = 2%)"], ["interest_cap", "이자 최대 코인"]];
     return `<p style="color:var(--mute)">칸을 고치면 바로 저장돼요. 코인은 1코인 = 1루피예요. 시간 안에 하면 '시간 안에' 코인, 늦었지만 끝까지 하면 '늦어도' 코인을 받아요.</p>
-<section class="pp"><h2>루틴</h2><div class="scroll"><table class="ed"><thead><tr><th>그림</th><th>이름</th><th>누구</th><th>방식</th><th>목표</th><th>시간 안에</th><th>늦어도</th><th>요일</th><th>할 일 (쉼표로)</th><th>사용</th></tr></thead><tbody>${rrows}</tbody></table></div><button class="btn ghost" data-pact="addroutine" style="margin-top:8px">루틴 더하기</button></section>
+<section class="pp"><h2>루틴</h2><div class="scroll"><table class="ed"><thead><tr><th>그림</th><th>이름</th><th>누구</th><th>방식</th><th>목표</th><th>시간 안에</th><th>늦어도</th><th>요일</th><th>할 일 (쉼표로)</th>${Object.keys(KIDS).map(k => `<th>${esc(KIDS[k].name)}만 다르게</th>`).join("")}<th>사용</th></tr></thead><tbody>${rrows}</tbody></table></div><button class="btn ghost" data-pact="addroutine" style="margin-top:8px">루틴 더하기</button></section>
 <section class="pp"><h2>가게</h2><div class="scroll"><table class="ed"><thead><tr><th>그림</th><th>이름</th><th>코인</th><th>종류</th><th>사용</th></tr></thead><tbody>${srows}</tbody></table></div><button class="btn ghost" data-pact="additem" style="margin-top:8px">물건·활동 더하기</button></section>
 <section class="pp"><h2>코인 규칙</h2><div class="scroll"><table class="ed"><tbody>${set.map(([k, l]) => `<tr data-tab="settings" data-id="${k}"><td>${l}</td><td><input class="n" data-f="value" value="${esc(S[k])}" aria-label="${esc(l)}"></td></tr>`).join("")}</tbody></table></div></section>`;
   },
@@ -843,7 +971,8 @@ const Parent = {
     let v = t.type === "checkbox" ? String(t.checked) : t.value.trim();
     if (["full", "partial", "price"].includes(f)) v = String(Math.max(0, parseInt(v, 10) || 0));
     if (f === "target") { const r = Store.data.routines.find(x => x.id === id); if (r && r.mode === "by" && !/^\d{1,2}:\d{2}$/.test(v)) return false; }
-    const row = {id, [f]: v};
+    let row = {id, [f]: v};
+    if (f === "kid_steps") { const r = Store.data.routines.find(x => x.id === id); const ks = Object.assign({}, r?.kid_steps || {}); if (v) ks[t.dataset.kid] = v; else delete ks[t.dataset.kid]; row = {id, kid_steps: ks}; }
     if (tab === "settings") row.note = "";
     Store.save(tab, row);
     return false;
@@ -878,7 +1007,7 @@ let parentOk = false;
 function homeView() {
   const tile = kid => { const K = KIDS[kid]; const sc = Learn.todayCount(kid); const rs = Routines.list(kid, todayIso()); const left = rs.filter(r => { const L = Routines.log(kid, todayIso(), r.id); return !(L && (L.result === "full" || L.result === "partial")); }).length + (sc ? sc.total - sc.done : 0);
     return `<a href="#k-${esc(kid)}" style="--k:${K.color}">${avatar(kid, 120)}${esc(K.name)}<small>쓸 코인 ${Points.bal(kid).spend}</small><span class="mini">${left ? "오늘 할 일 " + left + "개" : "오늘 다 했어요"}</span></a>`; };
-  return `<h1 class="home-h">우리집 보드</h1><div class="mods"><section class="mod"><h2><i></i>누구예요?</h2><div class="pick">${Object.keys(KIDS).map(tile).join("")}</div></section></div>`;
+  return `<h1 class="home-h">우리집 보드</h1><div class="mods">${Mission.homeSection()}<section class="mod"><h2><i></i>누구예요?</h2><div class="pick">${Object.keys(KIDS).map(tile).join("")}</div></section></div>`;
 }
 function render() {
   setKids(Store.data.kids);
@@ -890,7 +1019,7 @@ function render() {
   const v = $("view"), a = document.activeElement;
   if (r === "parent" && a && a.matches && a.matches("input,select") && v.contains(a)) return;
   v.innerHTML = rk ? Kid.view(rk) : r === "parent" ? Parent.view() : homeView();
-  if (Routines.open) Routines.renderOverlay();
+  if (Mission.open) Mission.render(); else if (Routines.open) Routines.renderOverlay();
 }
 
 $("view").addEventListener("click", e => {
@@ -899,6 +1028,7 @@ $("view").addEventListener("click", e => {
   if (b.id === "cfg-save") { saveSettings(); return; }
   if (b.id === "cfg-clear") { Store.cfg = null; ls.set("hb-config", null); Store.load().then(render); return; }
   if (route() === "parent") { if (Parent.onClick(b)) render(); return; }
+  if (b.dataset.act === "mission") { Mission.openFor(b.dataset.id); return; }
   const kid = routeKid();
   if (!kid) return;
   const act = b.dataset.act, s = b.dataset.sub;
@@ -908,7 +1038,7 @@ $("view").addEventListener("click", e => {
   }
 });
 $("view").addEventListener("change", e => { const t = e.target; if (Learn.onChange(t) || Parent.onChange(t)) render(); });
-$("ov").addEventListener("click", e => { const b = e.target.closest("button"); if (b) Routines.onOverlayClick(b); });
+$("ov").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (Mission.open) Mission.onClick(b); else Routines.onOverlayClick(b); });
 
 // 부모 화면: 1.2초 길게 누르기
 {
