@@ -257,6 +257,8 @@ td input.memo{width:100%;min-width:140px}
 .pick .pparts{display:flex;gap:6px;flex-wrap:wrap;max-width:170px}
 .pick .pparts span{opacity:.5;background:rgba(255,255,255,.18);border-radius:10px;padding:2px 6px}
 .pick .pparts span.y{opacity:1;background:rgba(255,255,255,.35)}
+.sc.soon{opacity:.6;border-style:dashed}
+.stk.none{opacity:.35;border-style:dashed}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -762,7 +764,7 @@ const Learn = {
     const chips = w.days.map(d => `<button class="day ${d.date === day ? "on" : ""}" data-day="${esc(d.date)}" aria-pressed="${d.date === day}">${esc(this.dlabel(d.date))}<span class="dots">${K.subs.filter(s => d.kids?.[kid]?.[s]).map(s => `<i class="${this.getLog(kid, d.date, s).done ? "f" : ""}"></i>`).join("")}</span></button>`).join("");
     const cards = K.subs.map(s => {
       const plan = dayObj.kids?.[kid]?.[s];
-      if (!plan) return "";
+      if (!plan) return `<div class="sc soon"><div class="sub"><i style="background:${SCOL[s]}"></i>${SUBJ[s]}</div><div class="topic">곧 시작해요</div><p style="color:var(--mute);margin:0">아직 이 과목 학습지는 없어요. 코인과 진행률에는 들어가지 않아요.</p></div>`;
       const L = this.getLog(kid, dayObj.date, s);
       const feel = FEEL.map(([k, lab]) => `<button class="opt ${L.feel === k ? "sel" : ""}" data-act="feel" data-v="${k}" data-sub="${s}" aria-pressed="${L.feel === k}">${face(k)}${lab}</button>`).join("");
       const fun = [1, 2, 3].map(n => `<button class="opt ${L.fun === n ? "sel" : ""}" data-act="fun" data-v="${n}" data-sub="${s}" aria-pressed="${L.fun === n}">${HEART(n)}${["조금", "재밌어", "최고야"][n - 1]}</button>`).join("");
@@ -772,7 +774,7 @@ const Learn = {
 <div class="ask"><div class="q">어땠어?</div><div class="opts">${feel}</div><div class="q">재미있었어?</div><div class="opts">${fun}</div></div></div>`;
     }).join("");
     const grid = `<div class="grid" style="grid-template-columns:70px repeat(${w.days.length},minmax(0,1fr))"><span></span>${w.days.map(d => `<span class="h">${esc(DOW[parse(d.date).getDay()])}</span>`).join("")}
-${K.subs.map(s => `<span class="h" style="align-self:center">${SUBJ[s]}</span>${w.days.map(d => { const L = this.getLog(kid, d.date, s); const has = d.kids?.[kid]?.[s]; return `<span class="stk ${L.done ? "f" : ""} ${this.justDone === this.logId(kid, d.date, s) ? "new" : ""}" aria-label="${has ? (L.done ? "완료" : "아직") : "없음"}">${L.done ? STAR() : ""}</span>`; }).join("")}`).join("")}</div>`;
+${K.subs.map(s => `<span class="h" style="align-self:center">${SUBJ[s]}</span>${w.days.map(d => { const L = this.getLog(kid, d.date, s); const has = d.kids?.[kid]?.[s]; return `<span class="stk ${L.done ? "f" : ""} ${has ? "" : "none"} ${this.justDone === this.logId(kid, d.date, s) ? "new" : ""}" aria-label="${has ? (L.done ? "완료" : "아직") : "없음"}">${L.done ? STAR() : ""}</span>`; }).join("")}`).join("")}</div>`;
     this.justDone = null;
     const S = Store.data.settings;
     return `<div class="note" style="border-style:solid">오늘 과목을 모두 끝내면 +${num(S.study_day_points, 10)} 코인, 한 주에 ${num(S.study_week_days, 5)}일 다 하면 +${num(S.study_week_bonus, 20)} 코인을 더 받아요.</div>
