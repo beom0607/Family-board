@@ -240,6 +240,23 @@ td input.memo{width:100%;min-width:140px}
 .team{font-family:Jua;font-size:26px;text-align:center;padding:14px;border-radius:22px;background:var(--card)}
 .team.yay{background:#FFF1C9}
 @media (prefers-reduced-motion:reduce){.lane .runner{transition:none}}
+/* 함께 사기 */
+.dlg .box.sb{max-width:560px}
+.split{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:8px 0 12px}
+.split .who{border:3px solid var(--k);border-radius:22px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.split .who b{font-family:Jua;font-size:20px}
+.split .amt{font-family:Jua;font-size:34px}
+.split .who small{color:var(--mute)}
+.split .arrows{display:flex;flex-direction:column;gap:6px}
+.okbtn{border:3px dashed var(--line);border-radius:18px;background:var(--card);padding:10px 16px;font-size:17px;margin-bottom:12px}
+.okbtn.on{border-style:solid;border-color:#8ED1A6;background:#E9F8EE}
+@media(max-width:520px){.split{grid-template-columns:1fr}.split .arrows{flex-direction:row;justify-content:center}}
+/* 홈: 오늘 진행률 */
+.pick .prog{display:flex;align-items:center;gap:10px;font-family:"Gowun Dodum";font-size:18px}
+.pick .pring{width:64px;height:64px}
+.pick .pparts{display:flex;gap:6px;flex-wrap:wrap;max-width:170px}
+.pick .pparts span{opacity:.5;background:rgba(255,255,255,.18);border-radius:10px;padding:2px 6px}
+.pick .pparts span.y{opacity:1;background:rgba(255,255,255,.35)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -257,7 +274,7 @@ td input.memo{width:100%;min-width:140px}
 <div class="ov" id="ov" hidden></div>
 <div class="dlg" id="dlg" hidden></div>
 <div class="hint" id="hint">부모 화면은 길게 눌러 주세요</div>
-<script id="demo-data" type="application/json">{"weeks": [{"start": "2026-12-28", "label": "12/28 ~ 1/1 (1주차, 진단 주간)", "files": "학습지 PDF는 Claude 채널에 있어요.", "days": [{"date": "2026-12-28", "kids": {"a": {"english": {"topic": "Past tense: -ed verbs", "items": 21}, "korean": {"topic": "겪은 일 쓰기와 문장 부호", "items": 14}, "math": {"topic": "세 자리 수", "items": 21}}, "b": {"hangul": {"topic": "우리 가족", "items": 9}, "math": {"topic": "5 모으기와 가르기", "items": 16}}}}, {"date": "2026-12-29", "kids": {"a": {"english": {"topic": "Past tense: irregular verbs", "items": 22}, "korean": {"topic": "소리와 글자가 다른 낱말", "items": 15}, "math": {"topic": "두 자리 수 덧셈 (받아올림)", "items": 20}}, "b": {"hangul": {"topic": "겨울", "items": 9}, "math": {"topic": "6 모으기와 가르기", "items": 17}}}}, {"date": "2026-12-30", "kids": {"a": {"english": {"topic": "Capital letters and end marks (. ? !)", "items": 24}, "korean": {"topic": "꾸며 주는 말", "items": 15}, "math": {"topic": "두 자리 수 뺄셈 (받아내림)", "items": 20}}, "b": {"hangul": {"topic": "동물 친구", "items": 9}, "math": {"topic": "7 모으기와 가르기", "items": 17}}}}, {"date": "2026-12-31", "kids": {"a": {"english": {"topic": "Adjectives: describing people and places", "items": 22}, "korean": {"topic": "인물의 마음 짐작하기", "items": 11}, "math": {"topic": "곱셈의 시작 (묶어 세기)", "items": 18}}, "b": {"hangul": {"topic": "맛있는 음식", "items": 9}, "math": {"topic": "5, 6, 7 섞어서 모으기·가르기", "items": 15}}}}, {"date": "2027-01-01", "kids": {"a": {"english": {"topic": "Time order words and a mini story", "items": 18}, "korean": {"topic": "일이 일어난 차례", "items": 12}, "math": {"topic": "시각 읽기와 종합", "items": 14}}, "b": {"hangul": {"topic": "새해", "items": 9}, "math": {"topic": "모으기·가르기 복습", "items": 18}}}}]}], "progress": [{"kid": "a", "subjects": {"english": [{"name": "Past tense, capitals, end marks (진단)", "status": "current", "week": "2026-12-28"}, {"name": "Nouns: plurals -s/-es, proper nouns", "status": "next", "week": "2027-01-04"}, {"name": "Present simple: he/she + s", "status": "next", "week": "2027-01-11"}, {"name": "Adjectives and comparatives -er/-est", "status": "next", "week": "2027-01-18"}, {"name": "Pronouns: he, she, it, they", "status": "next", "week": "2027-01-25"}, {"name": "Joining words: and, but, because", "status": "next", "week": "2027-02-01"}, {"name": "Question words: who, what, where, when, why", "status": "next", "week": "2027-02-08"}, {"name": "Prepositions of place and time", "status": "next", "week": "2027-02-15"}, {"name": "Contractions and apostrophes", "status": "next", "week": "2027-02-22"}, {"name": "Paragraph: realistic fiction 1", "status": "next", "week": "2027-03-01"}, {"name": "Paragraph: realistic fiction 2", "status": "next", "week": "2027-03-08"}, {"name": "Review and reading fluency", "status": "next", "week": "2027-03-15"}], "korean": [{"name": "진단: 겪은 일·맞춤법·꾸며 주는 말·마음·차례", "status": "current", "week": "2026-12-28"}, {"name": "받침 있는 글자 바르게 쓰기", "status": "next", "week": "2027-01-04"}, {"name": "낱말 뜻 짐작하기, 반대말·비슷한말", "status": "next", "week": "2027-01-11"}, {"name": "문장 부호와 띄어쓰기", "status": "next", "week": "2027-01-18"}, {"name": "소리와 글자가 다른 낱말 (연음·된소리)", "status": "next", "week": "2027-01-25"}, {"name": "흉내 내는 말과 꾸며 주는 말", "status": "next", "week": "2027-02-01"}, {"name": "인물의 마음과 말투", "status": "next", "week": "2027-02-08"}, {"name": "설명하는 글에서 중요한 내용 찾기", "status": "next", "week": "2027-02-15"}, {"name": "일이 일어난 차례대로 쓰기·일기", "status": "next", "week": "2027-02-22"}, {"name": "동시와 말의 재미", "status": "next", "week": "2027-03-01"}, {"name": "책 읽고 생각 쓰기", "status": "next", "week": "2027-03-08"}, {"name": "복습과 실력 확인", "status": "next", "week": "2027-03-15"}], "math": [{"name": "진단: 세 자리 수·덧셈·뺄셈·곱셈·시각", "status": "current", "week": "2026-12-28"}, {"name": "세 자리 수 다지기", "status": "next", "week": "2027-01-04"}, {"name": "받아올림 있는 덧셈", "status": "next", "week": "2027-01-11"}, {"name": "받아내림 있는 뺄셈", "status": "next", "week": "2027-01-18"}, {"name": "덧셈과 뺄셈의 관계, □ 구하기", "status": "next", "week": "2027-01-25"}, {"name": "길이 재기 (cm)", "status": "next", "week": "2027-02-01"}, {"name": "분류하기와 표", "status": "next", "week": "2027-02-08"}, {"name": "곱셈 (몇의 몇 배)", "status": "next", "week": "2027-02-15"}, {"name": "곱셈구구 2단·5단", "status": "next", "week": "2027-02-22"}, {"name": "곱셈구구 3단·4단", "status": "next", "week": "2027-03-01"}, {"name": "시각과 시간", "status": "next", "week": "2027-03-08"}, {"name": "곱셈구구 6~9단 시작", "status": "next", "week": "2027-03-15"}]}}, {"kid": "b", "subjects": {"hangul": [{"name": "받침 없는 낱말·짧은 문장 따라쓰기", "status": "current", "week": "2026-12-28"}, {"name": "받침 없는 문장 혼자 쓰기 늘리기", "status": "next", "week": "2027-01-04"}, {"name": "쉬운 받침 ㄴ·ㅇ 낱말", "status": "next", "week": "2027-01-11"}, {"name": "쉬운 받침 ㄹ·ㅁ 낱말", "status": "next", "week": "2027-01-18"}, {"name": "받침 ㄱ·ㅂ 낱말", "status": "next", "week": "2027-01-25"}, {"name": "받침 섞인 3~4어절 문장", "status": "next", "week": "2027-02-01"}, {"name": "문장 혼자 쓰기 (따라쓰기 줄이기)", "status": "next", "week": "2027-02-08"}, {"name": "그림 보고 한 문장 쓰기", "status": "next", "week": "2027-02-15"}, {"name": "한 줄 그림일기", "status": "next", "week": "2027-02-22"}, {"name": "한 줄 그림일기 2", "status": "next", "week": "2027-03-01"}, {"name": "받아쓰기 맛보기", "status": "next", "week": "2027-03-08"}, {"name": "복습과 실력 확인", "status": "next", "week": "2027-03-15"}], "math": [{"name": "5·6·7 모으기와 가르기", "status": "current", "week": "2026-12-28"}, {"name": "8·9 모으기와 가르기", "status": "next", "week": "2027-01-04"}, {"name": "10 모으기·가르기, 10의 짝꿍", "status": "next", "week": "2027-01-11"}, {"name": "10이 되는 덧셈, 10에서 빼기", "status": "next", "week": "2027-01-18"}, {"name": "세 수의 덧셈", "status": "next", "week": "2027-01-25"}, {"name": "10을 만들어 더하기 (9+4)", "status": "next", "week": "2027-02-01"}, {"name": "10을 만들어 더하기 2", "status": "next", "week": "2027-02-08"}, {"name": "10을 이용한 뺄셈 (13-5)", "status": "next", "week": "2027-02-15"}, {"name": "10을 이용한 뺄셈 2", "status": "next", "week": "2027-02-22"}, {"name": "50까지의 수 세기와 비교", "status": "next", "week": "2027-03-01"}, {"name": "몇 시 읽기, 길이 비교", "status": "next", "week": "2027-03-08"}, {"name": "복습과 실력 확인", "status": "next", "week": "2027-03-15"}]}}], "reviews": [], "routines": [{"id": "r_morning", "kid": "all", "name": "아침 등원 준비", "icon": "☀️", "mode": "by", "target": "07:45", "full": 8, "partial": 4, "days": "weekday", "steps": "🪥 양치,🧼 세수,👕 옷 입기,🎒 가방 챙기기,🍚 밥 먹기", "active": "true", "order": 1}, {"id": "r_bed", "kid": "all", "name": "잘 준비", "icon": "🌙", "mode": "within", "target": "20", "full": 6, "partial": 3, "days": "everyday", "steps": "🪥 양치,🛁 씻기,👚 잠옷 입기,🎒 내일 준비,📚 책 준비!", "active": "true", "order": 2}, {"id": "r_out", "kid": "all", "name": "나의 집안일 하기", "icon": "🧹", "mode": "none", "target": "", "full": 3, "partial": 3, "days": "free", "steps": "🧸 장난감 정리,🍽️ 내 그릇 치우기,👕 빨래 바구니에 넣기,📚 책상 정리", "active": "true", "order": 3}], "shop": [{"id": "s_sticker", "name": "스티커", "icon": "⭐", "price": 30, "kind": "thing", "active": "true", "order": 1}, {"id": "s_jelly", "name": "젤리나 사탕", "icon": "🍬", "price": 50, "kind": "thing", "active": "true", "order": 2}, {"id": "s_icecream", "name": "아이스크림", "icon": "🍦", "price": 80, "kind": "thing", "active": "true", "order": 3}, {"id": "s_stationery", "name": "작은 문구", "icon": "✏️", "price": 150, "kind": "thing", "active": "true", "order": 4}, {"id": "s_book", "name": "책 한 권", "icon": "📚", "price": 300, "kind": "thing", "active": "true", "order": 5}, {"id": "s_toy", "name": "작은 장난감", "icon": "🧸", "price": 500, "kind": "thing", "active": "true", "order": 6}, {"id": "a_tv", "name": "TV·태블릿 15분", "icon": "📺", "price": 30, "kind": "activity", "active": "true", "order": 7}, {"id": "a_menu", "name": "저녁 메뉴 고르기", "icon": "🍝", "price": 60, "kind": "activity", "active": "true", "order": 8}, {"id": "a_late", "name": "15분 늦게 자기", "icon": "🌛", "price": 80, "kind": "activity", "active": "true", "order": 9}, {"id": "a_park", "name": "주말 공원 나들이", "icon": "🛝", "price": 150, "kind": "activity", "active": "true", "order": 10}, {"id": "a_friend", "name": "친구 초대해서 놀기", "icon": "👫", "price": 200, "kind": "activity", "active": "true", "order": 11}, {"id": "a_date", "name": "부모님과 둘이 데이트", "icon": "💞", "price": 250, "kind": "activity", "active": "true", "order": 12}], "settings": [{"id": "team_bonus", "value": "2", "note": "함께 미션을 모두 시간 안에 하면 한 명씩 보너스"}, {"id": "study_day_points", "value": "10", "note": "하루 공부를 다 하면 받는 코인"}, {"id": "study_week_bonus", "value": "20", "note": "한 주에 정한 날 수만큼 다 하면 보너스"}, {"id": "study_week_days", "value": "5", "note": "보너스를 받는 공부 날 수"}, {"id": "interest_rate", "value": "0.02", "note": "일요일마다 모은 코인에 붙는 이자"}, {"id": "interest_cap", "value": "10", "note": "한 번에 붙는 이자 최대 코인"}, {"id": "monthly_target", "value": "500", "note": "한 달 보통 목표"}, {"id": "monthly_max", "value": "1000", "note": "한 달 최대"}]}</script>
+<script id="demo-data" type="application/json">{"weeks": [{"start": "2026-12-28", "label": "12/28 ~ 1/1 (1주차, 진단 주간)", "files": "학습지 PDF는 Claude 채널에 있어요.", "days": [{"date": "2026-12-28", "kids": {"a": {"english": {"topic": "Past tense: -ed verbs", "items": 21}, "korean": {"topic": "겪은 일 쓰기와 문장 부호", "items": 14}, "math": {"topic": "세 자리 수", "items": 21}}, "b": {"hangul": {"topic": "우리 가족", "items": 9}, "math": {"topic": "5 모으기와 가르기", "items": 16}}}}, {"date": "2026-12-29", "kids": {"a": {"english": {"topic": "Past tense: irregular verbs", "items": 22}, "korean": {"topic": "소리와 글자가 다른 낱말", "items": 15}, "math": {"topic": "두 자리 수 덧셈 (받아올림)", "items": 20}}, "b": {"hangul": {"topic": "겨울", "items": 9}, "math": {"topic": "6 모으기와 가르기", "items": 17}}}}, {"date": "2026-12-30", "kids": {"a": {"english": {"topic": "Capital letters and end marks (. ? !)", "items": 24}, "korean": {"topic": "꾸며 주는 말", "items": 15}, "math": {"topic": "두 자리 수 뺄셈 (받아내림)", "items": 20}}, "b": {"hangul": {"topic": "동물 친구", "items": 9}, "math": {"topic": "7 모으기와 가르기", "items": 17}}}}, {"date": "2026-12-31", "kids": {"a": {"english": {"topic": "Adjectives: describing people and places", "items": 22}, "korean": {"topic": "인물의 마음 짐작하기", "items": 11}, "math": {"topic": "곱셈의 시작 (묶어 세기)", "items": 18}}, "b": {"hangul": {"topic": "맛있는 음식", "items": 9}, "math": {"topic": "5, 6, 7 섞어서 모으기·가르기", "items": 15}}}}, {"date": "2027-01-01", "kids": {"a": {"english": {"topic": "Time order words and a mini story", "items": 18}, "korean": {"topic": "일이 일어난 차례", "items": 12}, "math": {"topic": "시각 읽기와 종합", "items": 14}}, "b": {"hangul": {"topic": "새해", "items": 9}, "math": {"topic": "모으기·가르기 복습", "items": 18}}}}]}], "progress": [{"kid": "a", "subjects": {"english": [{"name": "Past tense, capitals, end marks (진단)", "status": "current", "week": "2026-12-28"}, {"name": "Nouns: plurals -s/-es, proper nouns", "status": "next", "week": "2027-01-04"}, {"name": "Present simple: he/she + s", "status": "next", "week": "2027-01-11"}, {"name": "Adjectives and comparatives -er/-est", "status": "next", "week": "2027-01-18"}, {"name": "Pronouns: he, she, it, they", "status": "next", "week": "2027-01-25"}, {"name": "Joining words: and, but, because", "status": "next", "week": "2027-02-01"}, {"name": "Question words: who, what, where, when, why", "status": "next", "week": "2027-02-08"}, {"name": "Prepositions of place and time", "status": "next", "week": "2027-02-15"}, {"name": "Contractions and apostrophes", "status": "next", "week": "2027-02-22"}, {"name": "Paragraph: realistic fiction 1", "status": "next", "week": "2027-03-01"}, {"name": "Paragraph: realistic fiction 2", "status": "next", "week": "2027-03-08"}, {"name": "Review and reading fluency", "status": "next", "week": "2027-03-15"}], "korean": [{"name": "진단: 겪은 일·맞춤법·꾸며 주는 말·마음·차례", "status": "current", "week": "2026-12-28"}, {"name": "받침 있는 글자 바르게 쓰기", "status": "next", "week": "2027-01-04"}, {"name": "낱말 뜻 짐작하기, 반대말·비슷한말", "status": "next", "week": "2027-01-11"}, {"name": "문장 부호와 띄어쓰기", "status": "next", "week": "2027-01-18"}, {"name": "소리와 글자가 다른 낱말 (연음·된소리)", "status": "next", "week": "2027-01-25"}, {"name": "흉내 내는 말과 꾸며 주는 말", "status": "next", "week": "2027-02-01"}, {"name": "인물의 마음과 말투", "status": "next", "week": "2027-02-08"}, {"name": "설명하는 글에서 중요한 내용 찾기", "status": "next", "week": "2027-02-15"}, {"name": "일이 일어난 차례대로 쓰기·일기", "status": "next", "week": "2027-02-22"}, {"name": "동시와 말의 재미", "status": "next", "week": "2027-03-01"}, {"name": "책 읽고 생각 쓰기", "status": "next", "week": "2027-03-08"}, {"name": "복습과 실력 확인", "status": "next", "week": "2027-03-15"}], "math": [{"name": "진단: 세 자리 수·덧셈·뺄셈·곱셈·시각", "status": "current", "week": "2026-12-28"}, {"name": "세 자리 수 다지기", "status": "next", "week": "2027-01-04"}, {"name": "받아올림 있는 덧셈", "status": "next", "week": "2027-01-11"}, {"name": "받아내림 있는 뺄셈", "status": "next", "week": "2027-01-18"}, {"name": "덧셈과 뺄셈의 관계, □ 구하기", "status": "next", "week": "2027-01-25"}, {"name": "길이 재기 (cm)", "status": "next", "week": "2027-02-01"}, {"name": "분류하기와 표", "status": "next", "week": "2027-02-08"}, {"name": "곱셈 (몇의 몇 배)", "status": "next", "week": "2027-02-15"}, {"name": "곱셈구구 2단·5단", "status": "next", "week": "2027-02-22"}, {"name": "곱셈구구 3단·4단", "status": "next", "week": "2027-03-01"}, {"name": "시각과 시간", "status": "next", "week": "2027-03-08"}, {"name": "곱셈구구 6~9단 시작", "status": "next", "week": "2027-03-15"}]}}, {"kid": "b", "subjects": {"hangul": [{"name": "받침 없는 낱말·짧은 문장 따라쓰기", "status": "current", "week": "2026-12-28"}, {"name": "받침 없는 문장 혼자 쓰기 늘리기", "status": "next", "week": "2027-01-04"}, {"name": "쉬운 받침 ㄴ·ㅇ 낱말", "status": "next", "week": "2027-01-11"}, {"name": "쉬운 받침 ㄹ·ㅁ 낱말", "status": "next", "week": "2027-01-18"}, {"name": "받침 ㄱ·ㅂ 낱말", "status": "next", "week": "2027-01-25"}, {"name": "받침 섞인 3~4어절 문장", "status": "next", "week": "2027-02-01"}, {"name": "문장 혼자 쓰기 (따라쓰기 줄이기)", "status": "next", "week": "2027-02-08"}, {"name": "그림 보고 한 문장 쓰기", "status": "next", "week": "2027-02-15"}, {"name": "한 줄 그림일기", "status": "next", "week": "2027-02-22"}, {"name": "한 줄 그림일기 2", "status": "next", "week": "2027-03-01"}, {"name": "받아쓰기 맛보기", "status": "next", "week": "2027-03-08"}, {"name": "복습과 실력 확인", "status": "next", "week": "2027-03-15"}], "math": [{"name": "5·6·7 모으기와 가르기", "status": "current", "week": "2026-12-28"}, {"name": "8·9 모으기와 가르기", "status": "next", "week": "2027-01-04"}, {"name": "10 모으기·가르기, 10의 짝꿍", "status": "next", "week": "2027-01-11"}, {"name": "10이 되는 덧셈, 10에서 빼기", "status": "next", "week": "2027-01-18"}, {"name": "세 수의 덧셈", "status": "next", "week": "2027-01-25"}, {"name": "10을 만들어 더하기 (9+4)", "status": "next", "week": "2027-02-01"}, {"name": "10을 만들어 더하기 2", "status": "next", "week": "2027-02-08"}, {"name": "10을 이용한 뺄셈 (13-5)", "status": "next", "week": "2027-02-15"}, {"name": "10을 이용한 뺄셈 2", "status": "next", "week": "2027-02-22"}, {"name": "50까지의 수 세기와 비교", "status": "next", "week": "2027-03-01"}, {"name": "몇 시 읽기, 길이 비교", "status": "next", "week": "2027-03-08"}, {"name": "복습과 실력 확인", "status": "next", "week": "2027-03-15"}]}}], "reviews": [], "routines": [{"id": "r_morning", "kid": "all", "name": "아침 등원 준비", "icon": "☀️", "mode": "by", "target": "07:45", "full": 8, "partial": 4, "days": "weekday", "steps": "🪥 양치,🧼 세수,👕 옷 입기,🎒 가방 챙기기,🍚 밥 먹기", "active": "true", "order": 1}, {"id": "r_bed", "kid": "all", "name": "잘 준비", "icon": "🌙", "mode": "within", "target": "20", "full": 6, "partial": 3, "days": "everyday", "steps": "🪥 양치,🛁 씻기,👚 잠옷 입기,🎒 내일 준비,📚 책 준비!", "active": "true", "order": 2}, {"id": "r_out", "kid": "all", "name": "나의 집안일 하기", "icon": "🧹", "mode": "none", "target": "", "full": 3, "partial": 3, "days": "free", "steps": "🧸 장난감 정리,🍽️ 내 그릇 치우기,👕 빨래 바구니에 넣기,📚 책상 정리", "active": "true", "order": 3}], "shop": [{"id": "s_kinder", "name": "킨더조이 한 개", "icon": "🥚", "price": 40, "kind": "thing", "active": "true", "order": 1}, {"id": "a_rides", "name": "놀이기구 타러 가기 (4개)", "icon": "🎢", "price": 300, "kind": "activity", "active": "true", "order": 2}, {"id": "s_icecream", "name": "아이스크림", "icon": "🍦", "price": 80, "kind": "thing", "active": "true", "order": 3}, {"id": "s_toy", "name": "장난감 (1500루피 이하)", "icon": "🧸", "price": 1500, "kind": "thing", "active": "true", "order": 4}, {"id": "a_tv", "name": "태블릿·게임 20분 추가", "icon": "🎮", "price": 100, "kind": "activity", "active": "true", "order": 5}, {"id": "a_movie", "name": "무비데이 1회 추가 (60분)", "icon": "🎬", "price": 150, "kind": "activity", "active": "true", "order": 6}, {"id": "a_friend", "name": "친구 초대하기", "icon": "👫", "price": 200, "kind": "activity", "active": "true", "order": 7}, {"id": "a_pajama", "name": "파자마 파티", "icon": "🎉", "price": 500, "kind": "activity", "active": "true", "order": 8}], "settings": [{"id": "team_bonus", "value": "2", "note": "함께 미션을 모두 시간 안에 하면 한 명씩 보너스"}, {"id": "study_day_points", "value": "10", "note": "하루 공부를 다 하면 받는 코인"}, {"id": "study_week_bonus", "value": "20", "note": "한 주에 정한 날 수만큼 다 하면 보너스"}, {"id": "study_week_days", "value": "5", "note": "보너스를 받는 공부 날 수"}, {"id": "interest_rate", "value": "0.02", "note": "일요일마다 모은 코인에 붙는 이자"}, {"id": "interest_cap", "value": "10", "note": "한 번에 붙는 이자 최대 코인"}, {"id": "monthly_target", "value": "500", "note": "한 달 보통 목표"}, {"id": "monthly_max", "value": "1000", "note": "한 달 최대"}]}</script>
 <script>
 {
 // ================= 기본 설정 =================
@@ -854,8 +871,10 @@ const Kid = {
   shopView(kid) {
     const K = KIDS[kid], b = Points.bal(kid);
     const items = Store.data.shop.filter(x => x.active);
+    const others = Object.keys(KIDS).filter(k => k !== kid);
     const sec = (kind, title) => { const xs = items.filter(x => x.kind === kind); return xs.length ? `<h2 class="jua" style="font-size:24px;margin-top:18px">${title}</h2><div class="shop">${xs.map(x => `<div class="item"><span class="ic">${esc(x.icon)}</span><span class="nm">${esc(x.name)}</span><span class="pr">${x.price} 코인</span>
 <button class="buy" data-act="buy" data-id="${esc(x.id)}" ${b.spend < x.price ? "disabled" : ""}>${b.spend < x.price ? (x.price - b.spend) + " 더 모으면" : "살래요"}</button>
+${others.length ? `<button class="gl tog" data-act="sbuy" data-id="${esc(x.id)}" ${b.spend + Math.max(...others.map(o => Points.bal(o).spend)) < x.price ? "disabled" : ""}>👫 같이 사기</button>` : ""}
 <button class="gl" data-act="goal" data-id="${esc(x.id)}">${K.goal === x.id ? "내 목표예요" : "목표로 정하기"}</button></div>`).join("")}</div>` : ""; };
     const mine = Points.rows(kid).filter(r => r.kind === "buy").sort((a, c) => (a.at < c.at ? 1 : -1)).slice(0, 6);
     return `<div class="jars"><div class="jar"><div>쓸 코인</div><b>${b.spend}</b><div class="row"><button class="quiet" data-act="move" data-v="10" ${b.spend < 10 ? "disabled" : ""}>10 모으기로 옮기기 →</button></div></div>
@@ -898,10 +917,69 @@ ${mine.length ? `<div class="panel mine"><b class="jua" style="font-size:20px">�
       Points.add({id: t + "-b", kid, kind: "move", jar: "save", amount: n, reason: n > 0 ? "모으기로 옮김" : "모은 코인 꺼냄"});
       return true;
     }
+    if (act === "sbuy") { const x = Store.data.shop.find(s => s.id === b.dataset.id); if (x) SharedBuy.open(kid, x); return true; }
     if (act === "buy") { const x = Store.data.shop.find(s => s.id === b.dataset.id); if (x) Dialog.ask(`<span class="ic">${esc(x.icon)}</span><h3>${esc(x.name)}을(를) ${x.price} 코인으로 살까?</h3>`, "살래요", () => { if (Points.bal(kid).spend >= x.price) { Points.add({id: uid("buy"), kid, kind: "buy", jar: "spend", amount: -x.price, reason: x.icon + " " + x.name, status: "pending"}); burst(20); } render(); }); return true; }
     return false;
   }
 };
+
+// ================= 함께 사기: 두 아이가 코인을 나눠 내기 =================
+const SharedBuy = {
+  st: null,   // {kid, partner, item, mine, ok}
+  step(price) { return price >= 100 ? 10 : 5; },
+  clamp() {
+    const s = this.st, p = s.item.price, a = Points.bal(s.kid).spend, b = Points.bal(s.partner).spend;
+    s.mine = Math.max(p - b, Math.min(a, p, s.mine));
+  },
+  open(kid, item) {
+    const partner = Object.keys(KIDS).find(k => k !== kid);
+    this.st = {kid, partner, item, mine: Math.ceil(item.price / 2), ok: false};
+    this.clamp(); this.render();
+  },
+  render() {
+    const s = this.st, d = $("dlg"); if (!s) return;
+    const p = s.item.price, a = Points.bal(s.kid).spend, b = Points.bal(s.partner).spend, other = p - s.mine;
+    const valid = s.mine >= 0 && other >= 0 && s.mine <= a && other <= b;
+    const others = Object.keys(KIDS).filter(k => k !== s.kid);
+    const pick = others.length > 1 ? `<div class="pickrow" style="justify-content:center">${others.map(k => `<button class="${k === s.partner ? "sel" : ""}" data-sb="partner" data-kid="${esc(k)}">${avatar(k, 48)}<span>${esc(KIDS[k].name)}</span></button>`).join("")}</div>` : "";
+    const st = this.step(p);
+    d.innerHTML = `<div class="box sb"><span class="ic">${esc(s.item.icon)}</span><h3>${esc(s.item.name)}<br>${p} 코인을 같이 낼까?</h3>${pick}
+<div class="split">
+ <div class="who" style="--k:${KIDS[s.kid].color}">${avatar(s.kid, 64)}<b>${esc(KIDS[s.kid].name)}</b><div class="amt">${s.mine}</div><small>쓸 코인 ${a}</small></div>
+ <div class="arrows"><button class="quiet" data-sb="more" ${s.mine + st > Math.min(a, p) ? "disabled" : ""}>◀ 내가 더</button><button class="quiet" data-sb="half">반반</button><button class="quiet" data-sb="less" ${s.mine - st < Math.max(0, p - b) ? "disabled" : ""}>${esc(KIDS[s.partner].name)} 더 ▶</button></div>
+ <div class="who" style="--k:${KIDS[s.partner].color}">${avatar(s.partner, 64)}<b>${esc(KIDS[s.partner].name)}</b><div class="amt">${other}</div><small>쓸 코인 ${b}</small></div>
+</div>
+<button class="okbtn ${s.ok ? "on" : ""}" data-sb="agree">${s.ok ? "✓ " : ""}${esc(KIDS[s.partner].name)}도 좋다고 했어요</button>
+${valid ? "" : `<p class="msg">코인이 모자라요. 나누는 양을 바꿔 보세요.</p>`}
+<div class="row"><button class="done-btn" style="width:auto;padding:0 28px;min-height:60px" data-sb="yes" ${valid && s.ok ? "" : "disabled"}>같이 살래요</button><button class="quiet" data-sb="no">아니요</button></div></div>`;
+    d.hidden = false;
+  },
+  click(b) {
+    const s = this.st; if (!s) return;
+    const a = b.dataset.sb, st = this.step(s.item.price);
+    if (a === "no") { this.close(); return; }
+    if (a === "partner") { s.partner = b.dataset.kid; s.ok = false; }
+    if (a === "more") s.mine += st;
+    if (a === "less") s.mine -= st;
+    if (a === "half") s.mine = Math.ceil(s.item.price / 2);
+    if (a === "agree") s.ok = !s.ok;
+    if (a === "yes") { this.buy(); return; }
+    this.clamp(); this.render();
+  },
+  buy() {
+    const s = this.st, p = s.item.price, other = p - s.mine;
+    if (s.mine > Points.bal(s.kid).spend || other > Points.bal(s.partner).spend) { this.render(); return; }
+    const gid = uid("g"), names = KIDS[s.kid].name + "·" + KIDS[s.partner].name;
+    [[s.kid, s.mine], [s.partner, other]].forEach(([k, amt]) => {
+      if (amt <= 0) return;
+      Points.add({id: "shared_" + gid + "__" + k, kid: k, kind: "buy", jar: "spend", amount: -amt, status: "pending",
+        reason: `${s.item.icon} ${s.item.name} (함께 사기 ${names}, 전체 ${p} 중 ${amt})`});
+    });
+    burst(30); this.close(); render();
+  },
+  close() { this.st = null; const d = $("dlg"); d.hidden = true; d.innerHTML = ""; }
+};
+const sharedGid = id => String(id).startsWith("shared_") ? String(id).slice(7).split("__")[0] : null;
 
 const Dialog = {
   ask(html, yes, onYes) {
@@ -932,6 +1010,11 @@ const Parent = {
     }).join("");
     const kidOpts = Object.keys(KIDS).map(k => `<option value="${esc(k)}">${esc(KIDS[k].name)}</option>`).join("");
     const pend = Object.values(Store.data.ledger).filter(r => r.kind === "buy" && r.status === "pending").sort((a, c) => a.at < c.at ? -1 : 1);
+    const groups = [], byG = {};
+    pend.forEach(r => { const g = sharedGid(r.id), nm = KIDS[r.kid]?.name || r.kid;
+      if (g && byG[g]) { const x = byG[g]; x.ids.push(r.id); x.total += -r.amount; x.who += " + " + nm; x.split += " · " + nm + " " + (-r.amount); return; }
+      const x = {ids: [r.id], who: nm, total: -r.amount, date: r.date, reason: g ? String(r.reason).replace(/\s*\(함께 사기.*\)$/, "") + " · 함께 사기" : r.reason, split: g ? nm + " " + (-r.amount) : ""};
+      if (g) byG[g] = x; groups.push(x); });
     const recent = Object.values(Store.data.ledger).filter(r => r.kind !== "move" && r.amount !== 0).sort((a, c) => a.at < c.at ? 1 : -1).slice(0, 25);
     return `<div class="kpis">${cards}</div>
 <section class="pp"><h2>특별 보상과 벌점</h2><div class="panel">
@@ -939,7 +1022,7 @@ const Parent = {
 <div class="pform"><button class="btn" data-pact="bonus">특별 보상 주기</button><button class="btn ghost" data-pact="penalty">벌점 (코인 빼기)</button></div>
 <div class="pform"><span style="color:var(--mute)">자주 쓰는 이유:</span>${["동생을 도와줬어요", "스스로 정리했어요", "약속을 안 지켰어요", "친구·형제와 다퉜어요", "거짓말을 했어요"].map(t => `<button class="chip" data-pact="why" data-v="${esc(t)}">${esc(t)}</button>`).join("")}</div>
 <p id="bp-msg" style="color:var(--mute);margin:0"></p></div></section>
-<section class="pp"><h2>줄 보상 (아이들이 산 것)</h2>${pend.length ? `<div class="scroll"><table><tbody>${pend.map(r => `<tr><td class="name">${esc(KIDS[r.kid]?.name || r.kid)}</td><td>${esc(r.reason)}</td><td>${-r.amount} 코인</td><td>${esc(String(r.date))}</td><td><button class="chip" data-pact="given" data-id="${esc(r.id)}">줬어요</button></td></tr>`).join("")}</tbody></table></div>` : `<div class="note">아직 없어요.</div>`}</section>
+<section class="pp"><h2>줄 보상 (아이들이 산 것)</h2>${pend.length ? `<div class="scroll"><table><tbody>${groups.map(g => `<tr><td class="name">${esc(g.who)}</td><td>${esc(g.reason)}</td><td>${g.total} 코인${g.split ? `<br><small>${esc(g.split)}</small>` : ""}</td><td>${esc(String(g.date))}</td><td><button class="chip" data-pact="given" data-id="${esc(g.ids.join(" "))}">줬어요</button></td></tr>`).join("")}</tbody></table></div>` : `<div class="note">아직 없어요.</div>`}</section>
 <section class="pp"><h2>최근 코인 기록</h2><div class="scroll"><table><thead><tr><th class="name">아이</th><th>날짜</th><th>내용</th><th>코인</th></tr></thead><tbody>${recent.map(r => `<tr><td class="name">${esc(KIDS[r.kid]?.name || r.kid)}</td><td>${esc(String(r.date))}</td><td>${esc(r.reason)}</td><td>${r.amount > 0 ? "+" : ""}${r.amount}</td></tr>`).join("") || `<tr><td colspan="4">아직 기록이 없어요.</td></tr>`}</tbody></table></div></section>`;
   },
   editView() {
@@ -968,7 +1051,7 @@ const Parent = {
       Points.add({id: uid(act), kid, kind: act, jar: "spend", amount: act === "bonus" ? n : -n, reason: (act === "bonus" ? "특별 보상: " : "벌점: ") + (why || "")});
       return true;
     }
-    if (act === "given") { const r = Store.data.ledger[b.dataset.id]; if (r) Store.save("ledger", Object.assign({}, r, {status: "done", at: new Date().toISOString()})); return true; }
+    if (act === "given") { b.dataset.id.split(" ").forEach(id => { const r = Store.data.ledger[id]; if (r) Store.save("ledger", Object.assign({}, r, {status: "done", at: new Date().toISOString()})); }); return true; }
     if (act === "addroutine") { Store.save("routines", {id: uid("r"), kid: "all", name: "새 루틴", icon: "⭐", mode: "within", target: "15", full: 5, partial: 2, days: "everyday", steps: "할 일 1,할 일 2", active: "true", order: 50}); return true; }
     if (act === "additem") { Store.save("shop", {id: uid("s"), name: "새 보상", icon: "🎁", price: 100, kind: "thing", active: "true", order: 50}); return true; }
     return false;
@@ -1014,8 +1097,14 @@ function route() { return (location.hash || "").replace("#", ""); }
 function routeKid() { const r = route(); return r.startsWith("k-") && KIDS[r.slice(2)] ? r.slice(2) : null; }
 let parentOk = false;
 function homeView() {
-  const tile = kid => { const K = KIDS[kid]; const sc = Learn.todayCount(kid); const rs = Routines.list(kid, todayIso()); const left = rs.filter(r => { const L = Routines.log(kid, todayIso(), r.id); return !(L && (L.result === "full" || L.result === "partial")); }).length + (sc ? sc.total - sc.done : 0);
-    return `<a href="#k-${esc(kid)}" style="--k:${K.color}">${avatar(kid, 120)}${esc(K.name)}<small>쓸 코인 ${Points.bal(kid).spend}</small><span class="mini">${left ? "오늘 할 일 " + left + "개" : "오늘 다 했어요"}</span></a>`; };
+  const tile = kid => { const K = KIDS[kid], today = todayIso(), sc = Learn.todayCount(kid), rs = Routines.list(kid, today);
+    const rDone = rs.filter(r => { const L = Routines.log(kid, today, r.id); return L && (L.result === "full" || L.result === "partial"); }).length;
+    const total = rs.length + (sc && sc.total ? 1 : 0), done = rDone + (sc && sc.total && sc.done === sc.total ? 1 : 0);
+    const f = total ? done / total : 0, C = 2 * Math.PI * 26;
+    const ring = `<svg class="pring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="8"/><circle cx="32" cy="32" r="26" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(f * C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="15" fill="#fff" font-family="Jua">${Math.round(f * 100)}%</text></svg>`;
+    const parts = rs.map(r => { const L = Routines.log(kid, today, r.id); return `<span class="${L && L.result ? "y" : ""}">${esc(r.icon)}</span>`; }).join("") + (sc && sc.total ? `<span class="${sc.done === sc.total ? "y" : ""}">📚 ${sc.done}/${sc.total}</span>` : "");
+    return `<a href="#k-${esc(kid)}" style="--k:${K.color}">${avatar(kid, 120)}${esc(K.name)}<small>쓸 코인 ${Points.bal(kid).spend}</small>
+<span class="prog" aria-label="오늘 ${total}개 중 ${done}개 했어요">${ring}<span class="pparts">${parts}</span></span><span class="mini">${!total ? "오늘은 쉬는 날" : done === total ? "오늘 다 했어요!" : "오늘 " + (total - done) + "개 남았어요"}</span></a>`; };
   return `<h1 class="home-h">우리집 보드</h1><div class="mods">${Mission.homeSection()}<section class="mod"><h2><i></i>누구예요?</h2><div class="pick">${Object.keys(KIDS).map(tile).join("")}</div></section></div>`;
 }
 function render() {
@@ -1047,6 +1136,7 @@ $("view").addEventListener("click", e => {
   }
 });
 $("view").addEventListener("change", e => { const t = e.target; if (Learn.onChange(t) || Parent.onChange(t)) render(); });
+$("dlg").addEventListener("click", e => { const b = e.target.closest("button[data-sb]"); if (b) SharedBuy.click(b); });
 $("ov").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (Mission.open) Mission.onClick(b); else Routines.onOverlayClick(b); });
 
 // 부모 화면: 1.2초 길게 누르기
