@@ -374,7 +374,7 @@ const Store = {
   normRoutine(r) {
     return {id: r.id, kid: r.kid || "all", name: r.name || "", icon: r.icon || "", mode: ["by", "within", "none"].includes(r.mode) ? r.mode : "within",
       target: String(r.target || ""), full: num(r.full), partial: num(r.partial), days: r.days || "everyday",
-      steps: String(r.steps || "").split(",").map(s => s.trim()).filter(Boolean), kid_steps: r.kid_steps && typeof r.kid_steps === "object" ? r.kid_steps : {}, active: r.active === "" || r.active == null ? true : truthy(r.active), order: num(r.order, 99)};
+      steps: String(r.steps || "").split(",").map(s => s.trim()).filter(Boolean), kid_steps: r.kid_steps && typeof r.kid_steps === "object" ? r.kid_steps : {}, active: r.active === "" || r.active == null ? true : truthy(r.active), removed: r.active === "removed", order: num(r.order, 99)};
   },
   normShop(r) { return {id: r.id, name: r.name || "", icon: r.icon || "", price: num(r.price), kind: r.kind === "activity" ? "activity" : "thing", active: r.active === "" || r.active == null ? true : truthy(r.active), order: num(r.order, 99)}; },
   applyOutbox(d) {
@@ -389,7 +389,7 @@ const Store = {
     else if (tab === "shop") { const i = d.shop.findIndex(x => x.id === row.id); const n = this.normShop(Object.assign({}, i >= 0 ? d.shop[i] : {}, row)); if (i >= 0) d.shop[i] = n; else d.shop.push(n); }
     else if (tab === "settings") d.settings[row.id] = num(row.value, d.settings[row.id]);
   },
-  rawRoutine(r) { return Object.assign({}, r, {steps: r.steps.join(","), active: String(r.active)}); },
+  rawRoutine(r) { const o = Object.assign({}, r, {steps: r.steps.join(","), active: r.removed ? "removed" : String(r.active)}); delete o.removed; return o; },
   async load() {
     if (this.demo) {
       const demo = JSON.parse($("demo-data").textContent || "{}");
@@ -1031,15 +1031,17 @@ const Parent = {
     const kidOpt = v => `<option value="all" ${v === "all" ? "selected" : ""}>모두</option>` + Object.keys(KIDS).map(k => `<option value="${esc(k)}" ${v === k ? "selected" : ""}>${esc(KIDS[k].name)}</option>`).join("");
     const dayOpt = v => [["everyday", "매일"], ["weekday", "평일"], ["weekend", "주말"], ["free", "필요할 때"]].map(([k, l]) => `<option value="${k}" ${v === k ? "selected" : ""}>${l}</option>`).join("");
     const modeOpt = v => [["by", "시각까지"], ["within", "분 안에"], ["none", "시간 없음"]].map(([k, l]) => `<option value="${k}" ${v === k ? "selected" : ""}>${l}</option>`).join("");
-    const rrows = Store.data.routines.map(r => `<tr data-tab="routines" data-id="${esc(r.id)}"><td><input class="ic" data-f="icon" value="${esc(r.icon)}" aria-label="그림"></td><td><input data-f="name" value="${esc(r.name)}" aria-label="이름"></td><td><select data-f="kid">${kidOpt(r.kid)}</select></td>
+    const gone = Store.data.routines.filter(r => r.removed);
+    const rrows = Store.data.routines.filter(r => !r.removed).map(r => `<tr data-tab="routines" data-id="${esc(r.id)}"><td><input class="ic" data-f="icon" value="${esc(r.icon)}" aria-label="그림"></td><td><input data-f="name" value="${esc(r.name)}" aria-label="이름"></td><td><select data-f="kid">${kidOpt(r.kid)}</select></td>
 <td><select data-f="mode">${modeOpt(r.mode)}</select></td><td><input class="n" data-f="target" value="${esc(r.target)}" aria-label="목표" placeholder="${r.mode === "by" ? "07:45" : r.mode === "none" ? "없음" : "20"}" ${r.mode === "none" ? "disabled" : ""}></td><td><input class="n" data-f="full" inputmode="numeric" value="${r.full}" aria-label="시간 안에 코인"></td><td><input class="n" data-f="partial" inputmode="numeric" value="${r.partial}" aria-label="늦어도 코인"></td>
-<td><select data-f="days">${dayOpt(r.days)}</select></td><td><input data-f="steps" value="${esc(r.steps.join(","))}" aria-label="할 일" style="min-width:220px"></td>${Object.keys(KIDS).map(k => `<td><input data-f="kid_steps" data-kid="${esc(k)}" value="${esc(r.kid_steps?.[k] || "")}" placeholder="비우면 공통" aria-label="${esc(KIDS[k].name)} 할 일" style="min-width:160px"></td>`).join("")}<td><input type="checkbox" data-f="active" ${r.active ? "checked" : ""} aria-label="사용"></td></tr>`).join("");
+<td><select data-f="days">${dayOpt(r.days)}</select></td><td><input data-f="steps" value="${esc(r.steps.join(","))}" aria-label="할 일" style="min-width:220px"></td>${Object.keys(KIDS).map(k => `<td><input data-f="kid_steps" data-kid="${esc(k)}" value="${esc(r.kid_steps?.[k] || "")}" placeholder="비우면 공통" aria-label="${esc(KIDS[k].name)} 할 일" style="min-width:160px"></td>`).join("")}<td><input type="checkbox" data-f="active" ${r.active ? "checked" : ""} aria-label="사용"></td><td><button class="chip" data-pact="rmroutine" data-id="${esc(r.id)}">빼기</button></td></tr>`).join("");
     const srows = Store.data.shop.map(x => `<tr data-tab="shop" data-id="${esc(x.id)}"><td><input class="ic" data-f="icon" value="${esc(x.icon)}" aria-label="그림"></td><td><input data-f="name" value="${esc(x.name)}" aria-label="이름"></td><td><input class="n" data-f="price" inputmode="numeric" value="${x.price}" aria-label="가격"></td>
 <td><select data-f="kind"><option value="thing" ${x.kind === "thing" ? "selected" : ""}>물건</option><option value="activity" ${x.kind === "activity" ? "selected" : ""}>하고 싶은 것</option></select></td><td><input type="checkbox" data-f="active" ${x.active ? "checked" : ""} aria-label="사용"></td></tr>`).join("");
     const S = Store.data.settings;
     const set = [["team_bonus", "함께 미션을 모두 시간 안에 하면 한 명씩 보너스 코인"], ["study_day_points", "하루 공부를 다 하면 코인"], ["study_week_bonus", "한 주 꾸준히 하면 보너스 코인"], ["study_week_days", "보너스를 받는 공부 날 수"], ["interest_rate", "모은 코인 일요일 이자 (0.02 = 2%)"], ["interest_cap", "이자 최대 코인"]];
     return `<p style="color:var(--mute)">칸을 고치면 바로 저장돼요. 코인은 1코인 = 1루피예요. 시간 안에 하면 '시간 안에' 코인, 늦었지만 끝까지 하면 '늦어도' 코인을 받아요.</p>
-<section class="pp"><h2>루틴</h2><div class="scroll"><table class="ed"><thead><tr><th>그림</th><th>이름</th><th>누구</th><th>방식</th><th>목표</th><th>시간 안에</th><th>늦어도</th><th>요일</th><th>할 일 (쉼표로)</th>${Object.keys(KIDS).map(k => `<th>${esc(KIDS[k].name)}만 다르게</th>`).join("")}<th>사용</th></tr></thead><tbody>${rrows}</tbody></table></div><button class="btn ghost" data-pact="addroutine" style="margin-top:8px">루틴 더하기</button></section>
+<section class="pp"><h2>루틴</h2><div class="scroll"><table class="ed"><thead><tr><th>그림</th><th>이름</th><th>누구</th><th>방식</th><th>목표</th><th>시간 안에</th><th>늦어도</th><th>요일</th><th>할 일 (쉼표로)</th>${Object.keys(KIDS).map(k => `<th>${esc(KIDS[k].name)}만 다르게</th>`).join("")}<th>사용</th><th></th></tr></thead><tbody>${rrows}</tbody></table></div><button class="btn ghost" data-pact="addroutine" style="margin-top:8px">루틴 더하기</button>
+${gone.length ? `<p style="color:var(--mute);margin:12px 0 4px">뺀 루틴 (지난 기록과 코인은 그대로 남아 있어요)</p><div class="pform">${gone.map(r => `<span class="chip" style="cursor:default">${esc(r.icon)} ${esc(r.name)}</span><button class="btn ghost" data-pact="restoreroutine" data-id="${esc(r.id)}">되돌리기</button>`).join("")}</div>` : ""}</section>
 <section class="pp"><h2>가게</h2><div class="scroll"><table class="ed"><thead><tr><th>그림</th><th>이름</th><th>코인</th><th>종류</th><th>사용</th></tr></thead><tbody>${srows}</tbody></table></div><button class="btn ghost" data-pact="additem" style="margin-top:8px">물건·활동 더하기</button></section>
 <section class="pp"><h2>코인 규칙</h2><div class="scroll"><table class="ed"><tbody>${set.map(([k, l]) => `<tr data-tab="settings" data-id="${k}"><td>${l}</td><td><input class="n" data-f="value" value="${esc(S[k])}" aria-label="${esc(l)}"></td></tr>`).join("")}</tbody></table></div></section>`;
   },
@@ -1054,6 +1056,8 @@ const Parent = {
       return true;
     }
     if (act === "given") { b.dataset.id.split(" ").forEach(id => { const r = Store.data.ledger[id]; if (r) Store.save("ledger", Object.assign({}, r, {status: "done", at: new Date().toISOString()})); }); return true; }
+    if (act === "rmroutine") { const r = Store.data.routines.find(x => x.id === b.dataset.id); if (r) Dialog.ask(`<span class="ic">${esc(r.icon)}</span><h3>'${esc(r.name)}' 루틴을 뺄까요?</h3><p style="color:var(--mute)">아이 화면에서 사라져요. 지난 기록과 받은 코인은 그대로예요. 나중에 되돌릴 수 있어요.</p>`, "빼기", () => { Store.save("routines", {id: r.id, active: "removed"}); render(); }); return false; }
+    if (act === "restoreroutine") { Store.save("routines", {id: b.dataset.id, active: "true"}); return true; }
     if (act === "addroutine") { Store.save("routines", {id: uid("r"), kid: "all", name: "새 루틴", icon: "⭐", mode: "within", target: "15", full: 5, partial: 2, days: "everyday", steps: "할 일 1,할 일 2", active: "true", order: 50}); return true; }
     if (act === "additem") { Store.save("shop", {id: uid("s"), name: "새 보상", icon: "🎁", price: 100, kind: "thing", active: "true", order: 50}); return true; }
     return false;
