@@ -1,5 +1,5 @@
 // 우리집 보드 service worker: 앱 화면을 저장해 두고, 데이터는 항상 인터넷에서 새로 받아요.
-const CACHE = "hb-shell-v3";
+const CACHE = "hb-shell-v4";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

@@ -280,7 +280,7 @@ td input.memo{width:100%;min-width:140px}
 <script>
 {
 // ================= 기본 설정 =================
-const APP_VERSION = "2.1.0";
+const APP_VERSION = "2.2.0";
 const SUBJ = {english: "English", korean: "국어", math: "수학", hangul: "한글"};
 const SCOL = {english: "#FF9F1C", korean: "#2EC4B6", math: "#8E7DFF", hangul: "#2EC4B6"};
 const FEEL = [["easy", "쉬웠어"], ["ok", "딱 좋아"], ["hard", "어려웠어"]];
@@ -289,7 +289,7 @@ const TABS = ["kids", "weeks", "logs", "progress", "reviews", "routines", "routi
 const ANIMALS = [["bunny", "토끼"], ["cat", "고양이"], ["bear", "곰"], ["puppy", "강아지"], ["panda", "판다"]];
 const COLORS = ["#7FB2FF", "#FF9A8B", "#8ED1A6", "#C3A6F2", "#FFC97A", "#7FD3D8"];
 const HATS = [["none", "없음", 0], ["ribbon", "리본", 0], ["flower", "꽃", 10], ["cap", "모자", 25], ["crown", "왕관", 45], ["star", "별", 70]];
-const DEF_SETTINGS = {team_bonus: 2, study_day_points: 10, study_week_bonus: 20, study_week_days: 5, interest_rate: 0.02, interest_cap: 10};
+const DEF_SETTINGS = {team_bonus: 2, study_day_points: 10, study_week_bonus: 20, study_week_days: 5, interest_rate: 0.02, interest_cap: 10, weekend_study: 1};
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const pad = n => String(n).padStart(2, "0");
@@ -367,7 +367,23 @@ const Store = {
     d.shop.sort((a, b) => a.order - b.order);
     (raw.kid_prefs || []).forEach(r => { if (r.id) d.prefs[r.id] = r; });
     (raw.settings || []).forEach(r => { if (r.id && r.value !== "" && r.value != null) d.settings[r.id] = num(r.value, d.settings[r.id]); });
+    if (num(d.settings.weekend_study, 1)) d.weeks.forEach(w => this.addWeekend(w));
     return d;
+  },
+  // 주말(토·일) 공부: 시트에 주말 날이 없으면 그 주 과목으로 '주말 복습'을 채워요
+  addWeekend(w) {
+    const subs = {};
+    w.days.forEach(d => Object.entries(d.kids || {}).forEach(([k, v]) => { subs[k] = subs[k] || []; Object.keys(v || {}).forEach(x => { if (!subs[k].includes(x)) subs[k].push(x); }); }));
+    if (!Object.keys(subs).length) return;
+    [5, 6].forEach(off => {
+      const dt = parse(w.start); dt.setDate(dt.getDate() + off);
+      const ds = iso(dt);
+      if (w.days.some(d => d.date === ds)) return;
+      const kids = {};
+      Object.entries(subs).forEach(([k, list]) => { kids[k] = {}; list.forEach(s => kids[k][s] = {topic: "주말 복습", items: 0, weekend: true}); });
+      w.days.push({date: ds, kids, auto: true});
+    });
+    w.days.sort((a, b) => a.date < b.date ? -1 : 1);
   },
   normLog(l) {
     return {id: l.id, kid: l.kid, date: l.date, sub: l.sub, week: l.week, done: truthy(l.done), feel: l.feel || undefined, fun: l.fun ? num(l.fun) : undefined,
@@ -773,7 +789,7 @@ const Learn = {
       const feel = FEEL.map(([k, lab]) => `<button class="opt ${L.feel === k ? "sel" : ""}" data-act="feel" data-v="${k}" data-sub="${s}" aria-pressed="${L.feel === k}">${face(k)}${lab}</button>`).join("");
       const fun = [1, 2, 3].map(n => `<button class="opt ${L.fun === n ? "sel" : ""}" data-act="fun" data-v="${n}" data-sub="${s}" aria-pressed="${L.fun === n}">${HEART(n)}${["조금", "재밌어", "최고야"][n - 1]}</button>`).join("");
       return `<div class="sc ${L.done ? "done" : ""}" id="card-${s}"><div class="sub"><i style="background:${SCOL[s]}"></i>${SUBJ[s]}</div>
-<div class="topic">${esc(plan.topic)}</div>
+<div class="topic">${esc(plan.topic)}</div>${plan.weekend ? `<p style="color:var(--mute);margin:0">주말 학습지 1장 (약 10분)</p>` : ""}
 <button class="big" data-act="done" data-sub="${s}" aria-pressed="${!!L.done}">${L.done ? "다 했어요! ✓" : "다 했어요"}</button>
 <div class="ask"><div class="q">어땠어?</div><div class="opts">${feel}</div><div class="q">재미있었어?</div><div class="opts">${fun}</div></div></div>`;
     }).join("");
@@ -1061,7 +1077,7 @@ ${this.missionAward()}
     const srows = Store.data.shop.map(x => `<tr data-tab="shop" data-id="${esc(x.id)}"><td><input class="ic" data-f="icon" value="${esc(x.icon)}" aria-label="그림"></td><td><input data-f="name" value="${esc(x.name)}" aria-label="이름"></td><td><input class="n" data-f="price" inputmode="numeric" value="${x.price}" aria-label="가격"></td>
 <td><select data-f="kind"><option value="thing" ${x.kind === "thing" ? "selected" : ""}>물건</option><option value="activity" ${x.kind === "activity" ? "selected" : ""}>하고 싶은 것</option></select></td><td><input type="checkbox" data-f="active" ${x.active ? "checked" : ""} aria-label="사용"></td></tr>`).join("");
     const S = Store.data.settings;
-    const set = [["team_bonus", "함께 미션을 모두 시간 안에 하면 한 명씩 보너스 코인"], ["study_day_points", "하루 공부를 다 하면 코인"], ["study_week_bonus", "한 주 꾸준히 하면 보너스 코인"], ["study_week_days", "보너스를 받는 공부 날 수"], ["interest_rate", "모은 코인 일요일 이자 (0.02 = 2%)"], ["interest_cap", "이자 최대 코인"]];
+    const set = [["team_bonus", "함께 미션을 모두 시간 안에 하면 한 명씩 보너스 코인"], ["study_day_points", "하루 공부를 다 하면 코인"], ["study_week_bonus", "한 주 꾸준히 하면 보너스 코인"], ["study_week_days", "보너스를 받는 공부 날 수"], ["interest_rate", "모은 코인 일요일 이자 (0.02 = 2%)"], ["interest_cap", "이자 최대 코인"], ["weekend_study", "주말(토·일)에도 복습 공부하기 (1 = 켜기, 0 = 끄기)"]];
     return `<p style="color:var(--mute)">칸을 고치면 바로 저장돼요. 코인은 1코인 = 1루피예요. 시간 안에 하면 '시간 안에' 코인, 늦었지만 끝까지 하면 '늦어도' 코인을 받아요.</p>
 <section class="pp"><h2>루틴</h2><p style="color:var(--mute);margin:0 0 6px">맨 앞의 '빼기'를 누르면 루틴을 뺄 수 있어요. 표가 길면 옆으로 밀어서 더 볼 수 있어요.</p><div class="scroll"><table class="ed"><thead><tr><th></th><th>그림</th><th>이름</th><th>누구</th><th>방식</th><th>목표</th><th>시간 안에</th><th>늦어도</th><th>요일</th><th>할 일 (쉼표로)</th>${Object.keys(KIDS).map(k => `<th>${esc(KIDS[k].name)}만 다르게</th>`).join("")}<th>사용</th></tr></thead><tbody>${rrows}</tbody></table></div><button class="btn ghost" data-pact="addroutine" style="margin-top:8px">루틴 더하기</button>
 ${gone.length ? `<p style="color:var(--mute);margin:12px 0 4px">뺀 루틴 (지난 기록과 코인은 그대로 남아 있어요)</p><div class="pform">${gone.map(r => `<span class="chip" style="cursor:default">${esc(r.icon)} ${esc(r.name)}</span><button class="btn ghost" data-pact="restoreroutine" data-id="${esc(r.id)}">되돌리기</button>`).join("")}</div>` : ""}</section>
